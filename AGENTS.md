@@ -16,7 +16,7 @@ Berlaku untuk manusia dan AI. Baca file ini, `docs/PRD.md`, dan issue yang sedan
 shadcn/ui wajib dipakai kalau komponennya tersedia.
 
 1. Cek `src/components/ui` dulu. Kalau ada, pakai beserta variannya.
-2. Kalau belum ada tetapi shadcn/ui punya, tambahkan: `pnpm dlx shadcn@4.23.1 add <nama>`.
+2. Kalau belum ada tetapi shadcn/ui punya, tambahkan: `pnpm ui:add <nama>`.
 3. Buat sendiri hanya kalau keduanya tidak ada, dan tulis alasannya di rencana.
 
 Jangan menulis sendiri tombol, input, dialog, accordion, checkbox, radio, select, atau badge. `className` dipakai untuk tata letak, bukan untuk mengecat ulang komponen.
