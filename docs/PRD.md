@@ -108,10 +108,27 @@ Isi halaman: ringkasan pesanan, rincian biaya (tiket, biaya layanan, total), hit
 | Gagal         | “Pembayarannya belum berhasil. Coba lagi atau ganti metode, yuk.” |
 | Waktu habis   | “Waktunya habis. Pilih tiket lagi, ya.”                           |
 
+#### Kondisi selain form
+
+Kondisi ini belum digambar di Stitch. Semuanya memakai kartu yang sama dengan kartu Data pembeli: latar Card, garis tepi Border, radius 16 px, padding 24 px. Isinya berurutan: ikon, judul, penjelasan, lalu tombol.
+
+| Kondisi                   | Ikon dan warna        | Judul                           | Penjelasan                                      | Tombol                                |
+| ------------------------- | --------------------- | ------------------------------- | ----------------------------------------------- | ------------------------------------- |
+| Menunggu                  | Jam, teks sekunder    | “Lagi nunggu pembayaranmu.”     | “Halaman ini update sendiri, kok.”              | Tidak ada, tombol bayar dinonaktifkan |
+| Gagal                     | Tanda seru, `#ff8a8a` | “Pembayarannya belum berhasil.” | “Coba lagi atau ganti metode, yuk.”             | “Coba Lagi” dan “Ganti Metode”        |
+| Waktu habis               | Stopwatch, `#ff8a8a`  | “Waktunya habis.”               | “Pilih tiket lagi, ya.”                         | “Pilih Tiket Lagi”, ke Detail Event   |
+| Tidak ada pesanan         | Tiket, teks sekunder  | “Belum ada pesanan.”            | “Pilih kota dan tiketmu dulu, ya.”              | “Lihat Jadwal”, ke Landing Page       |
+| Pembeli di bawah 18 tahun | Tanpa ikon            | “Persetujuan orang tua”         | “Kamu di bawah 18 tahun, jadi perlu izin dulu.” | Centang izin dan nomor WhatsApp       |
+
+- Kartu menunggu dan gagal tampil di atas form. Data yang sudah diisi tidak hilang.
+- Kartu waktu habis dan tidak ada pesanan menggantikan form.
+- Kartu persetujuan orang tua muncul di bawah Data pembeli setelah tanggal lahir diisi, dan hilang kalau umurnya 18 tahun ke atas.
+
 Kriteria diterima:
 
 - Total yang tampil sama dengan total yang ditagih.
 - Tombol bayar tidak bisa membuat tagihan ganda walau diklik berkali-kali.
+- Kondisi menunggu, gagal, dan waktu habis memakai kartu yang sama dan diumumkan ke pembaca layar.
 
 ### 4. Success Page
 
