@@ -28,15 +28,20 @@ Di branch `main`, keempat halaman sengaja masih kosong. Branch `contoh-hasil` be
 
 - [AGENTS.md](AGENTS.md): aturan yang dibaca manusia dan agent.
 - [docs/PRD.md](docs/PRD.md): kebutuhan produk.
+- [docs/API.md](docs/API.md): kontrak API.
 - [docs/design](docs/design/README.md): desain.
 - [.agents/skills](.agents/skills): cara kerja langkah demi langkah.
 
 Contoh prompt pertama:
 
 ```text
-Pakai skill slicing-desain untuk issue #1, halaman landing.
-Berhenti setelah rencana selesai. Jangan ubah kode dulu.
+/slicing-desain
+Issue: #1
+Batasan: hanya halaman /. Pakai komponen yang sudah ada.
+Tulis rencananya dulu, lalu tunggu persetujuan saya.
 ```
+
+Template untuk halaman lain ada di [docs/templates/PROMPT-SLICING.md](docs/templates/PROMPT-SLICING.md).
 
 ## Cek
 

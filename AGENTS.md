@@ -57,11 +57,12 @@ Sebutkan apa yang berubah, hasil cek yang benar-benar dijalankan, dan apa yang b
 
 ## Peta
 
-| Lokasi                  | Isi                                                                                      |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| `docs/PRD.md`           | Kebutuhan produk                                                                         |
-| `docs/design/`          | Gambar desain dan cara membacanya                                                        |
-| `docs/plan/`            | Rencana setiap pekerjaan                                                                 |
-| `.agents/skills/`       | Cara kerja langkah demi langkah: `slicing-desain`, `shadcn`, `accessibility-engineering` |
-| `src/features/concerts` | Data konser, FAQ, dan syarat                                                             |
-| `src/features/orders`   | Aturan tiket, validasi pembeli, dan simulasi bayar                                       |
+| Lokasi                  | Isi                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| `docs/PRD.md`           | Kebutuhan produk                                                                                         |
+| `docs/API.md`           | Kontrak API antara frontend dan backend                                                                  |
+| `docs/design/`          | Gambar desain dan cara membacanya                                                                        |
+| `docs/plan/`            | Rencana setiap pekerjaan                                                                                 |
+| `.agents/skills/`       | Cara kerja langkah demi langkah: `slicing-desain`, `kelola-issue`, `shadcn`, `accessibility-engineering` |
+| `src/features/concerts` | Data konser, FAQ, dan syarat                                                                             |
+| `src/features/orders`   | Aturan tiket, validasi pembeli, dan simulasi bayar                                                       |
