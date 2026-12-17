@@ -1,3 +1,6 @@
+export { FaqList } from './components/faq-list'
+export { LandingPage } from './components/landing-page'
+export { StockBadge } from './components/stock-badge'
 export { concerts, getConcert, lowestPrice } from './data/concerts'
 export { faqs, terms } from './data/faqs'
 export type { Concert, Faq, StockStatus, TicketCategory } from './types'

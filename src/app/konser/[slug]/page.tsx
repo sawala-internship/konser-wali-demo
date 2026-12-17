@@ -1,11 +1,26 @@
-export default function Page() {
-  return (
-    <main id="konten" className="mx-auto max-w-[1200px] px-4 py-12">
-      <h1 className="text-2xl">Detail event</h1>
-      <p className="mt-2 text-muted-foreground">
-        Belum dibuat. Dikerjakan lewat issue #2, desainnya di
-        docs/design/02-detail-hp.png.
-      </p>
-    </main>
-  )
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+
+import { concerts, getConcert } from '@/features/concerts'
+import { EventPage } from '@/features/orders'
+
+interface PageProps {
+  params: Promise<{ slug: string }>
+}
+
+export function generateStaticParams() {
+  return concerts.map(({ slug }) => ({ slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const concert = getConcert((await params).slug)
+  return { title: concert?.title ?? 'Konser tidak ditemukan' }
+}
+
+export default async function Page({ params }: PageProps) {
+  const concert = getConcert((await params).slug)
+  if (!concert) notFound()
+  return <EventPage concert={concert} />
 }
