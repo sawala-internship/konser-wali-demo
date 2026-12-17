@@ -1,0 +1,103 @@
+import { z } from 'zod'
+
+import { HOLD_MINUTES, type Selection } from './rules'
+
+const STORAGE_KEY = 'konser-wali-demo:order:v1'
+
+const orderSchema = z.object({
+  id: z.string(),
+  concertSlug: z.string(),
+  selection: z.record(z.string(), z.number().int().min(0)),
+  /** Waktu tiket dilepas, dalam milidetik. */
+  holdUntil: z.number(),
+  status: z.enum(['waiting', 'paid']),
+  /** Hanya nama yang disimpan. Data pembeli lain tidak keluar dari form. */
+  buyerName: z.string().optional(),
+})
+
+export type Order = z.infer<typeof orderSchema>
+
+let cachedText: string | null = null
+let cachedOrder: Order | null = null
+const listeners = new Set<() => void>()
+
+/** Pesanan contoh di tab ini. Bukan pesanan sungguhan dan tidak dikirim ke mana pun. */
+export function readOrder(): Order | null {
+  const text = window.sessionStorage.getItem(STORAGE_KEY)
+  if (text === cachedText) return cachedOrder
+  cachedText = text
+  cachedOrder = null
+  if (text) {
+    try {
+      cachedOrder = orderSchema.parse(JSON.parse(text))
+    } catch {
+      window.sessionStorage.removeItem(STORAGE_KEY)
+      cachedText = null
+    }
+  }
+  return cachedOrder
+}
+
+function save(order: Order) {
+  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order))
+  listeners.forEach((listener) => listener())
+}
+
+export function subscribeOrder(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export function createOrder(
+  concert: { slug: string; date: string },
+  selection: Selection,
+  now = Date.now(),
+) {
+  const datePart = concert.date.slice(2).replaceAll('-', '')
+  const order: Order = {
+    id: `WALI-${datePart}-${String(now % 10_000).padStart(4, '0')}`,
+    concertSlug: concert.slug,
+    selection,
+    holdUntil: now + HOLD_MINUTES * 60_000,
+    status: 'waiting',
+  }
+  save(order)
+  return order
+}
+
+export class PaymentError extends Error {}
+
+let pending: { id: string; promise: Promise<Order> } | null = null
+
+/**
+ * Simulasi pembayaran. Klik berkali-kali untuk pesanan yang sama memakai
+ * proses yang sama, jadi tagihannya tidak pernah ganda.
+ */
+export function payOrder(
+  buyerName: string,
+  { fail = false, delay = 1200 }: { fail?: boolean; delay?: number } = {},
+): Promise<Order> {
+  const order = readOrder()
+  if (!order) return Promise.reject(new PaymentError('order-missing'))
+  if (order.status === 'paid') return Promise.resolve(order)
+  if (pending?.id === order.id) return pending.promise
+
+  const promise = new Promise<Order>((resolve, reject) => {
+    setTimeout(() => {
+      pending = null
+      if (Date.now() >= order.holdUntil) {
+        reject(new PaymentError('expired'))
+      } else if (fail) {
+        reject(new PaymentError('declined'))
+      } else {
+        const paid: Order = { ...order, status: 'paid', buyerName }
+        save(paid)
+        resolve(paid)
+      }
+    }, delay)
+  })
+  pending = { id: order.id, promise }
+  return promise
+}

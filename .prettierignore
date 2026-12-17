@@ -1,0 +1,11 @@
+node_modules
+.next
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+next-env.d.ts
+*.tsbuildinfo
+# Third-party skills stay as published
+.agents/skills/shadcn/
+.agents/skills/accessibility-engineering/

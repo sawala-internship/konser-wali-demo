@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import { concerts } from '@/features/concerts'
+
+import { buyerSchema, getAge, type BuyerValues } from './buyer.schema'
+import { createOrder, payOrder, readOrder } from './order-store'
+import { changeQuantity, getOrderSummary } from './rules'
+
+const jakarta = concerts[0]!
+
+beforeEach(() => window.sessionStorage.clear())
+
+describe('aturan tiket', () => {
+  it('menghitung total seperti di desain', () => {
+    const summary = getOrderSummary(jakarta, { festival: 2 })
+    expect(summary.ticketTotal).toBe(350_000)
+    expect(summary.total).toBe(365_000)
+  })
+
+  it('berhenti di 4 tiket untuk semua kategori', () => {
+    const full = { festival: 3, 'tribun-vip': 1 }
+    expect(changeQuantity(jakarta, full, 'festival', 1)).toBe(full)
+  })
+
+  it('menolak kategori yang habis dan jumlah negatif', () => {
+    expect(changeQuantity(jakarta, {}, 'tribun-reguler', 1)).toEqual({})
+    expect(changeQuantity(jakarta, {}, 'festival', -1)).toEqual({ festival: 0 })
+  })
+})
+
+describe('data pembeli', () => {
+  const adult: BuyerValues = {
+    name: 'Rangga Pratama',
+    email: 'rangga@example.com',
+    whatsapp: '081234567890',
+    birthDate: '1995-01-01',
+    parentConsent: false,
+    parentContact: '',
+    paymentMethod: 'qris',
+    terms: true,
+  }
+
+  it('menerima pembeli dewasa tanpa persetujuan orang tua', () => {
+    expect(buyerSchema.safeParse(adult).success).toBe(true)
+  })
+
+  it('meminta persetujuan dan kontak orang tua di bawah 18 tahun', () => {
+    const birthDate = `${new Date().getFullYear() - 15}-01-01`
+    const result = buyerSchema.safeParse({ ...adult, birthDate })
+    expect(result.error?.issues.map((issue) => issue.path[0])).toEqual([
+      'parentConsent',
+      'parentContact',
+    ])
+  })
+
+  it('menghitung umur sebelum dan sesudah ulang tahun', () => {
+    expect(getAge('2008-12-19', new Date(2026, 11, 18))).toBe(17)
+    expect(getAge('2008-12-18', new Date(2026, 11, 18))).toBe(18)
+  })
+})
+
+describe('pembayaran', () => {
+  it('tidak membuat tagihan ganda saat diklik dua kali', async () => {
+    createOrder(jakarta, { festival: 2 })
+    const first = payOrder('Rangga', { delay: 1 })
+    const second = payOrder('Rangga', { delay: 1 })
+    expect(second).toBe(first)
+    await first
+    expect(readOrder()?.status).toBe('paid')
+  })
+
+  it('tetap menunggu bayar saat gagal, dan menolak saat waktu habis', async () => {
+    createOrder(jakarta, { festival: 1 })
+    await expect(payOrder('Rangga', { fail: true, delay: 1 })).rejects.toThrow(
+      'declined',
+    )
+    expect(readOrder()?.status).toBe('waiting')
+    createOrder(jakarta, { festival: 1 }, Date.now() - 16 * 60_000)
+    await expect(payOrder('Rangga', { delay: 1 })).rejects.toThrow('expired')
+  })
+})

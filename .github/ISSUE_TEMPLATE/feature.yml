@@ -1,0 +1,24 @@
+name: Halaman atau fitur
+description: Satu pekerjaan yang bisa direview sekali duduk
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah
+      description: Siapa yang butuh ini, dan kenapa?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Batasan
+      description: Apa yang ikut dikerjakan, dan apa yang tidak?
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Selesai jika
+      description: Hal yang bisa dilihat dan dicoba, bukan "tampilannya bagus".
+    validations:
+      required: true
