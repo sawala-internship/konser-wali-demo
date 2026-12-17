@@ -49,6 +49,7 @@ Desain di Stitch dan `docs/design` menentukan tata letak. Ikuti dulu, baru usulk
 - Setiap isian punya label. Tombol yang hanya berisi ikon punya nama.
 - Kontras teks minimal 4,5:1. Area sentuh minimal 44 px.
 - Status ditulis dengan teks, tidak hanya dengan warna.
+- Cek otomatisnya `pnpm a11y`. Jangan pakai `npx @axe-core/cli`, karena butuh Chrome terpasang. Alat ini tidak menangkap semuanya, jadi tetap coba dengan keyboard.
 
 ## Laporan akhir
 
