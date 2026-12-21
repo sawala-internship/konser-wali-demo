@@ -1,6 +1,6 @@
 # Rencana: Halaman Pembayaran (`/pembayaran`)
 
-Status: `DISETUJUI`. Issue: #3
+Status: `SELESAI`. Issue: #3
 
 ## Tujuan
 
@@ -314,12 +314,12 @@ Jawaban pertanyaan terbuka, dan rencana disetujui. Nomor merujuk ke daftar perta
 - [x] Tanpa footer, rupiah memakai Inter, kode pesanan dan hitung mundur memakai mono
 - [x] Tidak ada scroll ke samping di 360 px, sesuai desain di 390 px dan 1280 px
 - [x] Bisa dipakai penuh dengan keyboard, fokus terlihat, area sentuh minimal 44 px
-- [ ] Branch sudah di-rebase ke hasil merge #2
+- [x] Branch sudah di-rebase ke hasil merge #2
 - [x] `pnpm check`, `pnpm build`, `pnpm a11y` lolos, termasuk audit `/pembayaran` dengan pesanan aktif
 
 ## Hasil
 
-Dikerjakan 2026-12-21. Status tetap `DISETUJUI`, karena satu kriteria belum bisa dicentang: **rebase ke hasil merge #2 (A4) menunggu**. Langkah itu butuh commit dan merge yang belum diizinkan. Semua perubahan masih uncommitted di worktree ini. Setelah rebase, `pnpm check`, `pnpm build`, `pnpm a11y`, dan `pnpm test:e2e` perlu dijalankan ulang (langkah 16–17).
+Dikerjakan 2026-12-21. Status `SELESAI`. Di-merge ke `main` lokal 2026-12-21 dengan urutan #2, #3, #4 (A4). Setelah rebase dan merge, `pnpm check`, `pnpm build`, dan seluruh `pnpm test:e2e` (termasuk `aksesibilitas`) lolos lagi di #3 dan #4, dan alur detail → pembayaran → berhasil dicoba di Chromium pada 390 dan 1280 px. Rebase hanya berkonflik di `CHANGELOG.md`. Setelah rebase: Vitest 43 tes dan e2e 39 tes lolos (langkah 16–17).
 
 ### Cek yang dijalankan
 
@@ -339,7 +339,6 @@ Belum dijalankan:
 - Pembaca layar sungguhan (VoiceOver/NVDA). Yang dicek hanya `role="status"`, `role="alert"`, dan isi region `aria-live` lewat Playwright.
 - Enter dua kali dan klik di bar HP lalu kartu desktop tidak diuji terpisah. Yang diuji `dblclick()`, ditambah tes Vitest bahwa `payOrder` mengembalikan promise yang sama.
 - Halaman tidak dibuka lagi di browser setelah perubahan terakhir (`aria-labelledby` di radio, tes). Perubahan itu tidak mengubah tampilan, dan e2e setelahnya lolos.
-- Rebase (A4), lihat di atas.
 
 ### Temuan saat implementasi
 

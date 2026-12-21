@@ -1,6 +1,6 @@
 # Rencana: Detail Event (`/konser/[slug]`)
 
-Status: `DISETUJUI`. Issue: #2
+Status: `SELESAI`. Issue: #2
 
 ## Tujuan
 
@@ -286,11 +286,11 @@ Nomor mengikuti daftar "Janggal dan pertanyaan" versi sebelumnya.
 - [x] Tidak ada scroll ke samping di 360 px, tampilan sesuai desain di 390 dan 1280 px, satu kolom di bawah 1024 px
 - [x] Semua bisa dipakai dengan keyboard, fokus terlihat, area sentuh minimal 44 px
 - [x] `pnpm check`, `pnpm build`, dan `pnpm a11y` lolos
-- [ ] Cek yang sama lolos lagi setelah rebase ke `main` terbaru (A4)
+- [x] Cek yang sama lolos lagi setelah rebase ke `main` terbaru (A4)
 
 ## Hasil
 
-Status tetap `DISETUJUI`: semua kriteria sudah dicek kecuali rebase ke `main` terbaru (A4), yang menunggu izin commit dan merge.
+Status `SELESAI`: semua kriteria sudah dicek. Di-merge ke `main` lokal 2026-12-21 dengan urutan #2, #3, #4 (A4). Setelah rebase dan merge, `pnpm check`, `pnpm build`, dan seluruh `pnpm test:e2e` (termasuk `aksesibilitas`) lolos lagi di #3 dan #4, dan alur detail → pembayaran → berhasil dicoba di Chromium pada 390 dan 1280 px. Branch ini di-merge pertama, jadi tidak perlu rebase.
 
 ### Yang dibuat
 
@@ -323,6 +323,5 @@ Status tetap `DISETUJUI`: semua kriteria sudah dicek kecuali rebase ke `main` te
 
 ### Belum
 
-- Rebase ke `main` terbaru (A4) belum dikerjakan karena butuh commit dan merge yang belum diizinkan. Setelah rebase, `pnpm check`, `pnpm build`, `pnpm a11y`, dan e2e perlu dijalankan lagi.
 - Screen reader sungguhan (VoiceOver/NVDA) belum dicoba. Pengumuman `aria-live` dan `role="alert"` baru dicek lewat DOM dan axe.
-- `docs/design/README.md` dan `CHANGELOG.md` ikut merge: README diperbarui saat merge (A13). CHANGELOG sudah mendapat satu baris.
+- Sudah dikerjakan saat merge: `docs/design/README.md` diperbarui (A13), dan `CHANGELOG.md` mendapat satu baris.

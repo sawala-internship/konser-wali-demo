@@ -1,11 +1,21 @@
+import type { Metadata } from 'next'
+
+import { OrderSuccess, SuccessHeader } from '@/features/orders'
+
+export const metadata: Metadata = {
+  title: 'Tiketmu aman',
+}
+
 export default function Page() {
   return (
-    <main id="konten" className="mx-auto max-w-[1200px] px-4 py-12">
-      <h1 className="text-2xl">Berhasil</h1>
-      <p className="mt-2 text-muted-foreground">
-        Belum dibuat. Dikerjakan lewat issue #4, desainnya di
-        docs/design/04-berhasil-hp.png.
-      </p>
-    </main>
+    <>
+      <SuccessHeader />
+      <main
+        id="konten"
+        className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-4 py-6 md:px-8 md:py-8"
+      >
+        <OrderSuccess />
+      </main>
+    </>
   )
 }
