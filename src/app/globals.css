@@ -76,6 +76,21 @@
   }
 }
 
+/* Cetak e-ticket: browser tidak mencetak latar, jadi token dibalik ke terang. */
+@media print {
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #040506;
+    --card: #ffffff;
+    --card-foreground: #040506;
+    --secondary: #ffffff;
+    --muted-foreground: #454647;
+    --border: #9c9c9d;
+    --success: #040506;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

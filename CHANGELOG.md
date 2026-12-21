@@ -4,6 +4,7 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
+- Halaman berhasil (`/berhasil`) dengan e-ticket ber-QR unik per tiket, cetak ke PDF, file kalender, dan bagikan ke WhatsApp tanpa QR atau kode tiket. Kondisi tanpa pesanan, menunggu bayar, waktu habis, dan gagal tidak menampilkan tiket (issue #4).
 - Halaman pembayaran (`/pembayaran`) dengan form pembeli, persetujuan orang tua, cara bayar, ringkasan, hitung mundur 15 menit, serta kondisi menunggu, gagal, waktu habis, dan tanpa pesanan, plus fixture pesanan dummy untuk tes (issue #3).
 - Halaman detail event (`/konser/[slug]`): info kota, pilihan tiket maksimal 4 dengan pesan batas, kategori sold out, ringkasan "Total sementara", dan "Lanjut Bayar" yang membuat pesanan lalu membuka `/pembayaran`. Kota yang tidak dikenal menjadi 404 (issue #2).
 - Halaman landing (`/`) dengan navbar, hero, jadwal konser 3 kota, highlight acara, FAQ akordeon, dan footer sesuai desain Stitch dan PRD (issue #1).
