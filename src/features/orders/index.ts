@@ -22,3 +22,6 @@ export {
   type Selection,
 } from './rules'
 export { useOrder } from './use-order'
+export { OrderSummary } from './components/order-summary'
+export { TicketCategories } from './components/ticket-categories'
+export { TicketSelectionProvider } from './components/ticket-selection'

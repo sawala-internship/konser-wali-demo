@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { MapPin } from 'lucide-react'
 
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -16,31 +15,7 @@ import { cn } from '@/lib/utils'
 
 import { concerts, lowestPrice } from '../data/concerts'
 import { landingCopy } from '../data/highlights'
-import type { StockStatus } from '../types'
-
-const stockBadgeConfig: Record<
-  StockStatus,
-  {
-    label: string
-    variant: 'success' | 'brand' | 'outline'
-    dotClass?: string
-  }
-> = {
-  available: {
-    label: 'Masih ada',
-    variant: 'success',
-    dotClass: 'bg-success',
-  },
-  low: {
-    label: 'Hampir habis',
-    variant: 'brand',
-    dotClass: 'bg-brand',
-  },
-  'sold-out': {
-    label: 'Sold out',
-    variant: 'outline',
-  },
-}
+import { StockBadge } from './stock-badge'
 
 /** Daftar kartu jadwal konser Wali per kota dengan status stok terkini. */
 export function ConcertSchedule() {
@@ -74,7 +49,6 @@ export function ConcertSchedule() {
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
             {concerts.map((concert) => {
-              const badge = stockBadgeConfig[concert.status]
               const isSoldOut = concert.status === 'sold-out'
 
               return (
@@ -87,18 +61,7 @@ export function ConcertSchedule() {
                       {formatDate(concert.date)}
                     </p>
                     <CardAction>
-                      <Badge variant={badge.variant}>
-                        {badge.dotClass && (
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              'size-1.5 rounded-full',
-                              badge.dotClass,
-                            )}
-                          />
-                        )}
-                        <span>{badge.label}</span>
-                      </Badge>
+                      <StockBadge status={concert.status} />
                     </CardAction>
                   </CardHeader>
 

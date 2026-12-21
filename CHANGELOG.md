@@ -4,6 +4,7 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
+- Halaman detail event (`/konser/[slug]`): info kota, pilihan tiket maksimal 4 dengan pesan batas, kategori sold out, ringkasan "Total sementara", dan "Lanjut Bayar" yang membuat pesanan lalu membuka `/pembayaran`. Kota yang tidak dikenal menjadi 404 (issue #2).
 - Halaman landing (`/`) dengan navbar, hero, jadwal konser 3 kota, highlight acara, FAQ akordeon, dan footer sesuai desain Stitch dan PRD (issue #1).
 - Kontrak API "buat pesanan" beserta tesnya, supaya frontend dan backend bisa mulai bersamaan.
 - Skill `kelola-issue` dan template prompt slicing, supaya issue dan permintaan ke agent bentuknya seragam.
