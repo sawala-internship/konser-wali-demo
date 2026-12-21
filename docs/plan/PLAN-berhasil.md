@@ -278,7 +278,7 @@ Semua state dibuat dengan fungsi yang sudah ada di `src/features/orders` (`creat
 
 ## Hasil
 
-Dikerjakan 2026-12-21. Semua perubahan belum di-commit.
+Dikerjakan 2026-12-21. Di-merge ke `main` lokal 2026-12-21 dengan urutan #2, #3, #4 (A4). Setelah rebase dan merge, `pnpm check`, `pnpm build`, dan seluruh `pnpm test:e2e` (termasuk `aksesibilitas`) lolos lagi di #3 dan #4, dan alur detail → pembayaran → berhasil dicoba di Chromium pada 390 dan 1280 px. Rebase berkonflik di `CHANGELOG.md` dan `src/features/orders/index.ts` (keduanya hanya tambahan baris). Setelah rebase: Vitest 68 tes dan e2e 65 tes lolos.
 
 ### Yang dibuat
 
@@ -330,8 +330,6 @@ Dikerjakan 2026-12-21. Semua perubahan belum di-commit.
 
 ### Belum dikerjakan
 
-- **Langkah 6 (rebase ke hasil merge #2 dan #3):** menunggu izin commit dan merge (A4). Branch ini membawa salinan byte-identik `empty.tsx`, `order-store.ts`, dan `tests/e2e/fixtures/order.ts`. Di `index.ts` hanya ada baris ekspor `ORDER_STORAGE_KEY` yang sama dengan #3, sehingga konflik yang tersisa diperkirakan hanya di `src/features/orders/index.ts` (ekspor `HOLD_MINUTES` milik #3 dan ekspor `OrderSuccess`/`SuccessHeader` milik #4) dan `CHANGELOG.md`.
-- **Alur asli dari `/pembayaran`:** belum dicoba, karena halaman pembayaran belum ada di branch ini.
 - **Dialog cetak sungguhan:** tidak dibuka. Tes mengganti `window.print`, lalu hasil cetaknya dicek lewat `emulateMedia` dan `page.pdf()`.
 - **Screenshot cetak:** sempat menangkap warna badge yang masih transisi (`transition-[color]` bawaan `Badge`). Nilai CSS-nya sudah benar (`--success: #040506`), dan PDF tidak terpengaruh.
-- **`docs/design/README.md`:** perlu diperbarui saat merge (Temuan).
+- Sudah dikerjakan saat merge: langkah 6 (rebase, salinan `empty.tsx`, `order-store.ts`, dan fixture identik dengan `main`), alur asli dari `/pembayaran` (2 tiket Jakarta, 390 dan 1280 px), dan pembaruan `docs/design/README.md`.
