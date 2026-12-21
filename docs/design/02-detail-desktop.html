@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Event (Desktop) — Wali Live in Jakarta</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="b7fcad916e7b5c3e===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              surface: '#040506',
+              'on-surface': '#ffffff',
+              'surface-card': '#07080a',
+              'on-surface-card': '#ffffff',
+              'surface-input': '#111214',
+              'on-surface-input': '#ffffff',
+              'on-surface-muted': '#9c9c9d',
+              outline: '#363739',
+              'outline-subtle': '#222325',
+              primary: '#e6e6e6',
+              'on-primary': '#454647',
+              accent: '#ff6363',
+              'on-accent': '#040506',
+              error: '#ff8a8a',
+              'on-error': '#040506',
+              success: '#59d499',
+              'on-success': '#040506',
+            },
+            borderRadius: {
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '8px',
+              lg: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              'section-mobile': '48px',
+              'section-desktop': '96px',
+              'page-margin': '16px',
+            },
+            fontFamily: {
+              display: ['"Inter"', 'sans-serif'],
+              headline: ['"Inter"', 'sans-serif'],
+              title: ['"Inter"', 'sans-serif'],
+              body: ['"Inter"', 'sans-serif'],
+              label: ['"Inter"', 'sans-serif'],
+              mono: ['"Geist Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': [
+                '56px',
+                {
+                  lineHeight: '62px',
+                  letterSpacing: '-1.1px',
+                  fontWeight: '400',
+                },
+              ],
+              'display-lg-mobile': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.6px',
+                  fontWeight: '400',
+                },
+              ],
+              'headline-lg': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.5px',
+                  fontWeight: '500',
+                },
+              ],
+              'headline-lg-mobile': [
+                '24px',
+                {
+                  lineHeight: '30px',
+                  letterSpacing: '-0.3px',
+                  fontWeight: '500',
+                },
+              ],
+              'title-md': [
+                '18px',
+                {
+                  lineHeight: '24px',
+                  letterSpacing: '-0.2px',
+                  fontWeight: '600',
+                },
+              ],
+              'body-md': [
+                '16px',
+                { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'body-sm': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'label-lg': [
+                '15px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' },
+              ],
+              'label-sm': [
+                '12px',
+                {
+                  lineHeight: '16px',
+                  letterSpacing: '0.2px',
+                  fontWeight: '500',
+                },
+              ],
+              'mono-md': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' },
+              ],
+            },
+            transitionDuration: {
+              'state-change': '100ms',
+              'surface-enter': '200ms',
+              'surface-exit': '150ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+              'surface-enter': '0ms',
+              'surface-exit': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+              'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+            },
+          },
+        },
+      }
+      if (typeof module !== 'undefined')
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body selection:text-on-accent antialiased selection:bg-accent"
+  >
+    <div class="flex min-h-screen flex-col">
+      <!-- Contextual Header -->
+      <header class="bg-surface/95 border-outline sticky top-0 z-40 border-b">
+        <div
+          class="px-gutter-xl gap-gutter-md mx-auto flex h-[72px] max-w-[1200px] items-center justify-between"
+        >
+          <div class="gap-gutter-md flex min-w-0 items-center">
+            <!-- COMPONENT: button-icon -->
+            <a
+              href="../landing-page-desktop/LandingPageDesktop.html"
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              aria-label="Kembali ke halaman utama"
+              class="bg-surface-card text-on-surface border-outline hover:bg-surface-input duration-state-change ease-state-change inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+                >arrow_back</span
+              >
+            </a>
+            <div class="flex min-w-0 flex-col">
+              <span
+                class="font-title text-title-md text-on-surface truncate"
+                data-design-text-token="title-md"
+                >Wali Live in Jakarta — Tur 2026</span
+              >
+              <span
+                class="text-label-sm text-on-surface-muted font-mono"
+                data-design-text-token="label-sm"
+                >Minggu, 14 Jun 2026 · Tennis Indoor Senayan</span
+              >
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <button
+            type="button"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-card text-on-surface border-outline font-label text-label-sm hover:bg-surface-input duration-state-change inline-flex min-h-[44px] items-center justify-center rounded-md border transition-colors"
+          >
+            <span
+              class="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+              >share</span
+            >
+            <span data-design-text-token="label-sm">Bagikan</span>
+          </button>
+        </div>
+      </header>
+
+      <main
+        class="px-gutter-xl py-gutter-xl gap-gutter-xl mx-auto grid w-full max-w-[1200px] flex-1 grid-cols-12 items-start"
+      >
+        <!-- Left Column (7 cols): Event Info, Ticket Categories, Terms -->
+        <div class="gap-gutter-xl col-span-7 flex flex-col">
+          <!-- Event Banner & Key Info -->
+          <section
+            aria-labelledby="event-title"
+            class="gap-gutter-lg flex flex-col"
+          >
+            <div
+              class="border-outline bg-surface-card relative overflow-hidden rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
+            >
+              <img
+                src="DATA_URI"
+                alt="Poster Konser Wali Live in Jakarta"
+                class="h-[280px] w-full object-cover"
+                data-stitch-original-src="f69fde0b5cc6ff0d===../../images/wali_concert_hero.jpg"
+              />
+              <div
+                class="from-surface pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent opacity-80"
+              ></div>
+              <div
+                class="bottom-gutter-md left-gutter-md right-gutter-md gap-gutter-sm absolute flex items-center justify-between"
+              >
+                <!-- COMPONENT: badge-success -->
+                <span
+                  data-component-id="badge-success"
+                  data-component-type="badge"
+                  data-component-variant="success"
+                  role="status"
+                  class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline font-label text-label-sm inline-flex items-center rounded-md border text-success"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-success"
+                    aria-hidden="true"
+                  ></span>
+                  <span data-design-text-token="label-sm">Tiket tersedia</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="gap-gutter-xs flex flex-col">
+              <h1
+                id="event-title"
+                class="font-headline text-headline-lg text-on-surface text-balance"
+                data-design-text-token="headline-lg"
+              >
+                Wali Live in Jakarta — Tur 2026
+              </h1>
+              <p
+                class="font-body text-body-md text-on-surface-muted text-pretty"
+                data-design-text-token="body-md"
+              >
+                Konser tunggal 90 menit penuh di ibu kota bersama formasi
+                lengkap Wali.
+              </p>
+            </div>
+
+            <div class="gap-gutter-md grid grid-cols-3">
+              <div
+                class="p-gutter-md bg-surface-card border-outline gap-gutter-xs flex flex-col rounded-lg border"
+              >
+                <div
+                  class="gap-gutter-xs text-on-surface-muted flex items-center"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                    >calendar_today</span
+                  >
+                  <span
+                    class="font-label text-label-sm"
+                    data-design-text-token="label-sm"
+                    >Tanggal</span
+                  >
+                </div>
+                <span
+                  class="font-body text-body-sm text-on-surface"
+                  data-design-text-token="body-sm"
+                  >Minggu, 14 Jun 2026</span
+                >
+              </div>
+
+              <div
+                class="p-gutter-md bg-surface-card border-outline gap-gutter-xs flex flex-col rounded-lg border"
+              >
+                <div
+                  class="gap-gutter-xs text-on-surface-muted flex items-center"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                    >schedule</span
+                  >
+                  <span
+                    class="font-label text-label-sm"
+                    data-design-text-token="label-sm"
+                    >Jam Acara</span
+                  >
+                </div>
+                <span
+                  class="font-body text-body-sm text-on-surface tabular-nums"
+                  data-design-text-token="body-sm"
+                  >Gate 16.30 · Mulai 20.00</span
+                >
+              </div>
+
+              <div
+                class="p-gutter-md bg-surface-card border-outline gap-gutter-xs flex flex-col rounded-lg border"
+              >
+                <div
+                  class="gap-gutter-xs text-on-surface-muted flex items-center"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                    >location_on</span
+                  >
+                  <span
+                    class="font-label text-label-sm"
+                    data-design-text-token="label-sm"
+                    >Venue</span
+                  >
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Tennis+Indoor+Senayan+Jakarta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-body text-body-sm text-accent hover:underline"
+                  data-design-text-token="body-sm"
+                >
+                  Tennis Indoor Senayan
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ticket Selection Section -->
+          <section
+            aria-labelledby="ticket-heading"
+            class="gap-gutter-md flex flex-col"
+          >
+            <div class="gap-gutter-xs flex flex-col">
+              <h2
+                id="ticket-heading"
+                class="font-headline text-headline-lg text-on-surface text-balance"
+                data-design-text-token="headline-lg"
+              >
+                Mau nonton dari mana?
+              </h2>
+              <p
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+              >
+                Pilih kategori dan jumlah tiket (maksimal 4 tiket per
+                transaksi).
+              </p>
+            </div>
+
+            <div
+              id="limit-alert"
+              hidden
+              role="alert"
+              class="p-gutter-md bg-surface-card border-error gap-gutter-sm flex items-center rounded-lg border"
+            >
+              <span
+                class="material-symbols-outlined text-error shrink-0 text-[20px]"
+                aria-hidden="true"
+                >error</span
+              >
+              <p
+                class="font-body text-body-sm text-error"
+                data-design-text-token="body-sm"
+              >
+                Maksimal 4 tiket per orang, biar yang lain kebagian.
+              </p>
+            </div>
+
+            <div class="gap-gutter-md flex flex-col">
+              <!-- Category 1: Festival -->
+              <!-- COMPONENT: card-action -->
+              <article
+                data-component-id="card-action"
+                data-component-type="card"
+                data-component-variant="action"
+                class="p-gutter-lg bg-surface-card border-outline gap-gutter-lg flex items-center justify-between rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <div class="gap-gutter-sm flex items-center">
+                    <h3
+                      class="font-title text-title-md text-on-surface"
+                      data-design-text-token="title-md"
+                    >
+                      Festival (Berdiri)
+                    </h3>
+                    <!-- COMPONENT: badge-success -->
+                    <span
+                      data-component-id="badge-success"
+                      data-component-type="badge"
+                      data-component-variant="success"
+                      role="status"
+                      class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline font-label text-label-sm inline-flex shrink-0 items-center rounded-md border text-success"
+                    >
+                      <span
+                        class="h-1.5 w-1.5 rounded-full bg-success"
+                        aria-hidden="true"
+                      ></span>
+                      <span data-design-text-token="label-sm">Masih ada</span>
+                    </span>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Area depan panggung tanpa kursi, bebas nyanyi bareng lebih
+                    dekat.
+                  </p>
+                  <p
+                    class="text-mono-md text-on-surface pt-gutter-xs font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    Rp 175.000
+                  </p>
+                </div>
+
+                <div class="gap-gutter-sm flex shrink-0 items-center">
+                  <button
+                    type="button"
+                    data-action="decrease"
+                    data-target="festival"
+                    aria-label="Kurangi tiket Festival"
+                    disabled
+                    class="bg-surface-input text-on-surface border-outline hover:bg-surface duration-state-change inline-flex h-[44px] w-[44px] items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >remove</span
+                    >
+                  </button>
+                  <span
+                    data-qty="festival"
+                    class="text-mono-md text-on-surface w-[28px] text-center font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                    >0</span
+                  >
+                  <button
+                    type="button"
+                    data-action="increase"
+                    data-target="festival"
+                    aria-label="Tambah tiket Festival"
+                    class="bg-surface-input text-on-surface border-outline duration-state-change inline-flex h-[44px] w-[44px] items-center justify-center rounded-md border transition-colors hover:border-accent"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >add</span
+                    >
+                  </button>
+                </div>
+              </article>
+
+              <!-- Category 2: Tribun VIP -->
+              <!-- COMPONENT: card-action -->
+              <article
+                data-component-id="card-action"
+                data-component-type="card"
+                data-component-variant="action"
+                class="p-gutter-lg bg-surface-card border-outline gap-gutter-lg flex items-center justify-between rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <div class="gap-gutter-sm flex items-center">
+                    <h3
+                      class="font-title text-title-md text-on-surface"
+                      data-design-text-token="title-md"
+                    >
+                      Tribun VIP (Duduk)
+                    </h3>
+                    <!-- COMPONENT: badge-warning -->
+                    <span
+                      data-component-id="badge-warning"
+                      data-component-type="badge"
+                      data-component-variant="warning"
+                      role="status"
+                      class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline font-label text-label-sm inline-flex shrink-0 items-center rounded-md border text-accent"
+                    >
+                      <span
+                        class="h-1.5 w-1.5 rounded-full bg-accent"
+                        aria-hidden="true"
+                      ></span>
+                      <span data-design-text-token="label-sm"
+                        >Hampir habis</span
+                      >
+                    </span>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted text-balance"
+                    data-design-text-token="body-sm"
+                  >
+                    Posisi tengah paling jelas, jalur masuk cepat, plus lanyard
+                    resmi tur 2026.
+                  </p>
+                  <p
+                    class="text-mono-md text-on-surface pt-gutter-xs font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                  >
+                    Rp 350.000
+                  </p>
+                </div>
+
+                <div class="gap-gutter-sm flex shrink-0 items-center">
+                  <button
+                    type="button"
+                    data-action="decrease"
+                    data-target="vip"
+                    aria-label="Kurangi tiket Tribun VIP"
+                    disabled
+                    class="bg-surface-input text-on-surface border-outline hover:bg-surface duration-state-change inline-flex h-[44px] w-[44px] items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >remove</span
+                    >
+                  </button>
+                  <span
+                    data-qty="vip"
+                    class="text-mono-md text-on-surface w-[28px] text-center font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                    >0</span
+                  >
+                  <button
+                    type="button"
+                    data-action="increase"
+                    data-target="vip"
+                    aria-label="Tambah tiket Tribun VIP"
+                    class="bg-surface-input text-on-surface border-outline duration-state-change inline-flex h-[44px] w-[44px] items-center justify-center rounded-md border transition-colors hover:border-accent"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >add</span
+                    >
+                  </button>
+                </div>
+              </article>
+
+              <!-- Category 3: Tribun Reguler (Sold Out) -->
+              <!-- COMPONENT: card-action -->
+              <article
+                data-component-id="card-action"
+                data-component-type="card"
+                data-component-variant="action"
+                class="p-gutter-lg bg-surface-card border-outline-subtle gap-gutter-lg flex items-center justify-between rounded-lg border opacity-80"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <div class="gap-gutter-sm flex items-center">
+                    <h3
+                      class="font-title text-title-md text-on-surface-muted"
+                      data-design-text-token="title-md"
+                    >
+                      Tribun Reguler
+                    </h3>
+                    <!-- COMPONENT: badge-muted -->
+                    <span
+                      data-component-id="badge-muted"
+                      data-component-type="badge"
+                      data-component-variant="status"
+                      role="status"
+                      class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline text-on-surface-muted font-label text-label-sm inline-flex shrink-0 items-center rounded-md border"
+                    >
+                      <span data-design-text-token="label-sm">Sold out</span>
+                    </span>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Yah, kategori ini udah ludes. Cek yang lain, yuk!
+                  </p>
+                </div>
+
+                <p
+                  class="text-mono-md text-on-surface-muted shrink-0 font-mono tabular-nums"
+                  data-design-text-token="mono-md"
+                >
+                  Rp 225.000
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Syarat & Ketentuan -->
+          <section
+            aria-labelledby="terms-heading"
+            class="gap-gutter-md flex flex-col"
+          >
+            <h2
+              id="terms-heading"
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Syarat sebelum beli
+            </h2>
+
+            <!-- COMPONENT: accordion-group -->
+            <div
+              data-component-id="accordion-group"
+              data-component-type="accordion"
+              data-component-variant="group"
+              class="gap-gutter-sm flex flex-col"
+            >
+              <details
+                class="group bg-surface-card border-outline rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <summary
+                  class="gap-gutter-md px-gutter-lg py-gutter-md flex min-h-[52px] cursor-pointer list-none items-center justify-between rounded-lg select-none"
+                >
+                  <span
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                    >Aturan usia penonton</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted duration-state-change shrink-0 text-[20px] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                    >expand_more</span
+                  >
+                </summary>
+                <div
+                  class="px-gutter-lg pb-gutter-lg border-outline-subtle border-t pt-0"
+                >
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted pt-gutter-md"
+                    data-design-text-token="body-sm"
+                  >
+                    Penonton 13–17 tahun wajib mengisi persetujuan dan kontak
+                    orang tua di halaman pembayaran. Anak di bawah 13 tahun
+                    wajib didampingi orang tua.
+                  </p>
+                </div>
+              </details>
+
+              <details
+                class="group bg-surface-card border-outline rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <summary
+                  class="gap-gutter-md px-gutter-lg py-gutter-md flex min-h-[52px] cursor-pointer list-none items-center justify-between rounded-lg select-none"
+                >
+                  <span
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                    >Barang yang tidak boleh dibawa</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted duration-state-change shrink-0 text-[20px] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                    >expand_more</span
+                  >
+                </summary>
+                <div
+                  class="px-gutter-lg pb-gutter-lg border-outline-subtle border-t pt-0"
+                >
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted pt-gutter-md"
+                    data-design-text-token="body-sm"
+                  >
+                    Dilarang membawa senjata tajam, kamera DSLR/mirrorless
+                    profesional, makanan &amp; minuman dari luar, rokok
+                    elektrik, serta laser pointer.
+                  </p>
+                </div>
+              </details>
+
+              <details
+                class="group bg-surface-card border-outline rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <summary
+                  class="gap-gutter-md px-gutter-lg py-gutter-md flex min-h-[52px] cursor-pointer list-none items-center justify-between rounded-lg select-none"
+                >
+                  <span
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                    >Kebijakan refund &amp; penukaran</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted duration-state-change shrink-0 text-[20px] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                    >expand_more</span
+                  >
+                </summary>
+                <div
+                  class="px-gutter-lg pb-gutter-lg border-outline-subtle border-t pt-0"
+                >
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted pt-gutter-md"
+                    data-design-text-token="body-sm"
+                  >
+                    Tiket yang sudah dibeli tidak dapat di-refund atau
+                    dipindahtangankan, kecuali acara dibatalkan oleh
+                    penyelenggara.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column (5 cols, Sticky): Stage Map & Checkout Summary -->
+        <aside class="gap-gutter-md sticky top-[96px] col-span-5 flex flex-col">
+          <!-- Stage & Zone Layout Mini-Map -->
+          <div
+            class="p-gutter-lg bg-surface-card border-outline gap-gutter-sm flex flex-col rounded-lg border"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-label text-label-sm text-on-surface-muted"
+                data-design-text-token="label-sm"
+                >DENAH ZONA PANGGUNG</span
+              >
+              <span
+                class="text-label-sm text-on-surface-muted font-mono"
+                data-design-text-token="label-sm"
+                >NON-SEATED / ZONA</span
+              >
+            </div>
+            <svg
+              viewBox="0 0 340 120"
+              class="h-auto w-full"
+              role="img"
+              aria-label="Denah posisi panggung, area Festival, Tribun VIP, dan Tribun Reguler"
+            >
+              <rect
+                x="70"
+                y="6"
+                width="200"
+                height="24"
+                rx="6"
+                fill="#111214"
+                stroke="#ff6363"
+                stroke-width="1.5"
+              ></rect>
+              <text
+                x="170"
+                y="22"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-family="Inter, sans-serif"
+                font-size="11"
+                font-weight="600"
+              >
+                PANGGUNG WALI
+              </text>
+              <rect
+                x="55"
+                y="38"
+                width="230"
+                height="32"
+                rx="6"
+                fill="#111214"
+                stroke="#363739"
+                stroke-width="1"
+              ></rect>
+              <text
+                x="170"
+                y="58"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-family="Inter, sans-serif"
+                font-size="11"
+              >
+                FESTIVAL (BERDIRI)
+              </text>
+              <rect
+                x="70"
+                y="78"
+                width="200"
+                height="34"
+                rx="6"
+                fill="#111214"
+                stroke="#363739"
+                stroke-width="1"
+              ></rect>
+              <text
+                x="170"
+                y="99"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-family="Inter, sans-serif"
+                font-size="11"
+              >
+                TRIBUN VIP
+              </text>
+              <rect
+                x="8"
+                y="38"
+                width="38"
+                height="74"
+                rx="6"
+                fill="#07080a"
+                stroke="#222325"
+                stroke-width="1"
+              ></rect>
+              <text
+                x="27"
+                y="79"
+                text-anchor="middle"
+                fill="#9c9c9d"
+                font-family="Inter, sans-serif"
+                font-size="9"
+              >
+                REG
+              </text>
+              <rect
+                x="294"
+                y="38"
+                width="38"
+                height="74"
+                rx="6"
+                fill="#07080a"
+                stroke="#222325"
+                stroke-width="1"
+              ></rect>
+              <text
+                x="313"
+                y="79"
+                text-anchor="middle"
+                fill="#9c9c9d"
+                font-family="Inter, sans-serif"
+                font-size="9"
+              >
+                REG
+              </text>
+            </svg>
+          </div>
+
+          <!-- Sticky Order Summary Box -->
+          <div
+            class="p-gutter-lg bg-surface-card border-outline gap-gutter-md flex flex-col rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+          >
+            <div
+              class="border-outline-subtle pb-gutter-sm flex items-center justify-between border-b"
+            >
+              <span
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+                >Ringkasan pilihan</span
+              >
+              <span
+                id="summary-label"
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+                >Pilih tiketnya dulu, ya.</span
+              >
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span
+                class="font-body text-body-md text-on-surface-muted"
+                data-design-text-token="body-md"
+                >Total sementara</span
+              >
+              <span
+                id="summary-total"
+                class="text-title-md text-on-surface font-mono tabular-nums"
+                data-design-text-token="title-md"
+                >Rp 0</span
+              >
+            </div>
+
+            <!-- COMPONENT: button-primary-disabled -->
+            <button
+              id="checkout-btn"
+              data-component-id="button-primary-disabled"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              disabled
+              class="gap-gutter-xs px-gutter-lg py-gutter-sm text-on-primary font-label text-label-lg disabled:bg-surface-input disabled:text-on-surface-muted disabled:border-outline duration-state-change ease-state-change inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)] transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:border disabled:opacity-50 disabled:shadow-none"
+            >
+              <span data-design-text-token="label-lg">Lanjut Bayar</span>
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      ;(function () {
+        var MAX_TICKETS = 4
+        var prices = { festival: 175000, vip: 350000 }
+        var counts = { festival: 0, vip: 0 }
+
+        var limitAlert = document.getElementById('limit-alert')
+        var summaryLabel = document.getElementById('summary-label')
+        var summaryTotal = document.getElementById('summary-total')
+        var checkoutBtn = document.getElementById('checkout-btn')
+
+        function formatRupiah(amount) {
+          return 'Rp ' + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+        }
+
+        function updateUI() {
+          var totalQty = counts.festival + counts.vip
+          var totalAmount =
+            counts.festival * prices.festival + counts.vip * prices.vip
+
+          ;['festival', 'vip'].forEach(function (key) {
+            var qtyEl = document.querySelector('[data-qty="' + key + '"]')
+            var decBtn = document.querySelector(
+              '[data-action="decrease"][data-target="' + key + '"]',
+            )
+            if (qtyEl) qtyEl.textContent = counts[key]
+            if (decBtn) decBtn.disabled = counts[key] <= 0
+          })
+
+          if (totalQty === 0) {
+            summaryLabel.textContent = 'Pilih tiketnya dulu, ya.'
+            summaryTotal.textContent = 'Rp 0'
+            checkoutBtn.disabled = true
+          } else {
+            summaryLabel.textContent = totalQty + ' tiket dipilih'
+            summaryTotal.textContent = formatRupiah(totalAmount)
+            checkoutBtn.disabled = false
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-action]')
+          if (!btn) return
+          var action = btn.getAttribute('data-action')
+          var target = btn.getAttribute('data-target')
+          if (!target || typeof counts[target] === 'undefined') return
+          var totalQty = counts.festival + counts.vip
+
+          if (action === 'increase') {
+            if (totalQty >= MAX_TICKETS) {
+              limitAlert.removeAttribute('hidden')
+              return
+            }
+            counts[target] += 1
+            limitAlert.setAttribute('hidden', '')
+          } else if (action === 'decrease' && counts[target] > 0) {
+            counts[target] -= 1
+            limitAlert.setAttribute('hidden', '')
+          }
+          updateUI()
+        })
+
+        updateUI()
+      })()
+    </script>
+  </body>
+</html>
