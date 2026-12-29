@@ -1,5 +1,6 @@
-import { Clock, ListMusic, type LucideIcon } from 'lucide-react'
+import { Clock, ExternalLink, ListMusic, type LucideIcon } from 'lucide-react'
 
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardAction,
@@ -13,6 +14,38 @@ import { type ConcertHighlight, landingCopy } from '../data/highlights'
 const highlightIcons: Record<ConcertHighlight['id'], LucideIcon> = {
   setlist: ListMusic,
   lineup: Clock,
+}
+
+/** Daftar lagu bernomor dengan tautan pencarian YouTube per lagu. */
+function SongList({ songs }: { songs: string[] }) {
+  const { setlist } = landingCopy
+
+  return (
+    <ol className="flex flex-col divide-y border-t">
+      {songs.map((song, index) => (
+        <li key={song} className="flex items-center gap-3 py-1">
+          <span
+            aria-hidden="true"
+            className="w-5 font-mono text-sm text-muted-foreground tabular-nums"
+          >
+            {index + 1}
+          </span>
+          <span className="min-w-0 flex-1 text-sm text-foreground">{song}</span>
+          <Button asChild variant="link">
+            <a
+              href={setlist.listenUrl(song)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {setlist.listenLabel}
+              <span className="sr-only"> {setlist.listenHidden(song)}</span>
+              <ExternalLink aria-hidden="true" />
+            </a>
+          </Button>
+        </li>
+      ))}
+    </ol>
+  )
 }
 
 /** Ringkasan highlight konser: setlist lagu andalan serta lineup dan jam pintu. */
@@ -52,10 +85,13 @@ export function ConcertHighlights() {
                     <Icon className="size-5 text-brand" aria-hidden="true" />
                   </CardAction>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex flex-col gap-4">
                   <p className="text-sm text-muted-foreground">
                     {item.description}
                   </p>
+                  {'songs' in item && item.songs && (
+                    <SongList songs={item.songs} />
+                  )}
                 </CardContent>
               </Card>
             )
