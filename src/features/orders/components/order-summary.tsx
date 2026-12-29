@@ -26,7 +26,7 @@ export function OrderSummary({ className }: { className?: string }) {
     status,
     submit,
   } = useTicketSelection()
-  const { summary } = detailCopy
+  const { summary, tickets } = detailCopy
 
   const statusText =
     concert.categories.length > 0 && !hasAvailableCategory
@@ -82,13 +82,15 @@ export function OrderSummary({ className }: { className?: string }) {
           )}
         </Button>
 
-        {status === 'error' && (
+        {(status === 'error' || status === 'sold-out') && (
           <Alert
             variant="destructive"
             className="col-span-2 row-start-1 mb-2 lg:row-start-4 lg:mb-0"
           >
             <CircleAlert aria-hidden="true" />
-            <AlertDescription>{summary.saveError}</AlertDescription>
+            <AlertDescription>
+              {status === 'sold-out' ? tickets.soldOut : summary.saveError}
+            </AlertDescription>
           </Alert>
         )}
       </div>

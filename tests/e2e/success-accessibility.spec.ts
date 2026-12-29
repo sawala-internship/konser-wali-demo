@@ -3,13 +3,18 @@ import { expect, test } from '@playwright/test'
 
 import { seedOrder, type TestOrderState } from './fixtures/order'
 
-// Kondisi /berhasil yang butuh pesanan. Kondisi tanpa pesanan sudah dicek di
-// aksesibilitas.spec.ts.
-const states: TestOrderState[] = ['lunas', 'aktif', 'habis', 'kota-tidak-ada']
+// The /berhasil states that need an order. The state without one is checked in
+// accessibility.spec.ts.
+const states: TestOrderState[] = [
+  'paid-order',
+  'active',
+  'expired',
+  'unknown-city',
+]
 
 for (const state of states) {
   for (const width of [390, 1280]) {
-    test(`Berhasil (${state}, ${width} px) tidak punya masalah aksesibilitas otomatis`, async ({
+    test(`Success (${state}, ${width} px) has no automated accessibility issues`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 })

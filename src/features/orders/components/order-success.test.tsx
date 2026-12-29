@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { concerts, type Concert } from '@/features/concerts'
 
@@ -16,6 +16,9 @@ const jakarta = concerts.find((concert) => concert.slug === 'jakarta')!
 const bandung = concerts.find((concert) => concert.slug === 'bandung')!
 
 async function seedPaid(concert: Concert, selection: Selection) {
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(Response.json({ id: 'WALI-8921', status: 'paid' })),
+  )
   createOrder(concert, selection)
   return payOrder('Rangga Pratama', { delay: 0 })
 }
@@ -30,13 +33,13 @@ function qrImages() {
 
 beforeEach(() => window.sessionStorage.clear())
 
-describe('halaman berhasil', () => {
+describe('success page', () => {
   it.each([
-    ['1 tiket', { festival: 1 }, 1],
-    ['2 tiket', { festival: 2 }, 2],
-    ['4 tiket dua kategori', { festival: 3, 'tribun-vip': 1 }, 4],
+    ['1 ticket', { festival: 1 }, 1],
+    ['2 tickets', { festival: 2 }, 2],
+    ['4 tickets in two categories', { festival: 3, 'tribun-vip': 1 }, 4],
   ])(
-    'lunas %s: setiap tiket punya kode dan QR sendiri',
+    'paid %s: every ticket has its own code and QR',
     async (_, selection, count) => {
       const order = await seedPaid(jakarta, selection)
       render(<OrderSuccess />)
@@ -63,7 +66,7 @@ describe('halaman berhasil', () => {
     },
   )
 
-  it('menampilkan peringatan QR sebelum QR pertama', async () => {
+  it('shows the QR warning before the first QR', async () => {
     await seedPaid(jakarta, { festival: 2 })
     render(<OrderSuccess />)
     const warning = screen.getByRole('note')
@@ -77,7 +80,7 @@ describe('halaman berhasil', () => {
     ).toBeTruthy()
   })
 
-  it('link WhatsApp tidak berisi nomor pesanan atau kode tiket', async () => {
+  it('the WhatsApp link holds no order number or ticket code', async () => {
     const order = await seedPaid(bandung, { festival: 1 })
     render(<OrderSuccess />)
     const link = screen.getByRole('link', { name: /Bagikan ke WhatsApp/ })
@@ -87,7 +90,7 @@ describe('halaman berhasil', () => {
     expect(text).not.toMatch(/QR/i)
   })
 
-  it('panduan hari-H hanya berisi open gate dan jam mulai dari data', async () => {
+  it('the event day guide only has gate and start times from the data', async () => {
     await seedPaid(jakarta, { festival: 1 })
     render(<OrderSuccess />)
     expect(
@@ -97,7 +100,7 @@ describe('halaman berhasil', () => {
     expect(screen.queryByText(/KTP|gelang/i)).not.toBeInTheDocument()
   })
 
-  it('menyembunyikan baris pemegang kalau nama kosong', () => {
+  it('hides the holder line when there is no name', () => {
     const order: Order = {
       id: 'WALI-260614-8921',
       concertSlug: 'jakarta',
@@ -112,8 +115,8 @@ describe('halaman berhasil', () => {
   })
 })
 
-describe('tanpa pesanan lunas, tiket tidak tampil', () => {
-  it('tanpa pesanan', () => {
+describe('no tickets without a paid order', () => {
+  it('no order', () => {
     render(<OrderSuccess />)
     expect(screen.getByText('Belum ada pesanan.')).toBeInTheDocument()
     expect(
@@ -126,14 +129,14 @@ describe('tanpa pesanan lunas, tiket tidak tampil', () => {
     expect(qrImages()).toHaveLength(0)
   })
 
-  it('data rusak dianggap tanpa pesanan', () => {
-    seedRaw('{rusak')
+  it('treats broken data as no order', () => {
+    seedRaw('{broken')
     render(<OrderSuccess />)
     expect(screen.getByText('Belum ada pesanan.')).toBeInTheDocument()
     expect(qrImages()).toHaveLength(0)
   })
 
-  it('menunggu bayar', () => {
+  it('waiting for payment', () => {
     createOrder(jakarta, { festival: 2 })
     render(<OrderSuccess />)
     expect(screen.getByText('Lagi nunggu pembayaranmu.')).toBeInTheDocument()
@@ -146,7 +149,7 @@ describe('tanpa pesanan lunas, tiket tidak tampil', () => {
     expect(screen.queryByText('Pemegang')).not.toBeInTheDocument()
   })
 
-  it('waktu habis', () => {
+  it('expired', () => {
     createOrder(jakarta, { festival: 2 }, Date.now() - 16 * 60_000)
     render(<OrderSuccess />)
     expect(screen.getByText('Waktunya habis.')).toBeInTheDocument()
@@ -157,12 +160,9 @@ describe('tanpa pesanan lunas, tiket tidak tampil', () => {
   })
 
   it.each([
-    [
-      'konser tidak dikenal',
-      { concertSlug: 'medan', selection: { festival: 1 } },
-    ],
-    ['kategori tidak ada', { concertSlug: 'jakarta', selection: { vvip: 1 } }],
-  ])('gagal: %s', (_, override) => {
+    ['unknown concert', { concertSlug: 'medan', selection: { festival: 1 } }],
+    ['unknown category', { concertSlug: 'jakarta', selection: { vvip: 1 } }],
+  ])('failure: %s', (_, override) => {
     const order: Order = {
       id: 'WALI-260614-8921',
       holdUntil: Date.now() + 60_000,

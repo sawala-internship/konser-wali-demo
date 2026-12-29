@@ -176,7 +176,7 @@ Tes komponen berada di dalam fitur `orders`, jadi boleh mengimpor `readOrder` da
 - Pesanan lama: buka `/konser/bandung`, pilih 1, tekan "Lanjut Bayar", lalu buka `/konser/jakarta`. #2 di-merge sebelum #3, jadi tes ini tidak bergantung pada fixture `tests/e2e/fixtures/order.ts` milik #3.
 - Berhasil: setelah "Lanjut Bayar", cek `expect(page).toHaveURL('/pembayaran')`. Isi pesanannya dicek di tes Vitest. Setelah #3 di-merge, tes ini boleh membaca pesanan lewat `ORDER_STORAGE_KEY` (A1), tetapi itu tidak menjadi syarat selesai #2.
 - 404: `const response = await page.goto('/konser/medan')`, lalu `expect(response?.status()).toBe(404)` dan judul "Halamannya nggak ketemu".
-- Axe dijalankan di tiap kondisi: awal Jakarta, batas 4 (pesan tampil), Surabaya, dan 404. `tests/e2e/aksesibilitas.spec.ts` yang sudah ada tidak diubah.
+- Axe dijalankan di tiap kondisi: awal Jakarta, batas 4 (pesan tampil), Surabaya, dan 404. `tests/e2e/accessibility.spec.ts` yang sudah ada tidak diubah.
 - Ukuran layar: `page.setViewportSize` 360, 390, 1280 dan `scrollWidth === clientWidth` di 360.
 
 ### 4. Cek manual di browser

@@ -1,5 +1,11 @@
 import { z } from 'zod'
 
+import {
+  createOrderErrorSchema,
+  createOrderResponseSchema,
+  payOrderErrorSchema,
+  payOrderResponseSchema,
+} from './api-contract'
 import { HOLD_MINUTES, type Selection } from './rules'
 
 /** Kunci pesanan di `sessionStorage`. Diekspor untuk fixture tes. */
@@ -68,9 +74,62 @@ export function createOrder(
   return order
 }
 
+/** The message is the API contract code: `SOLD_OUT` or `INVALID_REQUEST`. */
+export class OrderError extends Error {}
+
+/**
+ * Orders the server accepted that this tab has not saved yet, by city and
+ * tickets. A retry saves the same order instead of holding more tickets.
+ * Memory only, so a reload forgets them.
+ */
+const unsaved = new Map<string, Order>()
+
+/** Creates the order on the server, then keeps it in this tab for the next pages. */
+export async function requestOrder(
+  concert: { slug: string },
+  selection: Selection,
+) {
+  const key = JSON.stringify([concert.slug, Object.entries(selection).sort()])
+  let order = unsaved.get(key)
+  if (!order || Date.now() >= order.holdUntil) {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ concert: concert.slug, tickets: selection }),
+    })
+    const body: unknown = await response.json()
+    if (!response.ok) {
+      throw new OrderError(createOrderErrorSchema.parse(body).code)
+    }
+    const { id, expiresAt } = createOrderResponseSchema.parse(body)
+    order = {
+      id,
+      concertSlug: concert.slug,
+      selection,
+      holdUntil: expiresAt,
+      status: 'waiting',
+    }
+    unsaved.set(key, order)
+  }
+  save(order)
+  unsaved.delete(key)
+  return order
+}
+
 export class PaymentError extends Error {}
 
 let pending: { id: string; promise: Promise<Order> } | null = null
+
+/** Asks the server to record the payment. Only the order ID is sent. */
+async function recordPayment(id: string) {
+  const response = await fetch(`/api/orders/${encodeURIComponent(id)}/pay`, {
+    method: 'POST',
+  })
+  const body: unknown = await response.json()
+  if (response.ok) return payOrderResponseSchema.parse(body)
+  const { code } = payOrderErrorSchema.parse(body)
+  throw new PaymentError(code === 'ORDER_EXPIRED' ? 'expired' : 'declined')
+}
 
 /**
  * Simulasi pembayaran. Klik berkali-kali untuk pesanan yang sama memakai
@@ -85,20 +144,41 @@ export function payOrder(
   if (order.status === 'paid') return Promise.resolve(order)
   if (pending?.id === order.id) return pending.promise
 
-  const promise = new Promise<Order>((resolve, reject) => {
+  const attempt = new Promise<void>((resolve, reject) => {
     setTimeout(() => {
-      pending = null
       if (Date.now() >= order.holdUntil) {
         reject(new PaymentError('expired'))
       } else if (fail) {
         reject(new PaymentError('declined'))
       } else {
-        const paid: Order = { ...order, status: 'paid', buyerName }
-        save(paid)
-        resolve(paid)
+        recordPayment(order.id).then(() => resolve(), reject)
       }
     }, delay)
   })
+  // The buyer can go back and create another order before the reply arrives.
+  // A reply for the old order must not change the new one.
+  const assertStillCurrent = () => {
+    if (readOrder()?.id !== order.id) throw new PaymentError('superseded')
+  }
+  const promise = attempt.then(
+    () => {
+      assertStillCurrent()
+      const paid: Order = { ...order, status: 'paid', buyerName }
+      save(paid)
+      return paid
+    },
+    (error: unknown) => {
+      assertStillCurrent()
+      // A network or server failure means not paid yet: it can be retried.
+      throw error instanceof PaymentError ? error : new PaymentError('declined')
+    },
+  )
   pending = { id: order.id, promise }
+  // Released only after the server replies, so another click does not send twice.
+  // Release only our own lock, never the one of a newer order.
+  const done = () => {
+    if (pending?.promise === promise) pending = null
+  }
+  promise.then(done, done)
   return promise
 }

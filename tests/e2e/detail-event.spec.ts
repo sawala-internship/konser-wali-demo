@@ -29,9 +29,9 @@ const plus = (page: Page, name: string) =>
 const minus = (page: Page, name: string) =>
   page.getByRole('button', { name: `Kurangi tiket ${name}` })
 
-test.describe('Detail event', () => {
-  test('menampilkan info kota sesuai data', async ({ page }) => {
-    await page.goto('/konser/jakarta')
+test.describe('Event detail', () => {
+  test('shows the city information from the data', async ({ page }) => {
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(page).toHaveTitle(/Wali Live in Jakarta/)
     await expect(
       page.getByRole('heading', { level: 1, name: jakarta.title }),
@@ -53,9 +53,9 @@ test.describe('Detail event', () => {
     await expectNoAxeViolations(page)
   })
 
-  test('batas 4 tiket dengan keyboard di 390 px', async ({ page }) => {
+  test('limit of 4 tickets with the keyboard at 390 px', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(cta(page)).toBeDisabled()
 
     await plus(page, 'Festival (Berdiri)').focus()
@@ -80,8 +80,8 @@ test.describe('Detail event', () => {
     await expect(plus(page, 'Festival (Berdiri)')).toBeEnabled()
   })
 
-  test('kategori sold out tidak bisa dipilih', async ({ page }) => {
-    await page.goto('/konser/jakarta')
+  test('a sold out category cannot be chosen', async ({ page }) => {
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(
       page.getByRole('button', { name: /Tribun Reguler/ }),
     ).toHaveCount(0)
@@ -90,7 +90,7 @@ test.describe('Detail event', () => {
     ).toBeVisible()
   })
 
-  test('kota yang semua kategorinya habis tetap tampil dan tidak bisa lanjut', async ({
+  test('a fully sold out city still shows and cannot continue', async ({
     page,
   }) => {
     await page.goto('/konser/surabaya')
@@ -103,15 +103,13 @@ test.describe('Detail event', () => {
     await expectNoAxeViolations(page)
   })
 
-  test('lanjut bayar membuat pesanan dan membuka /pembayaran', async ({
-    page,
-  }) => {
-    await page.goto('/konser/bandung')
+  test('continue creates an order and opens /pembayaran', async ({ page }) => {
+    await page.goto('/konser/bandung', { waitUntil: 'networkidle' })
     await plus(page, 'Festival (Berdiri)').click()
     await cta(page).click()
     await expect(page).toHaveURL('/pembayaran')
 
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(summary(page)).toContainText('Pilih tiketnya dulu, ya.')
     await plus(page, 'Festival (Berdiri)').click()
     await plus(page, 'Festival (Berdiri)').click()
@@ -120,19 +118,19 @@ test.describe('Detail event', () => {
     await expect(page).toHaveURL('/pembayaran')
   })
 
-  test('gagal menyimpan pesanan menampilkan pesan dan tidak pindah halaman', async ({
+  test('a save failure shows a message and stays on the page', async ({
     page,
   }) => {
     await page.addInitScript(() => {
       const setItem = Storage.prototype.setItem
       Storage.prototype.setItem = function (key: string, value: string) {
         if (key.startsWith('konser-wali-demo:order')) {
-          throw new DOMException('penuh', 'QuotaExceededError')
+          throw new DOMException('full', 'QuotaExceededError')
         }
         return setItem.call(this, key, value)
       }
     })
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await plus(page, 'Festival (Berdiri)').click()
     await cta(page).click()
 
@@ -144,7 +142,39 @@ test.describe('Detail event', () => {
     await expect(cta(page)).toBeEnabled()
   })
 
-  test('kota yang tidak dikenal menampilkan 404', async ({ page }) => {
+  test('retrying after a storage failure sends only one order', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const setItem = Storage.prototype.setItem
+      let failures = 1
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key.startsWith('konser-wali-demo:order') && failures-- > 0) {
+          throw new DOMException('full', 'QuotaExceededError')
+        }
+        return setItem.call(this, key, value)
+      }
+    })
+    let posts = 0
+    page.on('request', (request) => {
+      if (request.url().endsWith('/api/orders')) posts += 1
+    })
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
+    await plus(page, 'Festival (Berdiri)').click()
+    await cta(page).click()
+    await expect(
+      page.getByText('Pesananmu belum tersimpan. Coba lagi, ya.'),
+    ).toBeVisible()
+
+    await cta(page).click()
+    await expect(page).toHaveURL('/pembayaran')
+    await expect(
+      page.getByRole('heading', { name: 'Data pembeli' }),
+    ).toBeVisible()
+    expect(posts).toBe(1)
+  })
+
+  test('an unknown city shows 404', async ({ page }) => {
     for (const path of ['/konser/medan', '/konser/JAKARTA']) {
       const response = await page.goto(path)
       expect(response?.status()).toBe(404)
@@ -156,7 +186,7 @@ test.describe('Detail event', () => {
   })
 
   for (const width of [360, 390, 1280]) {
-    test(`tidak ada scroll ke samping di ${width} px`, async ({ page }) => {
+    test(`no sideways scroll at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       for (const concert of concerts) {
         await page.goto(`/konser/${concert.slug}`)

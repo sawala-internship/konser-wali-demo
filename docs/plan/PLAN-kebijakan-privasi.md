@@ -35,7 +35,7 @@ Pengunjung, calon pembeli, dan orang tua penonton di bawah 18 tahun bisa membaca
 | `src/features/concerts/index.ts`                           | Diubah           | Mengekspor `PrivacyContent`                                      |
 | `src/app/kebijakan-privasi/page.tsx`                       | Baru             | Halaman `/kebijakan-privasi`                                     |
 | `src/features/concerts/components/landing-footer.tsx`      | Diubah           | Mengaktifkan tautan `<Link href="/kebijakan-privasi">`           |
-| `tests/e2e/aksesibilitas.spec.ts`                          | Diubah           | Menambahkan `/kebijakan-privasi` ke daftar uji `pnpm a11y`       |
+| `tests/e2e/accessibility.spec.ts`                          | Diubah           | Menambahkan `/kebijakan-privasi` ke daftar uji `pnpm a11y`       |
 
 ## Kondisi
 
