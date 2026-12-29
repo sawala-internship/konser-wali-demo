@@ -7,6 +7,7 @@ import {
   EventOverview,
   EventTerms,
   getConcert,
+  VenueMap,
 } from '@/features/concerts'
 import {
   OrderSummary,
@@ -44,10 +45,24 @@ export default async function Page({ params }: PageProps<'/konser/[slug]'>) {
             className="flex flex-col gap-8 px-4 pt-6 pb-8 md:px-8 lg:col-span-7 lg:p-0 [&_:is(a,button)]:scroll-mt-20 [&_:is(a,button)]:scroll-mb-24"
           >
             <EventOverview concert={concert} />
-            <TicketCategories />
+            <TicketCategories
+              map={
+                <VenueMap
+                  categories={concert.categories}
+                  className="lg:hidden"
+                />
+              }
+            />
             <EventTerms />
           </main>
-          <OrderSummary className="lg:col-span-5" />
+          {/* `contents` menjaga bar ringkasan tetap menempel di bawah layar HP. */}
+          <div className="contents lg:sticky lg:top-24 lg:col-span-5 lg:flex lg:flex-col lg:gap-4">
+            <VenueMap
+              categories={concert.categories}
+              className="hidden lg:block"
+            />
+            <OrderSummary className="lg:self-stretch" />
+          </div>
         </div>
       </TicketSelectionProvider>
     </>

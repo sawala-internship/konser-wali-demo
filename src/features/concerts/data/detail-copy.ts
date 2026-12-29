@@ -16,6 +16,18 @@ export const detailCopy = {
     mapLabelHidden: (venue: string) => `lokasi ${venue}`,
     newTab: '(membuka tab baru)',
   },
+  venueMap: {
+    title: 'Denah zona panggung',
+    note: 'Non-seated / zona',
+    stage: 'Panggung Wali',
+    zones: {
+      festival: 'Festival (Berdiri)',
+      'tribun-vip': 'Tribun VIP',
+      'tribun-reguler': 'Reg',
+    },
+    description: (names: string[]) =>
+      `Denah posisi panggung dan area tiket: ${names.join(', ')}`,
+  },
   tickets: {
     title: 'Mau nonton dari mana?',
     subtitle: (max: number) =>
