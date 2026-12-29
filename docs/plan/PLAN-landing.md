@@ -99,7 +99,7 @@ Pengunjung baru dapat langsung memahami tur konser Wali di 3 kota, melihat harga
 - [x] FAQ bisa dibuka dan ditutup dengan keyboard
 - [x] Tidak ada scroll ke samping di 360 px, dan tampilannya sesuai desain di 1280 px
 - [x] Tidak ada tautan yang menuju halaman kosong untuk "Cek Pesanan", S&K, dan Kebijakan Privasi
-- [x] `pnpm check`, `pnpm build` (via `next build --webpack`), dan `playwright test aksesibilitas` lolos
+- [x] `pnpm check`, `pnpm build` (via `next build --webpack`), dan `playwright test accessibility` lolos
 
 ## Hasil
 
@@ -111,5 +111,5 @@ Pengunjung baru dapat langsung memahami tur konser Wali di 3 kota, melihat harga
 - **Verifikasi**:
   - `pnpm check` (Prettier, ESLint `--max-warnings=0`, TypeScript `next typegen && tsc --noEmit`, Vitest 3 file / 19 tes): **lolos**.
   - `pnpm build` (Turbopack) gagal di environment ini karena koneksi worker loopback `connect EPERM 127.0.0.1:53364`; build produksi diverifikasi lewat `pnpm exec next build --webpack`: **lolos**.
-  - `pnpm exec playwright test aksesibilitas`: **4/4 lolos** (`Landing`, `Detail event`, `Pembayaran`, `Berhasil`).
+  - `pnpm exec playwright test accessibility`: **4/4 lolos** (`Landing`, `Detail event`, `Pembayaran`, `Berhasil`).
   - Browser & keyboard check via Playwright Chromium (`360×740`, `390×844`, `1280×800`): tidak ada scroll horizontal di `360 px` (`scrollWidth === 360`), CTA `"Amankan Tiketku"` tampil penuh di `360×740` (`top: 460, bottom: 504`), tombol Surabaya `disabled`, link Jakarta/Bandung mengarah ke `/konser/<slug>`, drawer mobile bisa dibuka (`Enter`) dan ditutup (`Escape`), serta FAQ akordeon bisa dibuka/tutup dengan `Enter`/`Space`.

@@ -21,12 +21,12 @@ async function expectNoTickets(page: Page) {
   ).toHaveCount(0)
 }
 
-test.describe('berhasil: pesanan lunas', () => {
-  test('nomor pesanan, konser, pemegang, dan QR berbeda per tiket', async ({
+test.describe('success: paid order', () => {
+  test('order number, concert, holder and a different QR per ticket', async ({
     page,
   }) => {
-    const order = buildTestOrder('lunas')
-    await seedOrder(page, 'lunas')
+    const order = buildTestOrder('paid-order')
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
 
     await expect(
@@ -52,8 +52,8 @@ test.describe('berhasil: pesanan lunas', () => {
     expect(new Set(drawings).size).toBe(2)
   })
 
-  test('peringatan QR tampil sebelum QR pertama', async ({ page }) => {
-    await seedOrder(page, 'lunas')
+  test('the QR warning comes before the first QR', async ({ page }) => {
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     const warning = page.getByRole('note')
     await expect(warning).toHaveText(
@@ -70,32 +70,32 @@ test.describe('berhasil: pesanan lunas', () => {
     expect(before).toBe(true)
   })
 
-  test('satu tiket', async ({ page }) => {
-    const order = buildTestOrder('lunas-satu')
-    await seedOrder(page, 'lunas-satu')
+  test('one ticket', async ({ page }) => {
+    const order = buildTestOrder('paid-single')
+    await seedOrder(page, 'paid-single')
     await page.goto('/berhasil')
     await expect(page.getByText('Tiket 1 dari 1')).toBeVisible()
     await expect(qrImages(page)).toHaveCount(1)
     await expect(page.getByText(`${order.id}-1`)).toBeVisible()
   })
 
-  test('dua kategori', async ({ page }) => {
-    await seedOrder(page, 'lunas-campuran')
+  test('two categories', async ({ page }) => {
+    await seedOrder(page, 'paid-mixed')
     await page.goto('/berhasil')
     await expect(page.getByText('Festival (Berdiri)')).toBeVisible()
     await expect(page.getByText('Tribun VIP (Duduk)')).toBeVisible()
     await expect(qrImages(page)).toHaveCount(2)
   })
 
-  test('tanpa nama: tiket tampil, baris pemegang tidak', async ({ page }) => {
-    await seedOrder(page, 'lunas-tanpa-nama')
+  test('no name: tickets show, the holder line does not', async ({ page }) => {
+    await seedOrder(page, 'paid-no-name')
     await page.goto('/berhasil')
     await expect(qrImages(page)).toHaveCount(2)
     await expect(page.getByText('Pemegang')).toHaveCount(0)
   })
 
-  test('panduan hari-H hanya dari data konser', async ({ page }) => {
-    await seedOrder(page, 'lunas')
+  test('the event day guide comes only from concert data', async ({ page }) => {
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     await expect(
       page.getByRole('heading', { name: 'Open gate 16.30' }),
@@ -104,12 +104,12 @@ test.describe('berhasil: pesanan lunas', () => {
   })
 })
 
-test.describe('berhasil: aksi', () => {
-  test('Simpan ke Kalender mengunduh .ics dengan tanggal yang benar', async ({
+test.describe('success: actions', () => {
+  test('Simpan ke Kalender downloads an .ics with the right date', async ({
     page,
   }) => {
-    const order = buildTestOrder('lunas')
-    await seedOrder(page, 'lunas')
+    const order = buildTestOrder('paid-order')
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     const [download] = await Promise.all([
       page.waitForEvent('download'),
@@ -124,11 +124,11 @@ test.describe('berhasil: aksi', () => {
     await expect(page.getByRole('status')).toHaveCount(0)
   })
 
-  test('Bagikan ke WhatsApp tanpa nomor pesanan, kode tiket, atau QR', async ({
+  test('Bagikan ke WhatsApp without order number, ticket code or QR', async ({
     page,
   }) => {
-    const order = buildTestOrder('lunas')
-    await seedOrder(page, 'lunas')
+    const order = buildTestOrder('paid-order')
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     const link = page.getByRole('link', { name: /Bagikan ke WhatsApp/ })
     await expect(link).toHaveAttribute('target', '_blank')
@@ -141,10 +141,10 @@ test.describe('berhasil: aksi', () => {
     expect(text).not.toMatch(/QR/i)
   })
 
-  test('Download E-Ticket membuka cetak, dan hasil cetak satu tiket per halaman', async ({
+  test('Download E-Ticket opens print with one ticket per page', async ({
     page,
   }) => {
-    await seedOrder(page, 'lunas')
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     await page.evaluate(() => {
       const counter = window as unknown as { printed: number }
@@ -182,8 +182,8 @@ test.describe('berhasil: aksi', () => {
     expect(pages).toHaveLength(2)
   })
 
-  test('semua aksi bisa dicapai dengan keyboard', async ({ page }) => {
-    await seedOrder(page, 'lunas')
+  test('every action is reachable with the keyboard', async ({ page }) => {
+    await seedOrder(page, 'paid-order')
     await page.goto('/berhasil')
     await expect(qrImages(page)).toHaveCount(2)
     const names: string[] = []
@@ -209,8 +209,8 @@ test.describe('berhasil: aksi', () => {
   })
 })
 
-test.describe('berhasil: tanpa pesanan lunas, tiket tidak tampil', () => {
-  test('tanpa pesanan', async ({ page }) => {
+test.describe('success: no tickets without a paid order', () => {
+  test('no order', async ({ page }) => {
     await page.goto('/berhasil')
     await expect(page.getByText('Belum ada pesanan.')).toBeVisible()
     await expect(
@@ -219,15 +219,15 @@ test.describe('berhasil: tanpa pesanan lunas, tiket tidak tampil', () => {
     await expectNoTickets(page)
   })
 
-  test('data rusak', async ({ page }) => {
-    await seedRawOrder(page, '{rusak')
+  test('broken data', async ({ page }) => {
+    await seedRawOrder(page, '{broken')
     await page.goto('/berhasil')
     await expect(page.getByText('Belum ada pesanan.')).toBeVisible()
     await expectNoTickets(page)
   })
 
-  test('menunggu bayar', async ({ page }) => {
-    await seedOrder(page, 'aktif')
+  test('waiting for payment', async ({ page }) => {
+    await seedOrder(page, 'active')
     await page.goto('/berhasil')
     await expect(page.getByText('Lagi nunggu pembayaranmu.')).toBeVisible()
     await expect(page.getByText(/update sendiri/)).toHaveCount(0)
@@ -237,8 +237,8 @@ test.describe('berhasil: tanpa pesanan lunas, tiket tidak tampil', () => {
     await expectNoTickets(page)
   })
 
-  test('waktu habis', async ({ page }) => {
-    await seedOrder(page, 'habis')
+  test('expired', async ({ page }) => {
+    await seedOrder(page, 'expired')
     await page.goto('/berhasil')
     await expect(page.getByText('Waktunya habis.')).toBeVisible()
     await expect(
@@ -247,8 +247,8 @@ test.describe('berhasil: tanpa pesanan lunas, tiket tidak tampil', () => {
     await expectNoTickets(page)
   })
 
-  test('konser tidak dikenal', async ({ page }) => {
-    await seedOrder(page, 'kota-tidak-ada')
+  test('unknown concert', async ({ page }) => {
+    await seedOrder(page, 'unknown-city')
     await page.goto('/berhasil')
     await expect(
       page.getByText('Tiketmu belum bisa ditampilkan.'),
@@ -257,11 +257,11 @@ test.describe('berhasil: tanpa pesanan lunas, tiket tidak tampil', () => {
   })
 })
 
-test.describe('berhasil: lebar layar', () => {
+test.describe('success: screen widths', () => {
   for (const width of [360, 390, 1280]) {
-    test(`tanpa scroll ke samping di ${width} px`, async ({ page }) => {
+    test(`no sideways scroll at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
-      await seedOrder(page, 'lunas')
+      await seedOrder(page, 'paid-order')
       await page.goto('/berhasil')
       await expect(qrImages(page)).toHaveCount(2)
       const overflow = await page.evaluate(

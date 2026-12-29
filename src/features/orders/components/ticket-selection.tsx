@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 
 import type { Concert } from '@/features/concerts'
 
-import { createOrder } from '../order-store'
+import { OrderError, requestOrder } from '../order-store'
 import {
   changeQuantity,
   countTickets,
@@ -14,7 +14,7 @@ import {
   type Selection,
 } from '../rules'
 
-type SubmitStatus = 'idle' | 'submitting' | 'error'
+type SubmitStatus = 'idle' | 'submitting' | 'sold-out' | 'error'
 
 interface TicketSelectionValue {
   concert: Concert
@@ -26,7 +26,7 @@ interface TicketSelectionValue {
   canSubmit: boolean
   status: SubmitStatus
   change: (categoryId: string, change: 1 | -1) => Selection
-  submit: () => void
+  submit: () => Promise<void>
 }
 
 const TicketSelectionContext = createContext<TicketSelectionValue | null>(null)
@@ -76,10 +76,10 @@ export function TicketSelectionProvider({
       change(categoryId, change) {
         const next = changeQuantity(concert, selection, categoryId, change)
         setSelection(next)
-        if (status === 'error') setStatus('idle')
+        if (status !== 'submitting') setStatus('idle')
         return next
       },
-      submit() {
+      async submit() {
         if (submitting.current || summary.lines.length === 0) return
         submitting.current = true
         setStatus('submitting')
@@ -87,10 +87,12 @@ export function TicketSelectionProvider({
           summary.lines.map((line) => [line.categoryId, line.quantity]),
         )
         try {
-          createOrder(concert, tickets)
-        } catch {
+          await requestOrder(concert, tickets)
+        } catch (error) {
           submitting.current = false
-          setStatus('error')
+          const soldOut =
+            error instanceof OrderError && error.message === 'SOLD_OUT'
+          setStatus(soldOut ? 'sold-out' : 'error')
           return
         }
         router.push('/pembayaran')

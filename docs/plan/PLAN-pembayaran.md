@@ -95,8 +95,8 @@ Token yang dipakai, semuanya dari `src/app/globals.css`, tanpa token baru dan ta
 | `src/features/orders/components/checkout-form.test.tsx`   | Baru             | Vitest + Testing Library: pesan error, kartu orang tua, klik ganda, isian bertahan setelah gagal                                                             |
 | `src/features/orders/use-hold-countdown.test.ts`          | Baru             | Vitest + fake timers: 15:00, berkurang, `expired` di 00:00                                                                                                   |
 | `tests/e2e/fixtures/order.ts`                             | Baru             | Milik issue #3, dipakai ulang #4 (Keputusan A1, A2). Pembuat pesanan dummy `buildTestOrder` dan `seedOrder(page, state)`.                                    |
-| `tests/e2e/pembayaran.spec.ts`                            | Baru             | Tes alur per kondisi di 390 px dan 1280 px, termasuk tidak ada scroll samping di 360 px                                                                      |
-| `tests/e2e/aksesibilitas.spec.ts`                         | Diubah (bersama) | Kasus `/pembayaran` tanpa pesanan tetap ada, ditambah kasus `/pembayaran` dengan `seedOrder(page, 'aktif')` (Keputusan no. 7)                                |
+| `tests/e2e/checkout.spec.ts`                              | Baru             | Tes alur per kondisi di 390 px dan 1280 px, termasuk tidak ada scroll samping di 360 px                                                                      |
+| `tests/e2e/accessibility.spec.ts`                         | Diubah (bersama) | Kasus `/pembayaran` tanpa pesanan tetap ada, ditambah kasus `/pembayaran` dengan `seedOrder(page, 'aktif')` (Keputusan no. 7)                                |
 | `CHANGELOG.md`                                            | Diubah (bersama) | Satu baris di "Belum dirilis"                                                                                                                                |
 | `docs/design/03-pembayaran-hp.html`                       | Baru             | HTML Stitch versi HP, sudah ada di branch ini                                                                                                                |
 | `docs/design/03-pembayaran-desktop.html`                  | Baru             | HTML Stitch versi desktop, sudah ada di branch ini                                                                                                           |
@@ -109,7 +109,7 @@ Semua impor lintas fitur lewat `@/features/concerts`. `src/app/pembayaran/page.t
 Urutan merge mengikuti alur: #2, lalu #3, lalu #4 (Keputusan A4).
 
 - Sebelum dinyatakan selesai, branch ini di-rebase ke `main` yang sudah berisi merge #2. Konflik diselesaikan saat itu.
-- Berkas bersama yang mungkin bentrok: `src/features/orders/index.ts`, `src/features/orders/order-store.ts` (#2 memanggil `createOrder`), `CHANGELOG.md`, `tests/e2e/aksesibilitas.spec.ts`, dan `docs/design/README.md` (diperbarui saat merge, tidak di branch ini).
+- Berkas bersama yang mungkin bentrok: `src/features/orders/index.ts`, `src/features/orders/order-store.ts` (#2 memanggil `createOrder`), `CHANGELOG.md`, `tests/e2e/accessibility.spec.ts`, dan `docs/design/README.md` (diperbarui saat merge, tidak di branch ini).
 - Komponen shadcn `empty` ditambahkan oleh #2. Halaman ini tidak memakainya, jadi tidak ada ketergantungan.
 - `ORDER_STORAGE_KEY` dan `tests/e2e/fixtures/order.ts` dibuat di sini. Issue #4 memakainya setelah rebase ke hasil merge #3.
 
@@ -196,7 +196,7 @@ await page.addInitScript(
 | Klik ganda                | `'aktif'`, form valid, `dblclick()` dan `Enter` dua kali, lalu cek hanya satu kartu Menunggu dan satu navigasi ke `/berhasil`                                                                |
 | Sudah lunas               | `seedOrder(page, 'lunas')` → diarahkan ke `/berhasil`                                                                                                                                        |
 | Beberapa kategori         | `seedOrder(page, 'campuran')` untuk cek baris ringkasan dan total                                                                                                                            |
-| Audit aksesibilitas       | `aksesibilitas.spec.ts`: `/pembayaran` tanpa seed (kosong) dan dengan `seedOrder(page, 'aktif')` (form)                                                                                      |
+| Audit aksesibilitas       | `accessibility.spec.ts`: `/pembayaran` tanpa seed (kosong) dan dengan `seedOrder(page, 'aktif')` (form)                                                                                      |
 
 ### Vitest
 
@@ -270,7 +270,7 @@ Jawaban pertanyaan terbuka, dan rencana disetujui. Nomor merujuk ke daftar perta
 - **No. 4:** saat sisa 1 menit, satu pengumuman `aria-live="polite"` dengan teks PRD "Tiketmu kami tahan 01:00 lagi.", tanpa tampilan tambahan.
 - **No. 5:** label persetujuan orang tua memakai teks Stitch "Orang tua/wali menyetujui keikutsertaan saya di konser ini." dan "Nomor WhatsApp orang tua / wali". Kedua nilainya dikosongkan saat kartu hilang.
 - **No. 6:** strip dan pill hitung mundur disembunyikan saat kartu waktu habis tampil.
-- **No. 7:** `aksesibilitas.spec.ts` mempertahankan kasus kosong dan menambah kasus `/pembayaran` dengan `seedOrder(page, 'aktif')`.
+- **No. 7:** `accessibility.spec.ts` mempertahankan kasus kosong dan menambah kasus `/pembayaran` dengan `seedOrder(page, 'aktif')`.
 - **No. 8:** tombol kembali menuju `/konser/<slug>` kalau ada pesanan, dan `/#jadwal` kalau tidak ada pesanan atau masih memuat.
 - **No. 10:** pemangkasan petunjuk Nama ("Minimal 3 karakter.") dan WhatsApp ("Diawali 08 atau +62.") disetujui.
 
@@ -290,8 +290,8 @@ Jawaban pertanyaan terbuka, dan rencana disetujui. Nomor merujuk ke daftar perta
 12. Cek 360 px: tidak ada scroll ke samping, bar bawah tidak menutupi isi atau `PracticeNotice`.
 13. Lebarkan: isian dua kolom mulai `md`, lalu mulai `lg` header 72 px dengan pill hitung mundur, grid 7/5, S&K dan tombol di kartu ringkasan `sticky`, bar bawah hilang.
 14. Interaksi: submit ke `payOrder` dengan `fail` dari `?simulasi=gagal`, kartu Menunggu, Gagal (Coba Lagi tetap gagal dengan `?simulasi=gagal`, Ganti Metode memindahkan fokus), Waktu habis (strip dan pill hitung mundur disembunyikan), navigasi ke `/berhasil`, pencegahan klik ganda, fokus dan pengumuman pembaca layar.
-15. Tes komponen `checkout-form.test.tsx`, tes Playwright `pembayaran.spec.ts` untuk semua state dummy, dan kasus `/pembayaran` dengan pesanan aktif di `aksesibilitas.spec.ts`.
-16. Rebase ke `main` yang sudah berisi merge #2. Selesaikan konflik di berkas bersama (`src/features/orders/index.ts`, `order-store.ts`, `CHANGELOG.md`, `tests/e2e/aksesibilitas.spec.ts`).
+15. Tes komponen `checkout-form.test.tsx`, tes Playwright `checkout.spec.ts` untuk semua state dummy, dan kasus `/pembayaran` dengan pesanan aktif di `accessibility.spec.ts`.
+16. Rebase ke `main` yang sudah berisi merge #2. Selesaikan konflik di berkas bersama (`src/features/orders/index.ts`, `order-store.ts`, `CHANGELOG.md`, `tests/e2e/accessibility.spec.ts`).
 17. Jalankan `pnpm check`, `pnpm build`, `pnpm a11y`, dan `pnpm test:e2e` setelah rebase.
 18. Buka di browser pada 360, 390, dan 1280 px, bandingkan dengan `docs/design/03-pembayaran-hp.png` dan `03-pembayaran-desktop.png` dari atas ke bawah. Coba seluruh alur hanya dengan keyboard (Tab, Shift+Tab, Space di checkbox, panah di radio, Enter di tombol).
 19. Isi bagian Hasil (termasuk cuplikan DevTools per state dan temuan kontras garis tepi serta format `order.id` untuk issue terpisah), ubah status jadi `SELESAI`, tambah satu baris di `CHANGELOG.md`. Catat bahwa `docs/design/README.md` perlu menyebut kedua file HTML saat merge.
@@ -328,11 +328,11 @@ Dikerjakan 2026-12-21. Status `SELESAI`. Di-merge ke `main` lokal 2026-12-21 den
 | `pnpm check`                              | Lolos: Prettier, ESLint `--max-warnings=0`, `tsc`, Vitest 5 file / 30 tes (termasuk `checkout-form.test.tsx` 8 tes dan `use-hold-countdown.test.ts` 3 tes)                                                    |
 | `pnpm build`                              | Lolos. `/pembayaran` dinamis (ƒ) karena membaca `searchParams`                                                                                                                                                |
 | `pnpm a11y` (dengan kunci Playwright)     | Lolos, 5 halaman, termasuk `Pembayaran` kosong dan `Pembayaran dengan pesanan aktif`                                                                                                                          |
-| `pnpm test:e2e` (dengan kunci Playwright) | Lolos, 29 tes: `pembayaran.spec.ts` (24) dan `aksesibilitas.spec.ts` (5)                                                                                                                                      |
+| `pnpm test:e2e` (dengan kunci Playwright) | Lolos, 29 tes: `checkout.spec.ts` (24) dan `accessibility.spec.ts` (5)                                                                                                                                        |
 | Browser, `pnpm dev` port 3103             | 360, 390, 1280 px untuk `aktif`, tanpa pesanan, `habis`, `lunas`. `scrollWidth` sama dengan lebar layar di 360 px. Tata letak dibandingkan dengan `03-pembayaran-hp.png` dan `03-pembayaran-desktop.png`      |
 | Keyboard saja, 390 dan 1280 px            | Tab dari tautan lewati ke konten, tombol kembali, keempat isian, radio (panah), S&K (Space), tombol bayar (Enter). Fokus terlihat. Error memindah fokus ke isian pertama, Gagal memindah fokus ke judul kartu |
 
-Yang diuji di `pembayaran.spec.ts`, di 390 dan 1280 px: form aktif (kode pesanan, hitung mundur, QRIS terpilih, tombol kembali, total sama, tanpa footer), error isian, kartu orang tua dan pengosongannya, klik ganda (satu kartu Menunggu, tombol `disabled`, lalu `/berhasil` dan status `paid`), Gagal (`Enter`, fokus ke judul, isian tetap, "Coba Lagi" gagal lagi, "Ganti Metode" fokus ke QRIS lalu panah ke Virtual Account), dan waktu habis saat halaman terbuka dengan `page.clock` (pengumuman 01:00 muncul sekali dan tidak berubah 20 detik kemudian, lalu kartu Waktu habis, fokus ke judul, strip dan pill hilang). Di 390 px: `habis` saat dibuka, `hampir-habis`, `lunas`, `campuran`, empat kondisi kosong (tanpa seed, `kota-tidak-ada`, `kategori-habis`, JSON rusak), tanpa scroll samping di 360 px untuk tiga kondisi, urutan Tab, dan tinggi target ≥ 44 px.
+Yang diuji di `checkout.spec.ts`, di 390 dan 1280 px: form aktif (kode pesanan, hitung mundur, QRIS terpilih, tombol kembali, total sama, tanpa footer), error isian, kartu orang tua dan pengosongannya, klik ganda (satu kartu Menunggu, tombol `disabled`, lalu `/berhasil` dan status `paid`), Gagal (`Enter`, fokus ke judul, isian tetap, "Coba Lagi" gagal lagi, "Ganti Metode" fokus ke QRIS lalu panah ke Virtual Account), dan waktu habis saat halaman terbuka dengan `page.clock` (pengumuman 01:00 muncul sekali dan tidak berubah 20 detik kemudian, lalu kartu Waktu habis, fokus ke judul, strip dan pill hilang). Di 390 px: `habis` saat dibuka, `hampir-habis`, `lunas`, `campuran`, empat kondisi kosong (tanpa seed, `kota-tidak-ada`, `kategori-habis`, JSON rusak), tanpa scroll samping di 360 px untuk tiga kondisi, urutan Tab, dan tinggi target ≥ 44 px.
 
 Belum dijalankan:
 
@@ -394,4 +394,4 @@ Gagal: state aktif, lalu buka `/pembayaran?simulasi=gagal`.
 - Kontras garis tepi kontrol sekitar 1,7:1 (di bawah 3:1, WCAG 1.4.11). `globals.css` tidak diubah (A7).
 - Format kode pesanan di `docs/API.md` (`WALI-8921`) berbeda dengan `createOrder` (`WALI-260614-8921`) (A12).
 - `docs/design/README.md` perlu menyebut `03-pembayaran-hp.html` dan `03-pembayaran-desktop.html` saat merge (A13).
-- Berkas bersama yang diubah: `src/features/orders/index.ts`, `src/features/orders/order-store.ts`, `tests/e2e/aksesibilitas.spec.ts`, `CHANGELOG.md`.
+- Berkas bersama yang diubah: `src/features/orders/index.ts`, `src/features/orders/order-store.ts`, `tests/e2e/accessibility.spec.ts`, `CHANGELOG.md`.

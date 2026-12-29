@@ -49,3 +49,35 @@ Template untuk halaman lain ada di [docs/templates/PROMPT-SLICING.md](docs/templ
 pnpm check   # format, lint, tipe, dan tes
 pnpm build
 ```
+
+## Testing a 1 minute hold locally
+
+Tickets are normally held for 15 minutes, including on the deployed site. To try the expired state quickly, run:
+
+```bash
+pnpm db:migrate      # once, to prepare the local database
+pnpm build
+pnpm start:hold-1m   # new orders are held for 1 minute, payment deadline included
+```
+
+Open http://127.0.0.1:3000. The option applies only through a loopback address (`127.0.0.1` or `localhost`). From any other address, such as a phone on the same network, or with any other command, the hold stays 15 minutes. Never put `LOCAL_HOLD_ONE_MINUTE` in `wrangler.jsonc` or in the Cloudflare dashboard.
+
+## Releasing
+
+The app is released as a single Cloudflare Worker. Try it locally first:
+
+```bash
+pnpm build:vinext      # build the Worker
+pnpm start:vinext      # run it locally
+pnpm test:e2e:worker   # browser tests against the Worker
+```
+
+For automatic releases, open the `konser-wali-demo` Worker in the Cloudflare dashboard, then Settings, Builds, and connect this repository.
+
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Branch         | `main`                |
+| Build command  | `pnpm build:vinext`   |
+| Deploy command | `npx wrangler deploy` |
+
+After that, every merge to `main` is released to https://konser-wali-demo.sawala-cloud-dev.workers.dev. The Worker name must stay `konser-wali-demo`, because its address and QR code follow that name.

@@ -8,19 +8,17 @@ const pages: Record<
   { path: string; prepare?: (page: Page) => Promise<void> }
 > = {
   Landing: { path: '/' },
-  'Detail event': { path: '/konser/jakarta' },
-  Pembayaran: { path: '/pembayaran' },
-  'Pembayaran dengan pesanan aktif': {
+  'Event detail': { path: '/konser/jakarta' },
+  Payment: { path: '/pembayaran' },
+  'Payment with an active order': {
     path: '/pembayaran',
-    prepare: (page) => seedOrder(page, 'aktif'),
+    prepare: (page) => seedOrder(page, 'active'),
   },
-  Berhasil: { path: '/berhasil' },
+  Success: { path: '/berhasil' },
 }
 
 for (const [name, { path, prepare }] of Object.entries(pages)) {
-  test(`${name} tidak punya masalah aksesibilitas otomatis`, async ({
-    page,
-  }) => {
+  test(`${name} has no automated accessibility issues`, async ({ page }) => {
     await prepare?.(page)
     await page.goto(path)
     await expect(page.locator('main')).toBeVisible()

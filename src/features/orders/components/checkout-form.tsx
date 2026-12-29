@@ -226,7 +226,11 @@ export function CheckoutForm({
       // Berhasil: status pesanan jadi lunas dan halaman pindah ke /berhasil.
       await payOrder(values.name, { fail: simulateFailure })
     } catch (error) {
-      if (error instanceof PaymentError && error.message === 'expired') {
+      const reason = error instanceof PaymentError ? error.message : null
+      if (reason === 'superseded') {
+        // A reply for an earlier order: make this form usable again.
+        setPhase('idle')
+      } else if (reason === 'expired') {
         onExpired()
       } else {
         setPhase('failed')

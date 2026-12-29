@@ -36,7 +36,7 @@ Pengunjung dan calon pembeli bisa membaca seluruh aturan acara dan pembelian tik
 | `src/features/concerts/index.ts`                          | Diubah           | Mengekspor `TermsContent`                                                                            |
 | `src/app/syarat-ketentuan/page.tsx`                       | Baru             | Halaman `/syarat-ketentuan`                                                                          |
 | `src/features/concerts/components/landing-footer.tsx`     | Diubah           | Mengaktifkan tautan `<Link href="/syarat-ketentuan">`                                                |
-| `tests/e2e/aksesibilitas.spec.ts`                         | Diubah           | Menambahkan `/syarat-ketentuan` ke daftar uji `pnpm a11y`                                            |
+| `tests/e2e/accessibility.spec.ts`                         | Diubah           | Menambahkan `/syarat-ketentuan` ke daftar uji `pnpm a11y`                                            |
 
 ## Kondisi
 
