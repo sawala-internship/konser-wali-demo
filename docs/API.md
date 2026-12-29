@@ -18,7 +18,7 @@ Dikirim frontend. Harga tidak dikirim, karena dihitung backend.
 { "concert": "jakarta", "tickets": { "festival": 2 } }
 ```
 
-Diterima kalau berhasil, status `201`. `total` dalam rupiah dan sudah termasuk biaya layanan. Tiket ditahan selama `holdMinutes`.
+Diterima kalau berhasil, status `201`. `total` dalam rupiah dan sudah termasuk biaya layanan. Tiket ditahan selama `holdMinutes`, yang ditentukan server: normalnya 15, dan 1 hanya saat diuji di laptop lewat `pnpm start:hold-1m`. Frontend tidak mengirim dan tidak bisa memilih lamanya.
 
 ```json
 { "id": "WALI-8921", "total": 365000, "holdMinutes": 15 }

@@ -29,6 +29,7 @@
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/state",
+    "start:hold-1m": "pnpm start --ip 127.0.0.1 --port 3000 --var LOCAL_HOLD_ONE_MINUTE:1",
     "db:migrate": "wrangler d1 migrations apply konser-wali-demo-db --local",
     "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json"
   },

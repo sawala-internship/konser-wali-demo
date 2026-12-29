@@ -4,6 +4,7 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
+- `pnpm start:hold-1m` menahan tiket 1 menit untuk uji cepat di laptop. Situs yang dirilis tetap 15 menit.
 - Pesanan dibuat di server: `POST /api/orders` menghitung total, mengurangi stok di D1, dan menahan tiket 15 menit. "Lanjut Bayar" memakainya, dan menampilkan pesan kalau tiketnya habis.
 - `pnpm dev`, `pnpm build`, dan `pnpm start` sekarang menjalankan Worker, karena database hanya bisa dibuka dari sana. Siapkan database lokal dengan `pnpm db:migrate`.
 - Rilis ke Cloudflare sebagai satu Worker lewat vinext, karena halaman pembayaran dan API dijalankan di server.

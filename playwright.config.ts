@@ -2,7 +2,22 @@ import { defineConfig, devices } from '@playwright/test'
 
 // Setiap run memakai database D1 lokal yang baru, supaya tes stok bisa diulang
 // tanpa menunggu tiket dilepas dan tanpa menyentuh data `pnpm dev`.
-const state = `.wrangler/e2e/${Date.now()}`
+// Tes membaca nilainya lewat `E2E_D1_STATE`, yang diwarisi proses pekerja.
+process.env.E2E_D1_STATE ??= `.wrangler/e2e/${Date.now()}`
+const state = process.env.E2E_D1_STATE
+
+/** Worker hasil build dengan database sendiri. */
+function worker(persistTo: string, port: number, options = '') {
+  const url = `http://127.0.0.1:${port}`
+  return {
+    // Migration dan server harus memakai `--persist-to` yang sama.
+    command: `pnpm db:migrate --persist-to ${persistTo} && pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to ${persistTo} --ip 127.0.0.1 --port ${port} ${options}`,
+    url,
+    reuseExistingServer: false,
+    timeout: 60_000,
+    env: { NEXT_TELEMETRY_DISABLED: '1' },
+  }
+}
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -16,12 +31,9 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    // Migration dan server harus memakai `--persist-to` yang sama.
-    command: `pnpm db:migrate --persist-to ${state} && pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to ${state} --ip 127.0.0.1 --port 3100`,
-    url: 'http://127.0.0.1:3100',
-    reuseExistingServer: false,
-    timeout: 60_000,
-    env: { NEXT_TELEMETRY_DISABLED: '1' },
-  },
+  webServer: [
+    worker(state, 3100),
+    // Server kedua untuk menguji opsi tahan 1 menit.
+    worker(`${state}-1m`, 3101, '--var LOCAL_HOLD_ONE_MINUTE:1'),
+  ],
 })

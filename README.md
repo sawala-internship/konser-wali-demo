@@ -50,6 +50,18 @@ pnpm check   # format, lint, tipe, dan tes
 pnpm build
 ```
 
+## Menguji waktu tahan 1 menit di laptop
+
+Tiket normalnya ditahan 15 menit, termasuk di situs yang dirilis. Supaya kondisi waktu habis cepat bisa dicoba, jalankan:
+
+```bash
+pnpm db:migrate      # sekali, untuk menyiapkan database lokal
+pnpm build
+pnpm start:hold-1m   # pesanan baru ditahan 1 menit
+```
+
+Buka http://127.0.0.1:3000. Opsi ini hanya berlaku lewat alamat laptop (`127.0.0.1` atau `localhost`). Dari alamat lain, misalnya HP di jaringan yang sama, atau dengan perintah lain, waktunya tetap 15 menit. Jangan menaruh `LOCAL_HOLD_ONE_MINUTE` di `wrangler.jsonc` atau di dashboard Cloudflare.
+
 ## Merilis
 
 Aplikasi ini dirilis sebagai satu Worker di Cloudflare. Coba dulu di laptop:

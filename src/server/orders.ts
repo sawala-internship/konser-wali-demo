@@ -12,6 +12,18 @@ import {
 
 const ID_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]']
+
+/**
+ * Lama tahan normalnya `HOLD_MINUTES`. Uji cepat 1 menit hanya berlaku kalau
+ * server dijalankan dengan opsinya dan dibuka lewat alamat laptop sendiri.
+ */
+function getHoldMinutes(hostname: string) {
+  const localTest =
+    env.LOCAL_HOLD_ONE_MINUTE === '1' && LOOPBACK_HOSTS.includes(hostname)
+  return localTest ? 1 : HOLD_MINUTES
+}
+
 /** Contoh: WALI-260614-7K3M9Q. Bagian acaknya supaya kode orang lain tidak bisa ditebak. */
 function createOrderId(date: string) {
   const random = crypto.getRandomValues(new Uint8Array(6))
@@ -44,6 +56,7 @@ async function releaseExpired(db: D1Database, now: number) {
 
 export async function placeOrder(
   body: unknown,
+  hostname: string,
   now = Date.now(),
 ): Promise<CreateOrderResponse | CreateOrderError> {
   const request = createOrderRequestSchema.safeParse(body)
@@ -62,6 +75,7 @@ export async function placeOrder(
   const id = createOrderId(concert.date)
   const { total } = getOrderSummary(concert, tickets)
   const lines = Object.entries(tickets)
+  const holdMinutes = getHoldMinutes(hostname)
 
   try {
     // batch() adalah satu transaksi: kalau satu baris gagal, semuanya batal.
@@ -77,7 +91,7 @@ export async function placeOrder(
         .prepare(
           'INSERT INTO orders (id, total, hold_until, created_at) VALUES (?1, ?2, ?3, ?4)',
         )
-        .bind(id, total, now + HOLD_MINUTES * 60_000, now),
+        .bind(id, total, now + holdMinutes * 60_000, now),
       ...lines.map(([category, quantity]) =>
         db
           .prepare(
@@ -93,5 +107,5 @@ export async function placeOrder(
     throw error
   }
 
-  return { id, total, holdMinutes: HOLD_MINUTES }
+  return { id, total, holdMinutes }
 }

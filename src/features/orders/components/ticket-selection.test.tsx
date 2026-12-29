@@ -188,6 +188,24 @@ describe('halaman detail: lanjut bayar', () => {
     })
   })
 
+  it('lama tahan mengikuti jawaban server', async () => {
+    api.mockResolvedValueOnce(
+      Response.json(
+        { id: 'WALI-8921', total: 190_000, holdMinutes: 1 },
+        { status: 201 },
+      ),
+    )
+    const before = Date.now()
+    const { user, plus, cta } = renderPage(jakarta)
+    await user.click(plus('Festival (Berdiri)'))
+    await user.click(cta())
+    await waitFor(() => expect(push).toHaveBeenCalled())
+
+    const holdMs = (readOrder()?.holdUntil ?? 0) - before
+    expect(holdMs).toBeGreaterThanOrEqual(60_000)
+    expect(holdMs).toBeLessThan(120_000)
+  })
+
   it('server gagal: pesan tampil dan tidak pindah halaman', async () => {
     api.mockResolvedValueOnce(
       new Response('Internal Server Error', { status: 500 }),
