@@ -10,25 +10,25 @@ const jakarta = concerts[0]!
 
 beforeEach(() => window.sessionStorage.clear())
 
-describe('aturan tiket', () => {
-  it('menghitung total seperti di desain', () => {
+describe('ticket rules', () => {
+  it('computes the total as in the design', () => {
     const summary = getOrderSummary(jakarta, { festival: 2 })
     expect(summary.ticketTotal).toBe(350_000)
     expect(summary.total).toBe(365_000)
   })
 
-  it('berhenti di 4 tiket untuk semua kategori', () => {
+  it('stops at 4 tickets across all categories', () => {
     const full = { festival: 3, 'tribun-vip': 1 }
     expect(changeQuantity(jakarta, full, 'festival', 1)).toBe(full)
   })
 
-  it('menolak kategori yang habis dan jumlah negatif', () => {
+  it('refuses a sold out category and a negative quantity', () => {
     expect(changeQuantity(jakarta, {}, 'tribun-reguler', 1)).toEqual({})
     expect(changeQuantity(jakarta, {}, 'festival', -1)).toEqual({ festival: 0 })
   })
 })
 
-describe('data pembeli', () => {
+describe('buyer data', () => {
   const adult: BuyerValues = {
     name: 'Rangga Pratama',
     email: 'rangga@example.com',
@@ -40,11 +40,11 @@ describe('data pembeli', () => {
     terms: true,
   }
 
-  it('menerima pembeli dewasa tanpa persetujuan orang tua', () => {
+  it('accepts an adult buyer without parental consent', () => {
     expect(buyerSchema.safeParse(adult).success).toBe(true)
   })
 
-  it('meminta persetujuan dan kontak orang tua di bawah 18 tahun', () => {
+  it('requires parental consent and contact under 18', () => {
     const birthDate = `${new Date().getFullYear() - 15}-01-01`
     const result = buyerSchema.safeParse({ ...adult, birthDate })
     expect(result.error?.issues.map((issue) => issue.path[0])).toEqual([
@@ -53,13 +53,13 @@ describe('data pembeli', () => {
     ])
   })
 
-  it('menghitung umur sebelum dan sesudah ulang tahun', () => {
+  it('computes age before and after the birthday', () => {
     expect(getAge('2008-12-19', new Date(2026, 11, 18))).toBe(17)
     expect(getAge('2008-12-18', new Date(2026, 11, 18))).toBe(18)
   })
 })
 
-describe('pembayaran', () => {
+describe('payment', () => {
   const answer = vi.fn<typeof fetch>()
   beforeEach(() => {
     answer.mockReset()
@@ -119,7 +119,7 @@ describe('pembayaran', () => {
     },
   )
 
-  it('tidak membuat tagihan ganda saat diklik dua kali', async () => {
+  it('does not charge twice on a double click', async () => {
     createOrder(jakarta, { festival: 2 })
     const first = payOrder('Rangga', { delay: 1 })
     const second = payOrder('Rangga', { delay: 1 })
@@ -129,7 +129,7 @@ describe('pembayaran', () => {
     expect(readOrder()?.status).toBe('paid')
   })
 
-  it('tetap menunggu bayar saat gagal, dan menolak saat waktu habis', async () => {
+  it('stays unpaid after a failure and is refused after the deadline', async () => {
     createOrder(jakarta, { festival: 1 })
     await expect(payOrder('Rangga', { fail: true, delay: 1 })).rejects.toThrow(
       'declined',

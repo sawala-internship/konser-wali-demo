@@ -56,8 +56,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', api)
 })
 
-describe('halaman detail: pilih tiket', () => {
-  it('belum pilih: tombol lanjut dan tombol kurang nonaktif', () => {
+describe('detail page: choosing tickets', () => {
+  it('nothing chosen: continue and minus are disabled', () => {
     const { summary, minus, cta } = renderPage(jakarta)
     expect(summary.getByText('Pilih tiketnya dulu, ya.')).toBeInTheDocument()
     expect(summary.getByText('Rp 0')).toBeInTheDocument()
@@ -65,7 +65,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(minus('Festival (Berdiri)')).toBeDisabled()
   })
 
-  it('1 tiket: tombol lanjut aktif dan total mengikuti aturan', async () => {
+  it('1 ticket: continue is enabled and the total follows the rules', async () => {
     const { user, summary, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     expect(summary.getByText('1 tiket dipilih')).toBeInTheDocument()
@@ -74,7 +74,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(cta()).toBeEnabled()
   })
 
-  it('2 Festival: "Total sementara" memakai harga tiket tanpa biaya layanan', async () => {
+  it('2 Festival: "Total sementara" uses ticket prices without the service fee', async () => {
     const { user, summary, plus } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.click(plus('Festival (Berdiri)'))
@@ -83,7 +83,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(summary.queryByText('Rp 365.000')).not.toBeInTheDocument()
   })
 
-  it('batas 4 dari dua kategori: pesan tampil, tombol tambah nonaktif, fokus pindah', async () => {
+  it('limit of 4 across two categories: message, plus disabled, focus moves', async () => {
     const { user, plus, minus } = renderPage(jakarta)
     for (let i = 0; i < 3; i++) await user.click(plus('Festival (Berdiri)'))
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -101,7 +101,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(plus('Festival (Berdiri)')).toBeEnabled()
   })
 
-  it('batas 4 dari satu kategori di kota lain', async () => {
+  it('limit of 4 in one category in another city', async () => {
     const { user, plus, minus } = renderPage(bandung)
     for (let i = 0; i < 4; i++) await user.click(plus('Festival (Berdiri)'))
     expect(screen.getByRole('alert')).toBeInTheDocument()
@@ -109,7 +109,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(minus('Festival (Berdiri)')).toHaveFocus()
   })
 
-  it('fokus pindah ke tombol tambah saat jumlah kembali 0', async () => {
+  it('focus moves to plus when the quantity returns to 0', async () => {
     const { user, plus, minus } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.click(minus('Festival (Berdiri)'))
@@ -117,7 +117,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(plus('Festival (Berdiri)')).toHaveFocus()
   })
 
-  it('kategori sold out tidak punya tombol jumlah dan tetap bertuliskan "Sold out"', () => {
+  it('a sold out category has no quantity buttons and still says "Sold out"', () => {
     renderPage(jakarta)
     expect(
       screen.queryByRole('button', { name: /Tribun Reguler/ }),
@@ -132,7 +132,7 @@ describe('halaman detail: pilih tiket', () => {
     ).toBeInTheDocument()
   })
 
-  it('semua kategori habis: bar bawah bertuliskan "Sold out" dan tombol nonaktif', () => {
+  it('all categories gone: the bottom bar says "Sold out" and continue is disabled', () => {
     const { summary, cta } = renderPage(surabaya)
     expect(screen.queryByRole('button', { name: /Tambah/ })).toBeNull()
     expect(summary.getByText('Sold out')).toBeInTheDocument()
@@ -140,7 +140,7 @@ describe('halaman detail: pilih tiket', () => {
     expect(cta()).toBeDisabled()
   })
 
-  it('kategori kosong: tampil keterangan kosong dan tombol nonaktif', () => {
+  it('no categories: empty note and continue disabled', () => {
     const { cta } = renderPage({ ...jakarta, categories: [] })
     expect(
       screen.getByText('Kategori tiket untuk kota ini belum tersedia.'),
@@ -149,8 +149,8 @@ describe('halaman detail: pilih tiket', () => {
   })
 })
 
-describe('halaman detail: lanjut bayar', () => {
-  it('membuat pesanan lalu membuka /pembayaran', async () => {
+describe('detail page: continue to payment', () => {
+  it('creates an order and opens /pembayaran', async () => {
     const { user, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.click(plus('Festival (Berdiri)'))
@@ -165,7 +165,7 @@ describe('halaman detail: lanjut bayar', () => {
     })
   })
 
-  it('klik dua kali tetap membuat satu pesanan', async () => {
+  it('a double click still creates one order', async () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem')
     const { user, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
@@ -240,7 +240,7 @@ describe('halaman detail: lanjut bayar', () => {
     expect(push).not.toHaveBeenCalled()
   })
 
-  it('gagal menyimpan: pesan tampil, pilihan tetap, tidak pindah halaman', async () => {
+  it('save failure: message, selection kept, same page, one order on retry', async () => {
     const storage = vi
       .spyOn(Storage.prototype, 'setItem')
       .mockImplementation(() => {
@@ -264,7 +264,7 @@ describe('halaman detail: lanjut bayar', () => {
     expect(api).toHaveBeenCalledTimes(1)
   })
 
-  it('pesanan lama tidak dipulihkan dan ditimpa saat lanjut bayar', async () => {
+  it('an old order is not restored and is replaced on continue', async () => {
     createOrder(bandung, { festival: 1 })
     const { user, summary, plus, cta } = renderPage(jakarta)
     expect(summary.getByText('Pilih tiketnya dulu, ya.')).toBeInTheDocument()

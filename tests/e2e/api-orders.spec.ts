@@ -33,7 +33,7 @@ test.describe('POST /api/orders', () => {
     ['no tickets', { concert: 'jakarta', tickets: {} }],
     ['an unknown city', { concert: 'medan', tickets: { festival: 1 } }],
     ['an unknown category', { concert: 'jakarta', tickets: { vvip: 1 } }],
-    ['a body that is not JSON', '{rusak'],
+    ['a body that is not JSON', '{broken'],
   ] as const) {
     test(`rejects ${name}`, async ({ request }) => {
       const response = await request.post('/api/orders', {

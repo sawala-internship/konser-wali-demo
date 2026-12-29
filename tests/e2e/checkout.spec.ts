@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// Modul data diimpor langsung, bukan lewat index fitur, supaya Playwright
-// tidak ikut memuat komponen React.
+// Data modules are imported directly, not through the feature index, so that
+// Playwright does not load React components.
 import { concerts } from '@/features/concerts/data/concerts'
 import { ORDER_STORAGE_KEY } from '@/features/orders/order-store'
 import { getOrderSummary } from '@/features/orders/rules'
@@ -16,14 +16,14 @@ import {
 } from './fixtures/order'
 
 const viewports = {
-  hp: { width: 390, height: 844 },
+  phone: { width: 390, height: 844 },
   desktop: { width: 1280, height: 900 },
 }
 
 function totalOf(state: TestOrderState) {
   const order = buildTestOrder(state, 0)
   const concert = concerts.find((item) => item.slug === order.concertSlug)
-  if (!concert) throw new Error('Konser tidak ada.')
+  if (!concert) throw new Error('Concert not found.')
   return formatRupiah(getOrderSummary(concert, order.selection).total)
 }
 
@@ -47,13 +47,13 @@ function storedStatus(page: Page) {
 }
 
 for (const [device, viewport] of Object.entries(viewports)) {
-  test.describe(`pembayaran di ${device} (${viewport.width} px)`, () => {
+  test.describe(`payment on ${device} (${viewport.width} px)`, () => {
     test.use({ viewport })
 
-    test('pesanan aktif menampilkan form, hitung mundur, dan total yang sama', async ({
+    test('an active order shows the form, countdown and matching total', async ({
       page,
     }) => {
-      await seedOrder(page, 'aktif')
+      await seedOrder(page, 'active')
       await page.goto('/pembayaran')
 
       await expect(
@@ -72,18 +72,18 @@ for (const [device, viewport] of Object.entries(viewports)) {
         '/konser/jakarta',
       )
 
-      const total = page.getByText(totalOf('aktif'), { exact: true })
-      // HP: ringkasan dan bar bayar. Desktop: ringkasan saja, tombol ada di
-      // kartunya.
-      await expect(total).toHaveCount(device === 'hp' ? 2 : 1)
+      const total = page.getByText(totalOf('active'), { exact: true })
+      // Phone: summary and pay bar. Desktop: summary only, the button is in its
+      // card.
+      await expect(total).toHaveCount(device === 'phone' ? 2 : 1)
       await expect(payButton(page)).toHaveCount(1)
       await expect(page.locator('footer')).toHaveCount(0)
     })
 
-    test('isian salah menampilkan pesan dan fokus ke isian pertama', async ({
+    test('invalid fields show messages and focus the first one', async ({
       page,
     }) => {
-      await seedOrder(page, 'aktif')
+      await seedOrder(page, 'active')
       await page.goto('/pembayaran')
       await page.getByLabel('Email').fill('rangga@')
       await payButton(page).click()
@@ -102,11 +102,11 @@ for (const [device, viewport] of Object.entries(viewports)) {
       expect(await storedStatus(page)).toBe('waiting')
     })
 
-    test('di bawah 18 tahun meminta izin orang tua, lalu mengosongkannya', async ({
+    test('under 18 asks for parental consent, then clears it', async ({
       page,
     }) => {
       const year = new Date().getFullYear()
-      await seedOrder(page, 'aktif')
+      await seedOrder(page, 'active')
       await page.goto('/pembayaran')
       await fillValid(page, `${year - 15}-01-01`)
 
@@ -136,7 +136,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
       await expect(contact).toHaveValue('')
     })
 
-    test('klik ganda hanya membuat satu tagihan lalu ke halaman berhasil', async ({
+    test('a double click charges once and opens the success page', async ({
       page,
     }) => {
       await seedServerOrder(page)
@@ -154,10 +154,10 @@ for (const [device, viewport] of Object.entries(viewports)) {
       expect(await storedStatus(page)).toBe('paid')
     })
 
-    test('gagal menyimpan isian, Coba Lagi tetap gagal, Ganti Metode memindah fokus', async ({
+    test('failure keeps the values, Coba Lagi fails again, Ganti Metode moves focus', async ({
       page,
     }) => {
-      await seedOrder(page, 'aktif')
+      await seedOrder(page, 'active')
       await page.goto('/pembayaran?simulasi=gagal')
       await fillValid(page)
       await page.getByLabel('Email').press('Enter')
@@ -192,12 +192,12 @@ for (const [device, viewport] of Object.entries(viewports)) {
       ).toBeChecked()
     })
 
-    test('waktu habis saat halaman terbuka mengganti form dan memindah fokus', async ({
+    test('expiry while open replaces the form and moves focus', async ({
       page,
     }) => {
       const now = Date.now()
       await page.clock.install({ time: now })
-      await seedOrder(page, 'aktif', now)
+      await seedOrder(page, 'active', now)
       await page.goto('/pembayaran')
       await expect(
         page.getByRole('heading', { name: 'Data pembeli' }),
@@ -227,13 +227,11 @@ for (const [device, viewport] of Object.entries(viewports)) {
   })
 }
 
-test.describe('kondisi lain', () => {
-  test.use({ viewport: viewports.hp })
+test.describe('other states', () => {
+  test.use({ viewport: viewports.phone })
 
-  test('pesanan kedaluwarsa saat dibuka menampilkan kartu waktu habis', async ({
-    page,
-  }) => {
-    await seedOrder(page, 'habis')
+  test('an expired order shows the expired card on open', async ({ page }) => {
+    await seedOrder(page, 'expired')
     await page.goto('/pembayaran')
     await expect(
       page.getByRole('heading', { name: 'Waktunya habis.' }),
@@ -242,8 +240,8 @@ test.describe('kondisi lain', () => {
     await expect(payButton(page)).toHaveCount(0)
   })
 
-  test('sisa 30 detik masih bisa mengisi form', async ({ page }) => {
-    await seedOrder(page, 'hampir-habis')
+  test('with 30 seconds left the form still works', async ({ page }) => {
+    await seedOrder(page, 'almost-expired')
     await page.goto('/pembayaran')
     await expect(
       page
@@ -254,20 +252,20 @@ test.describe('kondisi lain', () => {
     await expect(payButton(page)).toBeVisible()
   })
 
-  test('pesanan lunas diarahkan ke halaman berhasil', async ({ page }) => {
-    await seedOrder(page, 'lunas')
+  test('a paid order goes to the success page', async ({ page }) => {
+    await seedOrder(page, 'paid-order')
     await page.goto('/pembayaran')
     await page.waitForURL('**/berhasil')
   })
 
-  test('beberapa kategori tampil sebagai baris ringkasan', async ({ page }) => {
-    await seedOrder(page, 'campuran')
+  test('several categories show as summary lines', async ({ page }) => {
+    await seedOrder(page, 'mixed')
     await page.goto('/pembayaran')
     const jakarta = concerts.find((item) => item.slug === 'jakarta')
-    if (!jakarta) throw new Error('Konser jakarta tidak ada.')
+    if (!jakarta) throw new Error('Concert jakarta not found.')
     const { lines } = getOrderSummary(
       jakarta,
-      buildTestOrder('campuran', 0).selection,
+      buildTestOrder('mixed', 0).selection,
     )
     expect(lines).toHaveLength(2)
     for (const line of lines) {
@@ -275,20 +273,23 @@ test.describe('kondisi lain', () => {
         page.getByText(`${line.quantity}× ${line.name}`),
       ).toBeVisible()
     }
-    await expect(
-      page.getByText(totalOf('campuran'), { exact: true }),
-    ).toHaveCount(2)
+    await expect(page.getByText(totalOf('mixed'), { exact: true })).toHaveCount(
+      2,
+    )
   })
 
   const emptyCases: [string, (page: Page) => Promise<void>][] = [
-    ['tanpa pesanan', async () => {}],
-    ['konser tidak dikenal', (page) => seedOrder(page, 'kota-tidak-ada')],
-    ['hanya kategori habis', (page) => seedOrder(page, 'kategori-habis')],
-    ['data rusak', (page) => seedRawOrder(page, '{rusak')],
+    ['no order', async () => {}],
+    ['unknown concert', (page) => seedOrder(page, 'unknown-city')],
+    [
+      'only a sold out category',
+      (page) => seedOrder(page, 'sold-out-category'),
+    ],
+    ['broken data', (page) => seedRawOrder(page, '{broken')],
   ]
 
   for (const [name, prepare] of emptyCases) {
-    test(`${name} mengajak memilih tiket`, async ({ page }) => {
+    test(`${name} asks to choose tickets`, async ({ page }) => {
       await prepare(page)
       await page.goto('/pembayaran')
       await expect(page.getByText('Belum ada pesanan.')).toBeVisible()
@@ -304,10 +305,8 @@ test.describe('kondisi lain', () => {
     })
   }
 
-  for (const state of ['aktif', 'habis', 'kota-tidak-ada'] as const) {
-    test(`tidak ada scroll ke samping di 360 px (${state})`, async ({
-      page,
-    }) => {
+  for (const state of ['active', 'expired', 'unknown-city'] as const) {
+    test(`no sideways scroll at 360 px (${state})`, async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 800 })
       await seedOrder(page, state)
       await page.goto('/pembayaran')
@@ -321,10 +320,10 @@ test.describe('kondisi lain', () => {
     })
   }
 
-  test('semua isian bisa dicapai dengan Tab dan punya area sentuh 44 px', async ({
+  test('every field is reachable with Tab and has a 44 px touch area', async ({
     page,
   }) => {
-    await seedOrder(page, 'aktif')
+    await seedOrder(page, 'active')
     await page.goto('/pembayaran')
     await expect(payButton(page)).toBeVisible()
 

@@ -41,7 +41,7 @@ Pembeli yang menutup halaman di tengah pembayaran atau ingin melihat kembali sta
 | `src/features/orders/index.ts`                                               | Diubah                                  | Mengekspor `OrderLookup`                                       |
 | `src/app/cek-pesanan/page.tsx`                                               | Baru                                    | Halaman `/cek-pesanan`                                         |
 | `src/features/concerts/components/landing-navbar.tsx` & `landing-footer.tsx` | Diubah                                  | Mengaktifkan tautan `<Link href="/cek-pesanan">`               |
-| `tests/e2e/aksesibilitas.spec.ts`                                            | Diubah                                  | Menambahkan `/cek-pesanan` ke daftar uji `pnpm a11y`           |
+| `tests/e2e/accessibility.spec.ts`                                            | Diubah                                  | Menambahkan `/cek-pesanan` ke daftar uji `pnpm a11y`           |
 
 ## Kondisi
 

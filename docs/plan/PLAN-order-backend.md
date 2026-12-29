@@ -22,3 +22,9 @@ Tasks 0 to 3 of the backend handoff, approved on 29 December 2026. See the histo
 ## Migration file name
 
 The migration was first applied locally as `0001_pesanan.sql` and is now `0001_orders.sql`. Wrangler tracks migrations by file name, so existing local databases run it once more. Its statements skip tables and stock rows that already exist. The old row in `d1_migrations` stays as history.
+
+## Review corrections
+
+- If the tab cannot save an accepted order, a retry saves that order instead of sending a new one. It is kept in memory by city and tickets until it is saved or its hold lapses.
+- Not covered: a reload forgets the unsaved order, and a lost server reply can still lead to a second hold. Both need an idempotency key on the API.
+- Touched tests and browser specs use English names.

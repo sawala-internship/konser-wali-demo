@@ -26,7 +26,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', () =>
     Promise.resolve(Response.json({ id: 'WALI-8921', status: 'paid' })),
   )
-  // Radix RadioGroup mengukur ukuran elemen, jsdom tidak punya ResizeObserver.
+  // Radix RadioGroup measures elements and jsdom has no ResizeObserver.
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -45,8 +45,8 @@ async function fillValid(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByLabelText(/Saya setuju/))
 }
 
-describe('halaman pembayaran', () => {
-  it('mengajak memilih tiket kalau belum ada pesanan', () => {
+describe('payment page', () => {
+  it('asks to choose tickets when there is no order', () => {
     render(<PaymentPage simulateFailure={false} />)
     expect(screen.getByText('Belum ada pesanan.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Lihat Jadwal' })).toHaveAttribute(
@@ -55,7 +55,7 @@ describe('halaman pembayaran', () => {
     )
   })
 
-  it('menampilkan kartu waktu habis untuk pesanan kedaluwarsa', () => {
+  it('shows the expired card for a lapsed order', () => {
     store.createOrder(jakarta, { festival: 2 }, Date.now() - 16 * 60_000)
     render(<PaymentPage simulateFailure={false} />)
     expect(screen.getByText('Waktunya habis.')).toBeInTheDocument()
@@ -65,14 +65,14 @@ describe('halaman pembayaran', () => {
     expect(screen.queryByText(/Tiketmu kami tahan/)).not.toBeInTheDocument()
   })
 
-  it('mengarahkan pesanan lunas ke halaman berhasil', async () => {
+  it('sends a paid order to the success page', async () => {
     store.createOrder(jakarta, { festival: 2 })
     await store.payOrder('Rangga', { delay: 0 })
     render(<PaymentPage simulateFailure={false} />)
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/berhasil'))
   })
 
-  it('menampilkan total yang sama di ringkasan dan bar bayar', () => {
+  it('shows the same total in the summary and the pay bar', () => {
     store.createOrder(jakarta, { festival: 2 })
     render(<PaymentPage simulateFailure={false} />)
     expect(screen.getAllByText('Rp 365.000')).toHaveLength(2)
@@ -85,7 +85,7 @@ describe('halaman pembayaran', () => {
     ).not.toHaveLength(0)
   })
 
-  it('menampilkan pesan di bawah isian yang salah', async () => {
+  it('shows a message under each invalid field', async () => {
     const user = userEvent.setup()
     store.createOrder(jakarta, { festival: 2 })
     render(<PaymentPage simulateFailure={false} />)
@@ -101,7 +101,7 @@ describe('halaman pembayaran', () => {
     )
   })
 
-  it('meminta persetujuan orang tua di bawah 18 tahun dan mengosongkannya lagi', async () => {
+  it('asks for parental consent under 18 and clears it again', async () => {
     const user = userEvent.setup()
     store.createOrder(jakarta, { festival: 2 })
     render(<PaymentPage simulateFailure={false} />)
@@ -131,7 +131,7 @@ describe('halaman pembayaran', () => {
     ).toHaveValue('')
   })
 
-  it('tidak membuat tagihan ganda saat tombol bayar diklik dua kali', async () => {
+  it('does not charge twice when the pay button is double clicked', async () => {
     const user = userEvent.setup()
     const pay = vi.spyOn(store, 'payOrder')
     store.createOrder(jakarta, { festival: 2 })
@@ -173,7 +173,7 @@ describe('halaman pembayaran', () => {
     expect(screen.getByRole('button', { name: 'Bayar Sekarang' })).toBeEnabled()
   })
 
-  it('tetap menyimpan isian saat pembayaran gagal', async () => {
+  it('keeps the form values when payment fails', async () => {
     const user = userEvent.setup()
     store.createOrder(jakarta, { festival: 2 })
     render(<PaymentPage simulateFailure={true} />)
