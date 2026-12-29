@@ -33,8 +33,6 @@ jobs:
         run: pnpm check
       - name: Build the Worker
         run: pnpm build:vinext
-      - name: Prepare the test database
-        run: pnpm db:migrate
       - name: Install the browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Run browser tests against the Worker

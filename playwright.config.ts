@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// Setiap run memakai database D1 lokal yang baru, supaya tes stok bisa diulang
+// tanpa menunggu tiket dilepas dan tanpa menyentuh data `pnpm dev`.
+const state = `.wrangler/e2e/${Date.now()}`
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -13,7 +17,8 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm start --ip 127.0.0.1 --port 3100',
+    // Migration dan server harus memakai `--persist-to` yang sama.
+    command: `pnpm db:migrate --persist-to ${state} && pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to ${state} --ip 127.0.0.1 --port 3100`,
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: false,
     timeout: 60_000,
