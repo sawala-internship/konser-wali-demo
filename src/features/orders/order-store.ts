@@ -3,6 +3,8 @@ import { z } from 'zod'
 import {
   createOrderErrorSchema,
   createOrderResponseSchema,
+  payOrderErrorSchema,
+  payOrderResponseSchema,
 } from './api-contract'
 import { HOLD_MINUTES, type Selection } from './rules'
 
@@ -89,12 +91,12 @@ export async function requestOrder(
   if (!response.ok) {
     throw new OrderError(createOrderErrorSchema.parse(body).code)
   }
-  const { id, holdMinutes } = createOrderResponseSchema.parse(body)
+  const { id, expiresAt } = createOrderResponseSchema.parse(body)
   const order: Order = {
     id,
     concertSlug: concert.slug,
     selection,
-    holdUntil: Date.now() + holdMinutes * 60_000,
+    holdUntil: expiresAt,
     status: 'waiting',
   }
   save(order)
@@ -104,6 +106,17 @@ export async function requestOrder(
 export class PaymentError extends Error {}
 
 let pending: { id: string; promise: Promise<Order> } | null = null
+
+/** Meminta server mencatat pembayaran. Hanya kode pesanan yang dikirim. */
+async function recordPayment(id: string) {
+  const response = await fetch(`/api/orders/${encodeURIComponent(id)}/pay`, {
+    method: 'POST',
+  })
+  const body: unknown = await response.json()
+  if (response.ok) return payOrderResponseSchema.parse(body)
+  const { code } = payOrderErrorSchema.parse(body)
+  throw new PaymentError(code === 'ORDER_EXPIRED' ? 'expired' : 'declined')
+}
 
 /**
  * Simulasi pembayaran. Klik berkali-kali untuk pesanan yang sama memakai
@@ -120,18 +133,33 @@ export function payOrder(
 
   const promise = new Promise<Order>((resolve, reject) => {
     setTimeout(() => {
-      pending = null
       if (Date.now() >= order.holdUntil) {
         reject(new PaymentError('expired'))
       } else if (fail) {
         reject(new PaymentError('declined'))
       } else {
-        const paid: Order = { ...order, status: 'paid', buyerName }
-        save(paid)
-        resolve(paid)
+        recordPayment(order.id).then(
+          () => {
+            const paid: Order = { ...order, status: 'paid', buyerName }
+            save(paid)
+            resolve(paid)
+          },
+          // Jaringan atau server gagal sama dengan belum terbayar: boleh dicoba lagi.
+          (error: unknown) =>
+            reject(
+              error instanceof PaymentError
+                ? error
+                : new PaymentError('declined'),
+            ),
+        )
       }
     }, delay)
   })
   pending = { id: order.id, promise }
+  // Baru dilepas setelah server menjawab, supaya klik ulang tidak mengirim dua kali.
+  const done = () => {
+    pending = null
+  }
+  promise.then(done, done)
   return promise
 }

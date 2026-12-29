@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { concerts } from '@/features/concerts'
 
@@ -60,12 +60,40 @@ describe('data pembeli', () => {
 })
 
 describe('pembayaran', () => {
+  const answer = vi.fn<typeof fetch>()
+  beforeEach(() => {
+    answer.mockReset()
+    answer.mockImplementation(async () =>
+      Response.json({ id: 'WALI-8921', status: 'paid' }),
+    )
+    vi.stubGlobal('fetch', answer)
+  })
+
+  it('hanya mencatat lunas kalau server menerima', async () => {
+    const order = createOrder(jakarta, { festival: 1 })
+    answer.mockResolvedValueOnce(
+      Response.json({ code: 'ORDER_EXPIRED' }, { status: 409 }),
+    )
+    await expect(payOrder('Rangga', { delay: 1 })).rejects.toThrow('expired')
+    answer.mockRejectedValueOnce(new TypeError('offline'))
+    await expect(payOrder('Rangga', { delay: 1 })).rejects.toThrow('declined')
+    expect(readOrder()?.status).toBe('waiting')
+
+    await payOrder('Rangga', { delay: 1 })
+    expect(readOrder()?.status).toBe('paid')
+    // Nama pembeli tidak ikut dikirim.
+    expect(answer).toHaveBeenLastCalledWith(`/api/orders/${order.id}/pay`, {
+      method: 'POST',
+    })
+  })
+
   it('tidak membuat tagihan ganda saat diklik dua kali', async () => {
     createOrder(jakarta, { festival: 2 })
     const first = payOrder('Rangga', { delay: 1 })
     const second = payOrder('Rangga', { delay: 1 })
     expect(second).toBe(first)
     await first
+    expect(answer).toHaveBeenCalledTimes(1)
     expect(readOrder()?.status).toBe('paid')
   })
 

@@ -25,12 +25,25 @@ export const createOrderResponseSchema = z.strictObject({
   /** Rupiah, sudah termasuk biaya layanan. Dihitung backend. */
   total: z.number().int().positive(),
   holdMinutes: z.number().int().positive(),
+  /** Batas bayar dalam milidetik, sama dengan `hold_until` di database. */
+  expiresAt: z.number().int().positive(),
 })
 
 export const createOrderErrorSchema = z.strictObject({
   code: z.enum(['SOLD_OUT', 'INVALID_REQUEST']),
 })
 
+export const payOrderResponseSchema = z.strictObject({
+  id: z.string().startsWith('WALI-'),
+  status: z.literal('paid'),
+})
+
+export const payOrderErrorSchema = z.strictObject({
+  code: z.enum(['ORDER_EXPIRED', 'ORDER_NOT_FOUND']),
+})
+
+export type PayOrderResponse = z.infer<typeof payOrderResponseSchema>
+export type PayOrderError = z.infer<typeof payOrderErrorSchema>
 export type CreateOrderRequest = z.infer<typeof createOrderRequestSchema>
 export type CreateOrderResponse = z.infer<typeof createOrderResponseSchema>
 export type CreateOrderError = z.infer<typeof createOrderErrorSchema>
@@ -39,6 +52,7 @@ export type CreateOrderError = z.infer<typeof createOrderErrorSchema>
 export function mockCreateOrder(
   concerts: Concert[],
   body: unknown,
+  now = Date.now(),
 ): CreateOrderResponse | CreateOrderError {
   const request = createOrderRequestSchema.safeParse(body)
   if (!request.success) return { code: 'INVALID_REQUEST' }
@@ -64,5 +78,6 @@ export function mockCreateOrder(
     id: 'WALI-8921',
     total: getOrderSummary(concert, tickets).total,
     holdMinutes: HOLD_MINUTES,
+    expiresAt: now + HOLD_MINUTES * 60_000,
   }
 }

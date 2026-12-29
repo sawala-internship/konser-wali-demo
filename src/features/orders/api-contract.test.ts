@@ -8,6 +8,8 @@ import {
   createOrderRequestSchema,
   createOrderResponseSchema,
   mockCreateOrder,
+  payOrderErrorSchema,
+  payOrderResponseSchema,
 } from './api-contract'
 
 const examples = [
@@ -24,8 +26,15 @@ describe('kontrak API: buat pesanan', () => {
 
   it('data contoh menjawab sesuai dengan kontrak', () => {
     const [request, response] = examples
-    const answer = mockCreateOrder(concerts, request)
+    // 15 menit sebelum `expiresAt` di contoh.
+    const answer = mockCreateOrder(concerts, request, 1_798_517_725_180)
     expect(createOrderResponseSchema.parse(answer)).toEqual(response)
+  })
+
+  it('contoh catat pembayaran sesuai dengan kontrak', () => {
+    const [paid, expired] = examples.slice(3)
+    expect(payOrderResponseSchema.parse(paid)).toEqual(paid)
+    expect(payOrderErrorSchema.parse(expired)).toEqual(expired)
   })
 
   it('menjawab SOLD_OUT kalau tiketnya habis', () => {

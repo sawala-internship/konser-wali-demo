@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test'
 // Modul data diimpor langsung, bukan lewat index fitur, supaya Playwright
 // tidak ikut memuat komponen React saat menjalankan tes di Node.
 import { concerts } from '@/features/concerts/data/concerts'
+import { createOrderResponseSchema } from '@/features/orders/api-contract'
 import { ORDER_STORAGE_KEY, type Order } from '@/features/orders/order-store'
 import { HOLD_MINUTES, type Selection } from '@/features/orders/rules'
 
@@ -150,4 +151,23 @@ export async function seedOrder(
 /** Menyiapkan isi mentah, misalnya JSON rusak, sebelum `page.goto`. */
 export async function seedRawOrder(page: Page, text: string) {
   await seed(page, text)
+}
+
+/** Seperti `aktif`, tetapi pesanannya sungguh ada di server, jadi bisa dibayar. */
+export async function seedServerOrder(page: Page) {
+  const selection = { [festival]: 2 }
+  const response = await page.request.post('/api/orders', {
+    data: { concert: jakarta.slug, tickets: selection },
+  })
+  const { id, expiresAt } = createOrderResponseSchema.parse(
+    await response.json(),
+  )
+  const order: Order = {
+    id,
+    concertSlug: jakarta.slug,
+    selection,
+    holdUntil: expiresAt,
+    status: 'waiting',
+  }
+  await seed(page, JSON.stringify(order))
 }

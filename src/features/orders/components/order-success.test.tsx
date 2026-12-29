@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { concerts, type Concert } from '@/features/concerts'
 
@@ -16,6 +16,9 @@ const jakarta = concerts.find((concert) => concert.slug === 'jakarta')!
 const bandung = concerts.find((concert) => concert.slug === 'bandung')!
 
 async function seedPaid(concert: Concert, selection: Selection) {
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(Response.json({ id: 'WALI-8921', status: 'paid' })),
+  )
   createOrder(concert, selection)
   return payOrder('Rangga Pratama', { delay: 0 })
 }

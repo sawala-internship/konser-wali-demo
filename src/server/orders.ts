@@ -1,4 +1,3 @@
-import type { D1Database } from '@cloudflare/workers-types'
 import { env } from 'cloudflare:workers'
 
 import { getConcert } from '@/features/concerts'
@@ -9,6 +8,7 @@ import {
   type CreateOrderError,
   type CreateOrderResponse,
 } from '@/features/orders'
+import { recordPayment, releaseStatements } from './order-db'
 
 const ID_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
@@ -31,29 +31,6 @@ function createOrderId(date: string) {
   return `WALI-${date.slice(2).replaceAll('-', '')}-${suffix}`
 }
 
-/** Mengembalikan stok pesanan yang lewat waktu tahan dan belum dibayar. */
-async function releaseExpired(db: D1Database, now: number) {
-  await db.batch([
-    db
-      .prepare(
-        `UPDATE ticket_stock SET remaining = remaining + (
-           SELECT COALESCE(SUM(order_items.quantity), 0)
-           FROM order_items JOIN orders ON orders.id = order_items.order_id
-           WHERE orders.status = 'waiting' AND orders.hold_until <= ?1
-             AND order_items.concert = ticket_stock.concert
-             AND order_items.category = ticket_stock.category)
-         WHERE EXISTS (
-           SELECT 1 FROM orders WHERE status = 'waiting' AND hold_until <= ?1)`,
-      )
-      .bind(now),
-    db
-      .prepare(
-        `UPDATE orders SET status = 'expired' WHERE status = 'waiting' AND hold_until <= ?1`,
-      )
-      .bind(now),
-  ])
-}
-
 export async function placeOrder(
   body: unknown,
   hostname: string,
@@ -70,12 +47,13 @@ export async function placeOrder(
   if (!concert || !known) return { code: 'INVALID_REQUEST' }
 
   const db = env.DB
-  await releaseExpired(db, now)
+  await db.batch(releaseStatements(db, now))
 
   const id = createOrderId(concert.date)
   const { total } = getOrderSummary(concert, tickets)
   const lines = Object.entries(tickets)
   const holdMinutes = getHoldMinutes(hostname)
+  const expiresAt = now + holdMinutes * 60_000
 
   try {
     // batch() adalah satu transaksi: kalau satu baris gagal, semuanya batal.
@@ -91,7 +69,7 @@ export async function placeOrder(
         .prepare(
           'INSERT INTO orders (id, total, hold_until, created_at) VALUES (?1, ?2, ?3, ?4)',
         )
-        .bind(id, total, now + holdMinutes * 60_000, now),
+        .bind(id, total, expiresAt, now),
       ...lines.map(([category, quantity]) =>
         db
           .prepare(
@@ -107,5 +85,9 @@ export async function placeOrder(
     throw error
   }
 
-  return { id, total, holdMinutes }
+  return { id, total, holdMinutes, expiresAt }
+}
+
+export function payOrder(id: string, now = Date.now()) {
+  return recordPayment(env.DB, id, now)
 }

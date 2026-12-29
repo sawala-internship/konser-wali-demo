@@ -23,6 +23,9 @@ beforeEach(() => {
     removeEventListener: vi.fn(),
   })
   Element.prototype.scrollIntoView = vi.fn()
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(Response.json({ id: 'WALI-8921', status: 'paid' })),
+  )
   // Radix RadioGroup mengukur ukuran elemen, jsdom tidak punya ResizeObserver.
   vi.stubGlobal(
     'ResizeObserver',

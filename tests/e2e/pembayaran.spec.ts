@@ -11,6 +11,7 @@ import {
   buildTestOrder,
   seedOrder,
   seedRawOrder,
+  seedServerOrder,
   type TestOrderState,
 } from './fixtures/order'
 
@@ -138,7 +139,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
     test('klik ganda hanya membuat satu tagihan lalu ke halaman berhasil', async ({
       page,
     }) => {
-      await seedOrder(page, 'aktif')
+      await seedServerOrder(page)
       await page.goto('/pembayaran')
       await fillValid(page)
 
