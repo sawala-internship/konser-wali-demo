@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiketmu Aman — Konser Wali 2026</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="b7fcad916e7b5c3e===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              surface: '#040506',
+              'on-surface': '#ffffff',
+              'surface-card': '#07080a',
+              'on-surface-card': '#ffffff',
+              'surface-input': '#111214',
+              'on-surface-input': '#ffffff',
+              'on-surface-muted': '#9c9c9d',
+              outline: '#363739',
+              'outline-subtle': '#222325',
+              primary: '#e6e6e6',
+              'on-primary': '#454647',
+              accent: '#ff6363',
+              'on-accent': '#040506',
+              error: '#ff8a8a',
+              'on-error': '#040506',
+              success: '#59d499',
+              'on-success': '#040506',
+            },
+            borderRadius: {
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '8px',
+              lg: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              'section-mobile': '48px',
+              'section-desktop': '96px',
+              'page-margin': '16px',
+            },
+            fontFamily: {
+              display: ['"Inter"', 'sans-serif'],
+              headline: ['"Inter"', 'sans-serif'],
+              title: ['"Inter"', 'sans-serif'],
+              body: ['"Inter"', 'sans-serif'],
+              label: ['"Inter"', 'sans-serif'],
+              mono: ['"Geist Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': [
+                '56px',
+                {
+                  lineHeight: '62px',
+                  letterSpacing: '-1.1px',
+                  fontWeight: '400',
+                },
+              ],
+              'display-lg-mobile': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.6px',
+                  fontWeight: '400',
+                },
+              ],
+              'headline-lg': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.5px',
+                  fontWeight: '500',
+                },
+              ],
+              'headline-lg-mobile': [
+                '24px',
+                {
+                  lineHeight: '30px',
+                  letterSpacing: '-0.3px',
+                  fontWeight: '500',
+                },
+              ],
+              'title-md': [
+                '18px',
+                {
+                  lineHeight: '24px',
+                  letterSpacing: '-0.2px',
+                  fontWeight: '600',
+                },
+              ],
+              'body-md': [
+                '16px',
+                { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'body-sm': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'label-lg': [
+                '15px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' },
+              ],
+              'label-sm': [
+                '12px',
+                {
+                  lineHeight: '16px',
+                  letterSpacing: '0.2px',
+                  fontWeight: '500',
+                },
+              ],
+              'mono-md': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' },
+              ],
+            },
+            transitionDuration: {
+              'state-change': '100ms',
+              'surface-enter': '200ms',
+              'surface-exit': '150ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+              'surface-enter': '0ms',
+              'surface-exit': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+              'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+            },
+          },
+        },
+      }
+      if (typeof module !== 'undefined')
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body selection:text-on-accent antialiased selection:bg-accent"
+  >
+    <div class="flex min-h-screen flex-col">
+      <!-- Top Header -->
+      <header class="bg-surface/95 border-outline sticky top-0 z-40 border-b">
+        <div
+          class="px-page-margin md:px-gutter-xl gap-gutter-sm mx-auto flex h-[64px] max-w-[1200px] items-center justify-between"
+        >
+          <a
+            href="../landing-page/LandingPage.html"
+            class="gap-gutter-sm flex min-h-[44px] items-center rounded-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <span
+              class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="font-title text-title-md text-on-surface tracking-tight"
+              data-design-text-token="title-md"
+              >WALI LIVE</span
+            >
+          </a>
+
+          <div class="gap-gutter-sm flex items-center">
+            <span
+              class="text-label-sm text-on-surface-muted px-gutter-sm py-gutter-xs bg-surface-card border-outline rounded-md border font-mono"
+              data-design-text-token="label-sm"
+            >
+              #WALI-260614-8921
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="px-page-margin md:px-gutter-xl py-gutter-lg md:py-gutter-xl gap-gutter-xl mx-auto flex w-full max-w-[1200px] flex-1 flex-col"
+      >
+        <!-- Confirmation Hero -->
+        <section
+          aria-labelledby="success-title"
+          class="gap-gutter-sm mx-auto flex max-w-xl flex-col items-center text-center"
+        >
+          <div
+            class="bg-surface-card flex h-[56px] w-[56px] items-center justify-center rounded-full border border-success"
+          >
+            <span
+              class="material-symbols-outlined text-[32px] text-success"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              aria-hidden="true"
+              >check_circle</span
+            >
+          </div>
+
+          <h1
+            id="success-title"
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+            data-design-text-token="headline-lg-mobile"
+          >
+            Yeay, tiketmu aman!
+          </h1>
+
+          <p
+            class="font-body text-body-md text-on-surface-muted text-pretty"
+            data-design-text-token="body-md"
+          >
+            E-ticket juga udah meluncur ke emailmu.
+          </p>
+
+          <div
+            class="gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-card border-outline inline-flex items-center rounded-md border"
+          >
+            <span
+              class="font-body text-body-sm text-on-surface-muted"
+              data-design-text-token="body-sm"
+              >No. Pesanan:</span
+            >
+            <span
+              class="text-mono-md text-on-surface font-mono"
+              data-design-text-token="mono-md"
+              >WALI-260614-8921</span
+            >
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <a
+            href="../landing-page/LandingPage.html"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="gap-gutter-xs px-gutter-md py-gutter-sm mt-gutter-xs bg-surface-card text-on-surface border-outline font-label text-label-lg hover:bg-surface-input duration-state-change ease-state-change inline-flex min-h-[44px] items-center justify-center rounded-md border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <span
+              class="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+              >arrow_back</span
+            >
+            <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+          </a>
+        </section>
+
+        <!-- QR Security Warning -->
+        <div
+          role="note"
+          class="p-gutter-md bg-surface-card gap-gutter-sm mx-auto flex w-full max-w-3xl items-start rounded-lg border border-accent"
+        >
+          <span
+            class="material-symbols-outlined mt-0.5 shrink-0 text-[20px] text-accent"
+            aria-hidden="true"
+            >shield</span
+          >
+          <p
+            class="font-body text-body-sm text-on-surface text-pretty"
+            data-design-text-token="body-sm"
+          >
+            Jangan pamer QR di medsos, ya. Nanti dipakai orang lain.
+          </p>
+        </div>
+
+        <!-- E-Ticket Cards (1 unique QR per ticket) -->
+        <section
+          aria-labelledby="tickets-heading"
+          class="gap-gutter-md mx-auto flex w-full max-w-3xl flex-col"
+        >
+          <div class="gap-gutter-sm flex items-center justify-between">
+            <h2
+              id="tickets-heading"
+              class="font-title text-title-md text-on-surface"
+              data-design-text-token="title-md"
+            >
+              E-Ticket Kamu (2 Tiket)
+            </h2>
+            <span
+              class="font-body text-body-sm text-on-surface-muted"
+              data-design-text-token="body-sm"
+              >1 QR = 1× masuk</span
+            >
+          </div>
+
+          <div
+            class="gap-gutter-md grid grid-cols-1 items-stretch md:grid-cols-2"
+          >
+            <!-- Ticket 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-md flex h-full flex-col justify-between rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            >
+              <header
+                class="gap-gutter-sm pb-gutter-sm border-outline-subtle flex items-start justify-between border-b"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <span
+                    class="font-label text-label-sm text-accent"
+                    data-design-text-token="label-sm"
+                    >TIKET 1 DARI 2</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                  >
+                    Festival (Berdiri)
+                  </h3>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Wali Live in Jakarta · 14 Jun 2026
+                  </p>
+                </div>
+                <!-- COMPONENT: badge-success -->
+                <span
+                  data-component-id="badge-success"
+                  data-component-type="badge"
+                  data-component-variant="success"
+                  role="status"
+                  class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline font-label text-label-sm inline-flex shrink-0 items-center rounded-md border text-success"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-success"
+                    aria-hidden="true"
+                  ></span>
+                  <span data-design-text-token="label-sm">Lunas</span>
+                </span>
+              </header>
+
+              <!-- QR Code Container -->
+              <div
+                class="gap-gutter-sm py-gutter-sm flex flex-col items-center"
+              >
+                <div class="p-gutter-md bg-on-surface text-surface rounded-md">
+                  <svg
+                    viewBox="0 0 100 100"
+                    class="h-[140px] w-[140px]"
+                    role="img"
+                    aria-label="QR Code Tiket 1 WALI-JKT-08921-A"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="11"
+                      y="11"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="72"
+                      y="4"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="79"
+                      y="11"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="4"
+                      y="72"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="11"
+                      y="79"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="8"
+                      width="8"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="50"
+                      y="8"
+                      width="8"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="22"
+                      width="14"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="56"
+                      y="22"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="8"
+                      y="36"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="22"
+                      y="42"
+                      width="14"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="42"
+                      y="38"
+                      width="12"
+                      height="12"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="62"
+                      y="42"
+                      width="10"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="80"
+                      y="36"
+                      width="12"
+                      height="12"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="58"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="50"
+                      y="56"
+                      width="14"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="72"
+                      y="58"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="84"
+                      y="54"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="80"
+                      width="14"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="58"
+                      y="74"
+                      width="10"
+                      height="16"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="74"
+                      y="82"
+                      width="18"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                  </svg>
+                </div>
+                <span
+                  class="text-mono-md text-on-surface font-mono"
+                  data-design-text-token="mono-md"
+                  >WALI-JKT-08921-A</span
+                >
+              </div>
+
+              <footer
+                class="pt-gutter-sm border-outline-subtle gap-gutter-sm flex items-center justify-between border-t"
+              >
+                <span
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                  >Pemegang</span
+                >
+                <span
+                  class="font-body text-body-sm text-on-surface"
+                  data-design-text-token="body-sm"
+                  >Rangga Pratama</span
+                >
+              </footer>
+            </article>
+
+            <!-- Ticket 2 -->
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-md flex h-full flex-col justify-between rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            >
+              <header
+                class="gap-gutter-sm pb-gutter-sm border-outline-subtle flex items-start justify-between border-b"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <span
+                    class="font-label text-label-sm text-accent"
+                    data-design-text-token="label-sm"
+                    >TIKET 2 DARI 2</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                  >
+                    Festival (Berdiri)
+                  </h3>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Wali Live in Jakarta · 14 Jun 2026
+                  </p>
+                </div>
+                <!-- COMPONENT: badge-success -->
+                <span
+                  data-component-id="badge-success"
+                  data-component-type="badge"
+                  data-component-variant="success"
+                  role="status"
+                  class="gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-input border-outline font-label text-label-sm inline-flex shrink-0 items-center rounded-md border text-success"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-success"
+                    aria-hidden="true"
+                  ></span>
+                  <span data-design-text-token="label-sm">Lunas</span>
+                </span>
+              </header>
+
+              <!-- QR Code Container -->
+              <div
+                class="gap-gutter-sm py-gutter-sm flex flex-col items-center"
+              >
+                <div class="p-gutter-md bg-on-surface text-surface rounded-md">
+                  <svg
+                    viewBox="0 0 100 100"
+                    class="h-[140px] w-[140px]"
+                    role="img"
+                    aria-label="QR Code Tiket 2 WALI-JKT-08921-B"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="11"
+                      y="11"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="72"
+                      y="4"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="79"
+                      y="11"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="4"
+                      y="72"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                    ></rect>
+                    <rect
+                      x="11"
+                      y="79"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="38"
+                      y="6"
+                      width="10"
+                      height="10"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="54"
+                      y="12"
+                      width="10"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="24"
+                      width="8"
+                      height="12"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="50"
+                      y="26"
+                      width="14"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="10"
+                      y="36"
+                      width="12"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="28"
+                      y="44"
+                      width="8"
+                      height="12"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="44"
+                      y="40"
+                      width="10"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="64"
+                      y="36"
+                      width="10"
+                      height="12"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="82"
+                      y="40"
+                      width="12"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="38"
+                      y="62"
+                      width="12"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="56"
+                      y="58"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="70"
+                      y="60"
+                      width="14"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="86"
+                      y="56"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="36"
+                      y="78"
+                      width="8"
+                      height="14"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="50"
+                      y="82"
+                      width="16"
+                      height="8"
+                      fill="currentColor"
+                    ></rect>
+                    <rect
+                      x="74"
+                      y="76"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                    ></rect>
+                  </svg>
+                </div>
+                <span
+                  class="text-mono-md text-on-surface font-mono"
+                  data-design-text-token="mono-md"
+                  >WALI-JKT-08921-B</span
+                >
+              </div>
+
+              <footer
+                class="pt-gutter-sm border-outline-subtle gap-gutter-sm flex items-center justify-between border-t"
+              >
+                <span
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                  >Pemegang</span
+                >
+                <span
+                  class="font-body text-body-sm text-on-surface"
+                  data-design-text-token="body-sm"
+                  >Rangga Pratama</span
+                >
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section
+          aria-label="Aksi tiket"
+          class="gap-gutter-sm mx-auto flex w-full max-w-3xl flex-col"
+        >
+          <!-- COMPONENT: button-with-icon -->
+          <button
+            id="download-btn"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="gap-gutter-sm px-gutter-lg py-gutter-sm text-on-primary font-label text-label-lg duration-state-change ease-state-change inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)] transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none active:scale-[0.99]"
+          >
+            <span
+              class="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+              >download</span
+            >
+            <span id="download-label" data-design-text-token="label-lg"
+              >Download E-Ticket</span
+            >
+          </button>
+
+          <div class="gap-gutter-sm grid grid-cols-1 sm:grid-cols-2">
+            <!-- COMPONENT: button-secondary -->
+            <button
+              id="calendar-btn"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-card text-on-surface border-outline font-label text-label-lg hover:bg-surface-input duration-state-change ease-state-change inline-flex min-h-[44px] w-full items-center justify-center rounded-md border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >event</span
+              >
+              <span id="calendar-label" data-design-text-token="label-lg"
+                >Simpan ke Kalender</span
+              >
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button
+              id="share-wa-btn"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-card text-on-surface border-outline font-label text-label-lg hover:bg-surface-input duration-state-change ease-state-change inline-flex min-h-[44px] w-full items-center justify-center rounded-md border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >share</span
+              >
+              <span id="share-label" data-design-text-token="label-lg"
+                >Bagikan ke WhatsApp</span
+              >
+            </button>
+          </div>
+
+          <p
+            id="action-feedback"
+            hidden
+            role="status"
+            class="font-body text-body-sm pt-gutter-xs text-center text-success"
+            data-design-text-token="body-sm"
+          ></p>
+        </section>
+
+        <!-- Panduan Hari-H -->
+        <section
+          aria-labelledby="guide-heading"
+          class="gap-gutter-md mx-auto flex w-full max-w-3xl flex-col"
+        >
+          <h2
+            id="guide-heading"
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
+            data-design-text-token="headline-lg-mobile"
+          >
+            Panduan hari-H
+          </h2>
+
+          <div
+            class="gap-gutter-md grid grid-cols-1 items-stretch md:grid-cols-3"
+          >
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-guide"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-xs flex h-full flex-col rounded-lg border"
+            >
+              <span
+                class="material-symbols-outlined text-[22px] text-accent"
+                aria-hidden="true"
+                >door_open</span
+              >
+              <h3
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Open gate 16.30
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+              >
+                Datang lebih awal biar santai. Panggung utama Wali mulai pukul
+                20.00 WIB.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-guide"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-xs flex h-full flex-col rounded-lg border"
+            >
+              <span
+                class="material-symbols-outlined text-[22px] text-accent"
+                aria-hidden="true"
+                >badge</span
+              >
+              <h3
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Bawa identitas
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+              >
+                Siapkan KTP, SIM, atau kartu pelajar asli sesuai nama yang
+                terdaftar di e-ticket.
+              </p>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-guide"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-xs flex h-full flex-col rounded-lg border"
+            >
+              <span
+                class="material-symbols-outlined text-[22px] text-accent"
+                aria-hidden="true"
+                >qr_code_scanner</span
+              >
+              <h3
+                class="font-title text-title-md text-on-surface"
+                data-design-text-token="title-md"
+              >
+                Tukar gelang
+              </h3>
+              <p
+                class="font-body text-body-sm text-on-surface-muted"
+                data-design-text-token="body-sm"
+              >
+                Tunjukkan QR ini untuk ditukar gelang masuk mulai pukul 14.00
+                WIB di loket venue.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="border-outline bg-surface-card py-gutter-lg mt-gutter-xl border-t"
+      >
+        <div
+          class="px-page-margin md:px-gutter-xl mx-auto flex max-w-[1200px] items-center justify-center"
+        >
+          <p
+            class="font-body text-body-sm text-on-surface-muted text-center"
+            data-design-text-token="body-sm"
+          >
+            Ada kendala? Chat kami aja · WhatsApp 0811-2026-9254
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      ;(function () {
+        var feedback = document.getElementById('action-feedback')
+        function showFeedback(msg) {
+          feedback.textContent = msg
+          feedback.removeAttribute('hidden')
+        }
+
+        document
+          .getElementById('download-btn')
+          .addEventListener('click', function () {
+            showFeedback(
+              'E-Ticket PDF (2 halaman) siap dibuka dari perangkatmu.',
+            )
+          })
+
+        document
+          .getElementById('calendar-btn')
+          .addEventListener('click', function () {
+            showFeedback(
+              'Pengingat konser 14 Jun 2026 ditambahkan ke kalender.',
+            )
+          })
+
+        document
+          .getElementById('share-wa-btn')
+          .addEventListener('click', function () {
+            showFeedback(
+              'Info konser dibagikan ke WhatsApp (tanpa menyertakan kode QR).',
+            )
+          })
+      })()
+    </script>
+  </body>
+</html>

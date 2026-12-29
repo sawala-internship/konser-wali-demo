@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembayaran (Desktop) — Konser Wali 2026</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+      id="tailwind-config"
+      data-stitch-original-src="b7fcad916e7b5c3e===../../tailwind.config.js"
+    >
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {}
+      globalThis.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              surface: '#040506',
+              'on-surface': '#ffffff',
+              'surface-card': '#07080a',
+              'on-surface-card': '#ffffff',
+              'surface-input': '#111214',
+              'on-surface-input': '#ffffff',
+              'on-surface-muted': '#9c9c9d',
+              outline: '#363739',
+              'outline-subtle': '#222325',
+              primary: '#e6e6e6',
+              'on-primary': '#454647',
+              accent: '#ff6363',
+              'on-accent': '#040506',
+              error: '#ff8a8a',
+              'on-error': '#040506',
+              success: '#59d499',
+              'on-success': '#040506',
+            },
+            borderRadius: {
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '8px',
+              lg: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              'section-mobile': '48px',
+              'section-desktop': '96px',
+              'page-margin': '16px',
+            },
+            fontFamily: {
+              display: ['"Inter"', 'sans-serif'],
+              headline: ['"Inter"', 'sans-serif'],
+              title: ['"Inter"', 'sans-serif'],
+              body: ['"Inter"', 'sans-serif'],
+              label: ['"Inter"', 'sans-serif'],
+              mono: ['"Geist Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': [
+                '56px',
+                {
+                  lineHeight: '62px',
+                  letterSpacing: '-1.1px',
+                  fontWeight: '400',
+                },
+              ],
+              'display-lg-mobile': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.6px',
+                  fontWeight: '400',
+                },
+              ],
+              'headline-lg': [
+                '32px',
+                {
+                  lineHeight: '38px',
+                  letterSpacing: '-0.5px',
+                  fontWeight: '500',
+                },
+              ],
+              'headline-lg-mobile': [
+                '24px',
+                {
+                  lineHeight: '30px',
+                  letterSpacing: '-0.3px',
+                  fontWeight: '500',
+                },
+              ],
+              'title-md': [
+                '18px',
+                {
+                  lineHeight: '24px',
+                  letterSpacing: '-0.2px',
+                  fontWeight: '600',
+                },
+              ],
+              'body-md': [
+                '16px',
+                { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'body-sm': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' },
+              ],
+              'label-lg': [
+                '15px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' },
+              ],
+              'label-sm': [
+                '12px',
+                {
+                  lineHeight: '16px',
+                  letterSpacing: '0.2px',
+                  fontWeight: '500',
+                },
+              ],
+              'mono-md': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' },
+              ],
+            },
+            transitionDuration: {
+              'state-change': '100ms',
+              'surface-enter': '200ms',
+              'surface-exit': '150ms',
+            },
+            transitionDelay: {
+              'state-change': '0ms',
+              'surface-enter': '0ms',
+              'surface-exit': '0ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+              'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+            },
+          },
+        },
+      }
+      if (typeof module !== 'undefined')
+        module.exports = globalThis.tailwind.config
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body selection:text-on-accent antialiased selection:bg-accent"
+  >
+    <div class="flex min-h-screen flex-col">
+      <!-- Contextual Header -->
+      <header class="bg-surface/95 border-outline sticky top-0 z-40 border-b">
+        <div
+          class="px-gutter-xl gap-gutter-md mx-auto flex h-[72px] max-w-[1200px] items-center justify-between"
+        >
+          <div class="gap-gutter-md flex min-w-0 items-center">
+            <!-- COMPONENT: button-icon -->
+            <a
+              href="../detail-event-desktop/DetailEventDesktop.html"
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              aria-label="Kembali ke pemilihan tiket"
+              class="bg-surface-card text-on-surface border-outline hover:bg-surface-input duration-state-change ease-state-change inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+                >arrow_back</span
+              >
+            </a>
+            <div class="flex min-w-0 flex-col">
+              <h1
+                class="font-title text-title-md text-on-surface truncate"
+                data-design-text-token="title-md"
+              >
+                Dikit lagi, nih!
+              </h1>
+              <span
+                class="text-label-sm text-on-surface-muted font-mono"
+                data-design-text-token="label-sm"
+                >WALI-260614-8921 · Langkah 2/2</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-card border-outline flex items-center rounded-md border"
+          >
+            <span
+              class="material-symbols-outlined text-[18px] text-accent"
+              aria-hidden="true"
+              >timer</span
+            >
+            <p
+              id="countdown-text"
+              class="font-body text-body-sm text-on-surface"
+              data-design-text-token="body-sm"
+            >
+              Tiketmu kami tahan
+              <span
+                id="countdown-timer"
+                class="font-mono text-accent tabular-nums"
+                >14:52</span
+              >
+              lagi.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="px-gutter-xl py-gutter-xl mx-auto w-full max-w-[1200px] flex-1"
+      >
+        <!-- Waiting / Status Banner -->
+        <div
+          id="payment-status-banner"
+          hidden
+          role="status"
+          class="mb-gutter-xl p-gutter-lg bg-surface-card gap-gutter-md flex items-start rounded-lg border border-accent"
+        >
+          <span
+            class="material-symbols-outlined shrink-0 text-[24px] text-accent"
+            aria-hidden="true"
+            >hourglass_top</span
+          >
+          <div class="gap-gutter-xs flex flex-col">
+            <p
+              class="font-title text-title-md text-on-surface"
+              data-design-text-token="title-md"
+            >
+              Lagi nunggu pembayaranmu. Halaman ini update sendiri, kok.
+            </p>
+            <p
+              class="font-body text-body-sm text-on-surface-muted"
+              data-design-text-token="body-sm"
+            >
+              Selesaikan pembayaran lewat aplikasi atau kanal pilihanmu.
+              E-ticket langsung dikirim begitu lunas tanpa perlu upload bukti
+              transfer.
+            </p>
+          </div>
+        </div>
+
+        <form
+          id="checkout-form"
+          novalidate
+          class="gap-gutter-xl grid grid-cols-12 items-start"
+        >
+          <!-- Left Column (7 cols): Buyer Form & Payment Method -->
+          <div class="gap-gutter-xl col-span-7 flex flex-col">
+            <section
+              aria-labelledby="buyer-heading"
+              class="gap-gutter-md flex flex-col"
+            >
+              <div class="gap-gutter-xs flex flex-col">
+                <h2
+                  id="buyer-heading"
+                  class="font-headline text-headline-lg text-on-surface"
+                  data-design-text-token="headline-lg"
+                >
+                  Data pembeli
+                </h2>
+                <p
+                  class="font-body text-body-sm text-on-surface-muted"
+                  data-design-text-token="body-sm"
+                >
+                  Nggak perlu bikin akun. Isi data yang benar untuk pengiriman
+                  e-ticket.
+                </p>
+              </div>
+
+              <div
+                class="p-gutter-lg bg-surface-card border-outline gap-gutter-md grid grid-cols-2 rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+              >
+                <!-- Nama lengkap -->
+                <!-- COMPONENT: input-field-text -->
+                <label
+                  data-component-id="input-field-text"
+                  data-component-type="input-field"
+                  data-component-variant="text"
+                  class="gap-gutter-xs col-span-1 flex flex-col"
+                >
+                  <span
+                    class="font-label text-label-lg text-on-surface"
+                    data-design-text-token="label-lg"
+                    >Nama lengkap</span
+                  >
+                  <input
+                    id="field-name"
+                    type="text"
+                    required
+                    minlength="3"
+                    placeholder="Contoh: Rangga Pratama"
+                    aria-describedby="hint-name"
+                    class="px-gutter-md py-gutter-sm bg-surface-input text-on-surface-input border-outline placeholder:text-on-surface-muted font-body text-body-md duration-state-change min-h-[44px] w-full rounded-md border transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+                  />
+                  <span
+                    id="hint-name"
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >Minimal 3 karakter, sesuai KTP/kartu pelajar.</span
+                  >
+                  <span
+                    id="error-name"
+                    hidden
+                    role="alert"
+                    class="gap-gutter-xs font-body text-body-sm text-error inline-flex items-center"
+                    data-design-text-token="body-sm"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[16px]"
+                      aria-hidden="true"
+                      >error</span
+                    >
+                    <span>Nama lengkap minimal 3 karakter, ya.</span>
+                  </span>
+                </label>
+
+                <!-- Email -->
+                <!-- COMPONENT: input-field-icon -->
+                <label
+                  data-component-id="input-field-icon"
+                  data-component-type="input-field"
+                  data-component-variant="with-icon"
+                  class="gap-gutter-xs col-span-1 flex flex-col"
+                >
+                  <span
+                    class="font-label text-label-lg text-on-surface"
+                    data-design-text-token="label-lg"
+                    >Email</span
+                  >
+                  <div class="relative flex items-center">
+                    <span
+                      class="material-symbols-outlined left-gutter-md text-on-surface-muted pointer-events-none absolute text-[20px]"
+                      aria-hidden="true"
+                      >mail</span
+                    >
+                    <input
+                      id="field-email"
+                      type="email"
+                      required
+                      inputmode="email"
+                      placeholder="kamu@email.com"
+                      aria-describedby="hint-email"
+                      class="pr-gutter-md py-gutter-sm bg-surface-input text-on-surface-input border-outline placeholder:text-on-surface-muted font-body text-body-md duration-state-change min-h-[44px] w-full rounded-md border pl-[44px] transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+                    />
+                  </div>
+                  <span
+                    id="hint-email"
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >E-ticket PDF ber-QR akan dikirim ke email ini.</span
+                  >
+                  <span
+                    id="error-email"
+                    hidden
+                    role="alert"
+                    class="gap-gutter-xs font-body text-body-sm text-error inline-flex items-center"
+                    data-design-text-token="body-sm"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[16px]"
+                      aria-hidden="true"
+                      >error</span
+                    >
+                    <span>Emailnya kayaknya ada yang typo, cek lagi ya.</span>
+                  </span>
+                </label>
+
+                <!-- Nomor WhatsApp -->
+                <!-- COMPONENT: input-field-icon -->
+                <label
+                  data-component-id="input-field-icon"
+                  data-component-type="input-field"
+                  data-component-variant="with-icon"
+                  class="gap-gutter-xs col-span-1 flex flex-col"
+                >
+                  <span
+                    class="font-label text-label-lg text-on-surface"
+                    data-design-text-token="label-lg"
+                    >Nomor WhatsApp</span
+                  >
+                  <div class="relative flex items-center">
+                    <span
+                      class="material-symbols-outlined left-gutter-md text-on-surface-muted pointer-events-none absolute text-[20px]"
+                      aria-hidden="true"
+                      >chat</span
+                    >
+                    <input
+                      id="field-wa"
+                      type="tel"
+                      required
+                      inputmode="tel"
+                      placeholder="081234567890"
+                      aria-describedby="hint-wa"
+                      class="pr-gutter-md py-gutter-sm bg-surface-input text-on-surface-input border-outline placeholder:text-on-surface-muted font-body text-body-md duration-state-change min-h-[44px] w-full rounded-md border pl-[44px] transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+                    />
+                  </div>
+                  <span
+                    id="hint-wa"
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >Diawali 08 atau +62 untuk update penting konser.</span
+                  >
+                  <span
+                    id="error-wa"
+                    hidden
+                    role="alert"
+                    class="gap-gutter-xs font-body text-body-sm text-error inline-flex items-center"
+                    data-design-text-token="body-sm"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[16px]"
+                      aria-hidden="true"
+                      >error</span
+                    >
+                    <span
+                      >Masukkan nomor WhatsApp yang diawali 08 atau +62.</span
+                    >
+                  </span>
+                </label>
+
+                <!-- Tanggal Lahir -->
+                <!-- COMPONENT: input-field-text -->
+                <label
+                  data-component-id="input-field-text"
+                  data-component-type="input-field"
+                  data-component-variant="text"
+                  class="gap-gutter-xs col-span-1 flex flex-col"
+                >
+                  <span
+                    class="font-label text-label-lg text-on-surface"
+                    data-design-text-token="label-lg"
+                    >Tanggal lahir</span
+                  >
+                  <input
+                    id="field-dob"
+                    type="date"
+                    required
+                    aria-describedby="hint-dob"
+                    class="px-gutter-md py-gutter-sm bg-surface-input text-on-surface-input border-outline font-body text-body-md duration-state-change min-h-[44px] w-full rounded-md border transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+                  />
+                  <span
+                    id="hint-dob"
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >Digunakan untuk verifikasi batas usia penonton.</span
+                  >
+                </label>
+
+                <!-- Persetujuan Orang Tua -->
+                <div
+                  id="parent-consent-box"
+                  hidden
+                  class="p-gutter-md bg-surface-input gap-gutter-sm col-span-2 flex flex-col rounded-md border border-accent"
+                >
+                  <div class="gap-gutter-xs flex items-center">
+                    <span
+                      class="material-symbols-outlined shrink-0 text-[18px] text-accent"
+                      aria-hidden="true"
+                      >family_restroom</span
+                    >
+                    <p
+                      class="font-body text-body-sm text-on-surface"
+                      data-design-text-token="body-sm"
+                    >
+                      Karena usiamu di bawah 18 tahun, isi kontak orang tua/wali
+                      ya.
+                    </p>
+                  </div>
+
+                  <div class="gap-gutter-md grid grid-cols-2 items-center">
+                    <label class="gap-gutter-xs flex flex-col">
+                      <span
+                        class="font-label text-label-sm text-on-surface"
+                        data-design-text-token="label-sm"
+                        >Nomor WhatsApp orang tua / wali</span
+                      >
+                      <input
+                        id="field-parent-wa"
+                        type="tel"
+                        inputmode="tel"
+                        placeholder="0812xxxxxxxx"
+                        class="px-gutter-md py-gutter-sm bg-surface text-on-surface border-outline placeholder:text-on-surface-muted font-body text-body-md min-h-[44px] w-full rounded-md border focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+                      />
+                    </label>
+
+                    <label
+                      class="gap-gutter-sm pt-gutter-md flex min-h-[44px] cursor-pointer items-center"
+                    >
+                      <input
+                        id="field-parent-agree"
+                        type="checkbox"
+                        class="bg-surface border-outline h-5 w-5 rounded-sm text-accent focus:ring-accent"
+                      />
+                      <span
+                        class="font-body text-body-sm text-on-surface-muted"
+                        data-design-text-token="body-sm"
+                      >
+                        Orang tua/wali menyetujui keikutsertaan saya.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Payment Method Section -->
+            <section
+              aria-labelledby="method-heading"
+              class="gap-gutter-md flex flex-col"
+            >
+              <h2
+                id="method-heading"
+                class="font-headline text-headline-lg text-on-surface"
+                data-design-text-token="headline-lg"
+              >
+                Pilih cara bayar
+              </h2>
+
+              <div
+                class="gap-gutter-sm flex flex-col"
+                role="radiogroup"
+                aria-label="Metode pembayaran"
+              >
+                <label
+                  class="p-gutter-md bg-surface-card border-outline has-[:checked]:bg-surface-input gap-gutter-md duration-state-change flex min-h-[64px] cursor-pointer items-center justify-between rounded-lg border transition-colors has-[:checked]:border-accent"
+                >
+                  <div class="gap-gutter-md flex items-center">
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="qris"
+                      checked
+                      class="bg-surface border-outline h-5 w-5 text-accent focus:ring-accent"
+                    />
+                    <div class="flex flex-col">
+                      <span
+                        class="font-title text-title-md text-on-surface"
+                        data-design-text-token="title-md"
+                        >QRIS</span
+                      >
+                      <span
+                        class="font-body text-body-sm text-on-surface-muted"
+                        data-design-text-token="body-sm"
+                        >Scan pakai aplikasi bank atau e-wallet mana aja</span
+                      >
+                    </div>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted text-[22px]"
+                    aria-hidden="true"
+                    >qr_code_2</span
+                  >
+                </label>
+
+                <label
+                  class="p-gutter-md bg-surface-card border-outline has-[:checked]:bg-surface-input gap-gutter-md duration-state-change flex min-h-[64px] cursor-pointer items-center justify-between rounded-lg border transition-colors has-[:checked]:border-accent"
+                >
+                  <div class="gap-gutter-md flex items-center">
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="va"
+                      class="bg-surface border-outline h-5 w-5 text-accent focus:ring-accent"
+                    />
+                    <div class="flex flex-col">
+                      <span
+                        class="font-title text-title-md text-on-surface"
+                        data-design-text-token="title-md"
+                        >Virtual Account</span
+                      >
+                      <span
+                        class="font-body text-body-sm text-on-surface-muted"
+                        data-design-text-token="body-sm"
+                        >BCA, Mandiri, BNI, BRI — verifikasi otomatis</span
+                      >
+                    </div>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted text-[22px]"
+                    aria-hidden="true"
+                    >account_balance</span
+                  >
+                </label>
+
+                <label
+                  class="p-gutter-md bg-surface-card border-outline has-[:checked]:bg-surface-input gap-gutter-md duration-state-change flex min-h-[64px] cursor-pointer items-center justify-between rounded-lg border transition-colors has-[:checked]:border-accent"
+                >
+                  <div class="gap-gutter-md flex items-center">
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="ewallet"
+                      class="bg-surface border-outline h-5 w-5 text-accent focus:ring-accent"
+                    />
+                    <div class="flex flex-col">
+                      <span
+                        class="font-title text-title-md text-on-surface"
+                        data-design-text-token="title-md"
+                        >E-Wallet</span
+                      >
+                      <span
+                        class="font-body text-body-sm text-on-surface-muted"
+                        data-design-text-token="body-sm"
+                        >GoPay, OVO, DANA, atau ShopeePay</span
+                      >
+                    </div>
+                  </div>
+                  <span
+                    class="material-symbols-outlined text-on-surface-muted text-[22px]"
+                    aria-hidden="true"
+                    >account_balance_wallet</span
+                  >
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column (5 cols, Sticky): Order Summary & Pay CTA -->
+          <aside
+            class="gap-gutter-md sticky top-[96px] col-span-5 flex flex-col"
+          >
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="p-gutter-lg bg-surface-card border-outline gap-gutter-md flex flex-col rounded-lg border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+            >
+              <header
+                class="gap-gutter-sm pb-gutter-sm border-outline-subtle flex items-center justify-between border-b"
+              >
+                <div class="gap-gutter-xs flex flex-col">
+                  <h2
+                    class="font-title text-title-md text-on-surface"
+                    data-design-text-token="title-md"
+                  >
+                    Ringkasan pesanan
+                  </h2>
+                  <p
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Wali Live in Jakarta · 14 Jun 2026
+                  </p>
+                </div>
+                <span
+                  class="material-symbols-outlined text-[20px] text-accent"
+                  aria-hidden="true"
+                  >confirmation_number</span
+                >
+              </header>
+
+              <div class="gap-gutter-sm flex flex-col">
+                <div class="gap-gutter-sm flex items-center justify-between">
+                  <span
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >2× Festival (Berdiri)</span
+                  >
+                  <span
+                    class="text-mono-md text-on-surface font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                    >Rp 350.000</span
+                  >
+                </div>
+                <div class="gap-gutter-sm flex items-center justify-between">
+                  <span
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                    >Biaya layanan &amp; gateway</span
+                  >
+                  <span
+                    class="text-mono-md text-on-surface font-mono tabular-nums"
+                    data-design-text-token="mono-md"
+                    >Rp 15.000</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="pt-gutter-sm border-outline-subtle gap-gutter-sm flex items-center justify-between border-t"
+              >
+                <span
+                  class="font-title text-title-md text-on-surface"
+                  data-design-text-token="title-md"
+                  >Total bayar</span
+                >
+                <span
+                  class="text-title-md text-on-surface font-mono tabular-nums"
+                  data-design-text-token="title-md"
+                  >Rp 365.000</span
+                >
+              </div>
+
+              <!-- S&K Checkbox -->
+              <div
+                class="pt-gutter-sm border-outline-subtle gap-gutter-xs flex flex-col border-t"
+              >
+                <label
+                  class="gap-gutter-sm flex min-h-[44px] cursor-pointer items-center"
+                >
+                  <input
+                    id="field-terms"
+                    type="checkbox"
+                    required
+                    class="bg-surface-input border-outline h-5 w-5 rounded-sm text-accent focus:ring-accent"
+                  />
+                  <span
+                    class="font-body text-body-sm text-on-surface-muted"
+                    data-design-text-token="body-sm"
+                  >
+                    Saya setuju dengan Syarat &amp; Ketentuan, kebijakan refund,
+                    serta Kebijakan Privasi acara ini.
+                  </span>
+                </label>
+                <span
+                  id="error-terms"
+                  hidden
+                  role="alert"
+                  class="gap-gutter-xs font-body text-body-sm text-error inline-flex items-center"
+                  data-design-text-token="body-sm"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                    >error</span
+                  >
+                  <span
+                    >Centang persetujuan S&amp;K dulu sebelum lanjut bayar,
+                    ya.</span
+                  >
+                </span>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button
+                id="pay-now-btn"
+                type="submit"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="gap-gutter-xs px-gutter-lg py-gutter-sm text-on-primary font-label text-label-lg disabled:bg-surface-input disabled:text-on-surface-muted disabled:border-outline duration-state-change ease-state-change inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)] transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:border disabled:opacity-50 disabled:shadow-none"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >lock</span
+                >
+                <span id="pay-btn-label" data-design-text-token="label-lg"
+                  >Bayar Sekarang</span
+                >
+              </button>
+            </article>
+          </aside>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      ;(function () {
+        var secondsLeft = 14 * 60 + 52
+        var timerEl = document.getElementById('countdown-timer')
+        var countdownText = document.getElementById('countdown-text')
+        var payBtn = document.getElementById('pay-now-btn')
+
+        var interval = setInterval(function () {
+          if (secondsLeft <= 0) {
+            clearInterval(interval)
+            countdownText.textContent = 'Waktunya habis. Pilih tiket lagi, ya.'
+            countdownText.classList.add('text-error')
+            payBtn.disabled = true
+            return
+          }
+          secondsLeft -= 1
+          var mins = Math.floor(secondsLeft / 60)
+          var secs = secondsLeft % 60
+          timerEl.textContent =
+            (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs
+        }, 1000)
+
+        var dobInput = document.getElementById('field-dob')
+        var parentBox = document.getElementById('parent-consent-box')
+        dobInput.addEventListener('change', function () {
+          if (!dobInput.value) {
+            parentBox.setAttribute('hidden', '')
+            return
+          }
+          var dob = new Date(dobInput.value)
+          var today = new Date()
+          var age = today.getFullYear() - dob.getFullYear()
+          var m = today.getMonth() - dob.getMonth()
+          if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--
+          if (age < 18) {
+            parentBox.removeAttribute('hidden')
+          } else {
+            parentBox.setAttribute('hidden', '')
+          }
+        })
+
+        var form = document.getElementById('checkout-form')
+        var isSubmitting = false
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault()
+          if (isSubmitting) return
+
+          var nameEl = document.getElementById('field-name')
+          var emailEl = document.getElementById('field-email')
+          var waEl = document.getElementById('field-wa')
+          var termsEl = document.getElementById('field-terms')
+
+          var errName = document.getElementById('error-name')
+          var errEmail = document.getElementById('error-email')
+          var errWa = document.getElementById('error-wa')
+          var errTerms = document.getElementById('error-terms')
+
+          var valid = true
+
+          if (nameEl.value.trim().length < 3) {
+            errName.removeAttribute('hidden')
+            valid = false
+          } else {
+            errName.setAttribute('hidden', '')
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+            errEmail.removeAttribute('hidden')
+            valid = false
+          } else {
+            errEmail.setAttribute('hidden', '')
+          }
+
+          var waVal = waEl.value.trim()
+          if (
+            !(waVal.indexOf('08') === 0 || waVal.indexOf('+62') === 0) ||
+            waVal.length < 9
+          ) {
+            errWa.removeAttribute('hidden')
+            valid = false
+          } else {
+            errWa.setAttribute('hidden', '')
+          }
+
+          if (!termsEl.checked) {
+            errTerms.removeAttribute('hidden')
+            valid = false
+          } else {
+            errTerms.setAttribute('hidden', '')
+          }
+
+          if (!valid) return
+
+          isSubmitting = true
+          payBtn.disabled = true
+          document.getElementById('pay-btn-label').textContent = 'Memproses...'
+          document
+            .getElementById('payment-status-banner')
+            .removeAttribute('hidden')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        })
+      })()
+    </script>
+  </body>
+</html>

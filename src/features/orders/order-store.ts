@@ -2,7 +2,8 @@ import { z } from 'zod'
 
 import { HOLD_MINUTES, type Selection } from './rules'
 
-const STORAGE_KEY = 'konser-wali-demo:order:v1'
+/** Kunci pesanan di `sessionStorage`. Diekspor untuk fixture tes. */
+export const ORDER_STORAGE_KEY = 'konser-wali-demo:order:v1'
 
 const orderSchema = z.object({
   id: z.string(),
@@ -23,7 +24,7 @@ const listeners = new Set<() => void>()
 
 /** Pesanan contoh di tab ini. Bukan pesanan sungguhan dan tidak dikirim ke mana pun. */
 export function readOrder(): Order | null {
-  const text = window.sessionStorage.getItem(STORAGE_KEY)
+  const text = window.sessionStorage.getItem(ORDER_STORAGE_KEY)
   if (text === cachedText) return cachedOrder
   cachedText = text
   cachedOrder = null
@@ -31,7 +32,7 @@ export function readOrder(): Order | null {
     try {
       cachedOrder = orderSchema.parse(JSON.parse(text))
     } catch {
-      window.sessionStorage.removeItem(STORAGE_KEY)
+      window.sessionStorage.removeItem(ORDER_STORAGE_KEY)
       cachedText = null
     }
   }
@@ -39,7 +40,7 @@ export function readOrder(): Order | null {
 }
 
 function save(order: Order) {
-  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order))
+  window.sessionStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order))
   listeners.forEach((listener) => listener())
 }
 
