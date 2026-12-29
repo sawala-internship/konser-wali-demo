@@ -10,6 +10,9 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     'out/**',
+    'dist/**',
+    '.wrangler/**',
+    '.vinext/**',
     'coverage/**',
     'playwright-report/**',
     'test-results/**',

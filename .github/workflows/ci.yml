@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      HUSKY: '0'
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format, lint, tipe, dan tes
+        run: pnpm check
+      - name: Rakit Worker
+        run: pnpm build:vinext
+      - name: Siapkan browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Tes browser terhadap Worker
+        run: pnpm test:e2e:worker
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: hasil-tes-browser
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

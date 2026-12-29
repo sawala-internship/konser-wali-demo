@@ -49,3 +49,23 @@ Template untuk halaman lain ada di [docs/templates/PROMPT-SLICING.md](docs/templ
 pnpm check   # format, lint, tipe, dan tes
 pnpm build
 ```
+
+## Merilis
+
+Aplikasi ini dirilis sebagai satu Worker di Cloudflare. Coba dulu di laptop:
+
+```bash
+pnpm build:vinext      # rakit Worker
+pnpm start:vinext      # jalankan di laptop
+pnpm test:e2e:worker   # tes browser terhadap Worker
+```
+
+Untuk rilis otomatis, buka Worker `konser-wali-demo` di dashboard Cloudflare, lalu Settings, Builds, dan sambungkan repo ini.
+
+| Setelan        | Isi                   |
+| -------------- | --------------------- |
+| Branch         | `main`                |
+| Build command  | `pnpm build:vinext`   |
+| Deploy command | `npx wrangler deploy` |
+
+Setelah itu, setiap merge ke `main` dirilis ke https://konser-wali-demo.sawala-cloud-dev.workers.dev. Nama Worker harus tetap `konser-wali-demo`, karena alamat dan kode QR-nya mengikuti nama itu.
