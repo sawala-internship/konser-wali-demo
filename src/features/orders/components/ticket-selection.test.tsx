@@ -14,7 +14,7 @@ import { TicketSelectionProvider } from './ticket-selection'
 
 const push = vi.fn()
 
-/** Pengganti server: jawabannya dari `mockCreateOrder`, jadi ikut kontrak. */
+/** Server stand-in: answers come from `mockCreateOrder`, so they follow the contract. */
 const api = vi.fn((_url: string, init: RequestInit) => {
   const answer = mockCreateOrder(concerts, JSON.parse(String(init.body)))
   const failed = 'code' in answer
@@ -175,7 +175,7 @@ describe('halaman detail: lanjut bayar', () => {
     expect(setItem).toHaveBeenCalledTimes(1)
   })
 
-  it('hanya mengirim kota dan pilihan tiket ke server', async () => {
+  it('sends only the city and ticket selection to the server', async () => {
     const { user, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.click(cta())
@@ -188,7 +188,7 @@ describe('halaman detail: lanjut bayar', () => {
     })
   })
 
-  it('batas waktu memakai expiresAt dari server', async () => {
+  it('uses expiresAt from the server as the deadline', async () => {
     api.mockResolvedValueOnce(
       Response.json(
         {
@@ -208,7 +208,7 @@ describe('halaman detail: lanjut bayar', () => {
     expect(readOrder()?.holdUntil).toBe(1_798_518_625_180)
   })
 
-  it('server gagal: pesan tampil dan tidak pindah halaman', async () => {
+  it('server failure: shows a message and stays on the page', async () => {
     api.mockResolvedValueOnce(
       new Response('Internal Server Error', { status: 500 }),
     )
@@ -224,7 +224,7 @@ describe('halaman detail: lanjut bayar', () => {
     expect(push).not.toHaveBeenCalled()
   })
 
-  it('tiket habis di server: pesan tampil dan tidak pindah halaman', async () => {
+  it('sold out on the server: shows a message and stays on the page', async () => {
     api.mockResolvedValueOnce(
       Response.json({ code: 'SOLD_OUT' }, { status: 409 }),
     )

@@ -25,7 +25,7 @@ export const createOrderResponseSchema = z.strictObject({
   /** Rupiah, sudah termasuk biaya layanan. Dihitung backend. */
   total: z.number().int().positive(),
   holdMinutes: z.number().int().positive(),
-  /** Batas bayar dalam milidetik, sama dengan `hold_until` di database. */
+  /** Payment deadline in milliseconds, equal to `hold_until` in the database. */
   expiresAt: z.number().int().positive(),
 })
 

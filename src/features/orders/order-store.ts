@@ -74,10 +74,10 @@ export function createOrder(
   return order
 }
 
-/** Pesannya kode dari kontrak API: `SOLD_OUT` atau `INVALID_REQUEST`. */
+/** The message is the API contract code: `SOLD_OUT` or `INVALID_REQUEST`. */
 export class OrderError extends Error {}
 
-/** Membuat pesanan di server, lalu menyimpannya di tab ini untuk halaman berikutnya. */
+/** Creates the order on the server, then keeps it in this tab for the next pages. */
 export async function requestOrder(
   concert: { slug: string },
   selection: Selection,
@@ -107,7 +107,7 @@ export class PaymentError extends Error {}
 
 let pending: { id: string; promise: Promise<Order> } | null = null
 
-/** Meminta server mencatat pembayaran. Hanya kode pesanan yang dikirim. */
+/** Asks the server to record the payment. Only the order ID is sent. */
 async function recordPayment(id: string) {
   const response = await fetch(`/api/orders/${encodeURIComponent(id)}/pay`, {
     method: 'POST',
@@ -142,8 +142,8 @@ export function payOrder(
       }
     }, delay)
   })
-  // Pembeli bisa kembali dan membuat pesanan lain sebelum jawabannya datang.
-  // Jawaban untuk pesanan lama tidak boleh mengubah pesanan yang baru.
+  // The buyer can go back and create another order before the reply arrives.
+  // A reply for the old order must not change the new one.
   const assertStillCurrent = () => {
     if (readOrder()?.id !== order.id) throw new PaymentError('superseded')
   }
@@ -156,13 +156,13 @@ export function payOrder(
     },
     (error: unknown) => {
       assertStillCurrent()
-      // Jaringan atau server gagal sama dengan belum terbayar: boleh dicoba lagi.
+      // A network or server failure means not paid yet: it can be retried.
       throw error instanceof PaymentError ? error : new PaymentError('declined')
     },
   )
   pending = { id: order.id, promise }
-  // Baru dilepas setelah server menjawab, supaya klik ulang tidak mengirim dua kali.
-  // Hanya kunci milik sendiri, bukan milik pesanan yang lebih baru.
+  // Released only after the server replies, so another click does not send twice.
+  // Release only our own lock, never the one of a newer order.
   const done = () => {
     if (pending?.promise === promise) pending = null
   }

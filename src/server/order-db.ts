@@ -3,8 +3,8 @@ import type { D1Database } from '@cloudflare/workers-types'
 import type { PayOrderError, PayOrderResponse } from '@/features/orders'
 
 /**
- * Mengembalikan stok pesanan yang lewat waktu tahan dan belum dibayar.
- * Harus dijalankan dalam satu `batch()`, supaya stoknya kembali tepat sekali.
+ * Returns stock of unpaid orders whose hold has lapsed.
+ * Must run in one `batch()`, so the stock comes back exactly once.
  */
 export function releaseStatements(db: D1Database, now: number) {
   return [
@@ -29,8 +29,8 @@ export function releaseStatements(db: D1Database, now: number) {
 }
 
 /**
- * Mencatat pembayaran simulasi. Hanya diterima sebelum `hold_until`; pesanan
- * yang sudah lunas tetap dijawab lunas, jadi permintaannya aman diulang.
+ * Records a simulated payment. Accepted only before `hold_until`; a paid order
+ * is still answered as paid, so the request is safe to retry.
  */
 export async function recordPayment(
   db: D1Database,

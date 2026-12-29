@@ -2,7 +2,7 @@
 
 Kesepakatan bentuk data antara frontend dan backend. Ditulis sebelum keduanya mulai, supaya tidak saling menunggu.
 
-Status: "Buat pesanan" sudah ada di `src/app/api/orders/route.ts`. Pembayaran tetap simulasi, tetapi hasilnya dicatat di server lewat "Catat pembayaran".
+Status: "Buat pesanan" is implemented in `src/app/api/orders/route.ts`. Payment is still simulated, but the server records it, see "Record payment".
 
 1. Frontend mengusulkan sesuai kebutuhan halaman.
 2. Backend memeriksa dan menyetujui.
@@ -18,9 +18,9 @@ Dikirim frontend. Harga tidak dikirim, karena dihitung backend.
 { "concert": "jakarta", "tickets": { "festival": 2 } }
 ```
 
-Diterima kalau berhasil, status `201`. `total` dalam rupiah dan sudah termasuk biaya layanan. Tiket ditahan selama `holdMinutes`, yang ditentukan server: normalnya 15, dan 1 hanya saat diuji di laptop lewat `pnpm start:hold-1m`. Frontend tidak mengirim dan tidak bisa memilih lamanya.
+On success the status is `201`. `total` is in rupiah and includes the service fee. Tickets are held for `holdMinutes`, which the server decides: normally 15, and 1 only during a local test with `pnpm start:hold-1m`. The frontend does not send it and cannot choose it.
 
-`expiresAt` adalah batas waktu dalam milidetik sejak 1970, sama dengan `hold_until` di database. Frontend memakai nilai ini apa adanya, jadi muat ulang tidak mengulang hitung mundur.
+`expiresAt` is the deadline in milliseconds since 1970, equal to `hold_until` in the database. The frontend uses it as is, so a reload does not restart the countdown.
 
 ```json
 {
@@ -39,19 +39,19 @@ Diterima kalau tiketnya habis, status `409`.
 
 Kalau permintaannya salah (lebih dari 4 tiket, atau kota dan kategorinya tidak ada), status `400` dengan kode `INVALID_REQUEST`.
 
-## Catat pembayaran
+## Record payment
 
 `POST /api/orders/{id}/pay`
 
-Tanpa isi permintaan. Tidak ada uang sungguhan dan tidak ada data pembeli yang dikirim. Server hanya menerima sebelum `expiresAt`; tepat di batas atau sesudahnya ditolak.
+No request body. No real money is involved and no buyer data is sent. The server accepts it only before `expiresAt`; at the deadline or later it is rejected.
 
-Berhasil, status `200`. Aman diulang: pesanan yang sudah lunas dijawab sama.
+Success is status `200`. It is safe to retry: a paid order gets the same answer.
 
 ```json
 { "id": "WALI-8921", "status": "paid" }
 ```
 
-Ditolak karena lewat waktu, status `409` dengan `ORDER_EXPIRED`. Kode yang tidak dikenal dijawab `404` dengan `ORDER_NOT_FOUND`.
+A lapsed order is rejected with status `409` and `ORDER_EXPIRED`. An unknown ID gets `404` with `ORDER_NOT_FOUND`.
 
 ```json
 { "code": "ORDER_EXPIRED" }

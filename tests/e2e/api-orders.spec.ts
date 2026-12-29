@@ -7,17 +7,17 @@ import {
 
 import { query } from './fixtures/db'
 
-/** Stok contoh Tribun VIP Jakarta di `migrations/0001_pesanan.sql`. */
+/** Demo stock of Jakarta Tribun VIP in `migrations/0001_orders.sql`. */
 const VIP_STOCK = 20
 
-/** Server dengan opsi tahan 1 menit, lihat `playwright.config.ts`. */
+/** The server with the one minute hold option, see `playwright.config.ts`. */
 const SHORT_HOLD_URL = 'http://127.0.0.1:3101/api/orders'
 
 const holdMs = (id: string) =>
   `SELECT hold_until - created_at AS ms FROM orders WHERE id = '${id}'`
 
 test.describe('POST /api/orders', () => {
-  test('menerima pesanan sesuai kontrak dan menghitung totalnya', async ({
+  test('accepts an order per the contract and computes its total', async ({
     request,
   }) => {
     const response = await request.post('/api/orders', {
@@ -29,13 +29,13 @@ test.describe('POST /api/orders', () => {
   })
 
   for (const [name, data] of [
-    ['lebih dari 4 tiket', { concert: 'jakarta', tickets: { festival: 5 } }],
-    ['tanpa tiket', { concert: 'jakarta', tickets: {} }],
-    ['kota yang tidak ada', { concert: 'medan', tickets: { festival: 1 } }],
-    ['kategori yang tidak ada', { concert: 'jakarta', tickets: { vvip: 1 } }],
-    ['isi yang bukan JSON', '{rusak'],
+    ['more than 4 tickets', { concert: 'jakarta', tickets: { festival: 5 } }],
+    ['no tickets', { concert: 'jakarta', tickets: {} }],
+    ['an unknown city', { concert: 'medan', tickets: { festival: 1 } }],
+    ['an unknown category', { concert: 'jakarta', tickets: { vvip: 1 } }],
+    ['a body that is not JSON', '{rusak'],
   ] as const) {
-    test(`menolak ${name}`, async ({ request }) => {
+    test(`rejects ${name}`, async ({ request }) => {
       const response = await request.post('/api/orders', {
         data,
         headers: { 'content-type': 'application/json' },
@@ -45,7 +45,7 @@ test.describe('POST /api/orders', () => {
     })
   }
 
-  test('menjawab SOLD_OUT untuk kategori yang habis', async ({ request }) => {
+  test('answers SOLD_OUT for a sold out category', async ({ request }) => {
     const response = await request.post('/api/orders', {
       data: { concert: 'surabaya', tickets: { festival: 1 } },
     })
@@ -55,9 +55,7 @@ test.describe('POST /api/orders', () => {
     )
   })
 
-  test('dua puluh pembeli serentak tidak bisa melebihi stok', async ({
-    request,
-  }) => {
+  test('twenty concurrent buyers cannot oversell', async ({ request }) => {
     const data = { concert: 'jakarta', tickets: { 'tribun-vip': 2 } }
     const responses = await Promise.all(
       Array.from({ length: 20 }, () => request.post('/api/orders', { data })),
@@ -68,17 +66,17 @@ test.describe('POST /api/orders', () => {
     expect(accepted * 2).toBe(VIP_STOCK)
     expect((await request.post('/api/orders', { data })).status()).toBe(409)
 
-    // Waktu tahan digeser di database, supaya tes tidak menunggu sungguhan.
+    // Move the deadline in the database, so the test does not wait.
     const first = responses.find((item) => item.status() === 201)
     const { id } = createOrderResponseSchema.parse(await first?.json())
     expect(query(holdMs(id))).toEqual([{ ms: 900_000 }])
 
-    // Belum lewat waktu: stoknya masih ditahan.
+    // Not lapsed yet: the stock is still held.
     query(`UPDATE orders SET hold_until = ${Date.now() + 30_000}
            WHERE id = '${id}'`)
     expect((await request.post('/api/orders', { data })).status()).toBe(409)
 
-    // Sudah lewat waktu: dua tiketnya kembali tepat satu kali.
+    // Lapsed: the two tickets come back exactly once.
     query(`UPDATE orders SET hold_until = ${Date.now()} WHERE id = '${id}'`)
     const retries = await Promise.all(
       Array.from({ length: 5 }, () => request.post('/api/orders', { data })),
@@ -91,14 +89,16 @@ test.describe('POST /api/orders', () => {
 
   const oneTicket = { concert: 'jakarta', tickets: { festival: 1 } }
 
-  test('opsi uji di laptop menahan tiket 1 menit', async ({ request }) => {
+  test('the local test option holds tickets for 1 minute', async ({
+    request,
+  }) => {
     const response = await request.post(SHORT_HOLD_URL, { data: oneTicket })
     const order = createOrderResponseSchema.parse(await response.json())
     expect(order.holdMinutes).toBe(1)
     expect(query(holdMs(order.id), '-1m')).toEqual([{ ms: 60_000 }])
   })
 
-  test('opsi uji tidak berlaku lewat alamat selain laptop', async ({
+  test('the test option is ignored on a non loopback host', async ({
     request,
   }) => {
     const response = await request.post(SHORT_HOLD_URL, {
@@ -109,14 +109,14 @@ test.describe('POST /api/orders', () => {
     expect(order.holdMinutes).toBe(15)
   })
 
-  test('pembeli tidak bisa memilih lama tahan', async ({ request }) => {
+  test('the buyer cannot choose the hold duration', async ({ request }) => {
     const response = await request.post('/api/orders', {
       data: { ...oneTicket, holdMinutes: 1 },
     })
     expect(response.status()).toBe(400)
   })
 
-  test('pesanan campuran yang gagal tidak mengurangi stok kategori lain', async ({
+  test('a failed mixed order leaves other category stock unchanged', async ({
     request,
   }) => {
     const order = async (tickets: Record<string, number>) =>
@@ -126,12 +126,12 @@ test.describe('POST /api/orders', () => {
         })
       ).status()
 
-    // Festival Bandung stoknya 20 dan Tribun VIP-nya 0. Kalau pesanan campuran
-    // ikut mengurangi Festival, enam percobaan ini sudah menghabiskannya.
+    // Bandung has 20 Festival and 0 Tribun VIP. If a mixed order also took
+    // Festival stock, these six attempts would use it all up.
     for (let i = 0; i < 6; i++) {
       expect(await order({ festival: 3, 'tribun-vip': 1 })).toBe(409)
     }
-    // 16, bukan 20: tes "Lanjut Bayar" di browser juga membeli Festival Bandung.
+    // 16, not 20: the "Lanjut Bayar" browser test also buys Bandung Festival.
     for (let i = 0; i < 4; i++) {
       expect(await order({ festival: 4 })).toBe(201)
     }

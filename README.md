@@ -50,34 +50,34 @@ pnpm check   # format, lint, tipe, dan tes
 pnpm build
 ```
 
-## Menguji waktu tahan 1 menit di laptop
+## Testing a 1 minute hold locally
 
-Tiket normalnya ditahan 15 menit, termasuk di situs yang dirilis. Supaya kondisi waktu habis cepat bisa dicoba, jalankan:
+Tickets are normally held for 15 minutes, including on the deployed site. To try the expired state quickly, run:
 
 ```bash
-pnpm db:migrate      # sekali, untuk menyiapkan database lokal
+pnpm db:migrate      # once, to prepare the local database
 pnpm build
-pnpm start:hold-1m   # pesanan baru ditahan 1 menit, termasuk batas bayarnya
+pnpm start:hold-1m   # new orders are held for 1 minute, payment deadline included
 ```
 
-Buka http://127.0.0.1:3000. Opsi ini hanya berlaku lewat alamat laptop (`127.0.0.1` atau `localhost`). Dari alamat lain, misalnya HP di jaringan yang sama, atau dengan perintah lain, waktunya tetap 15 menit. Jangan menaruh `LOCAL_HOLD_ONE_MINUTE` di `wrangler.jsonc` atau di dashboard Cloudflare.
+Open http://127.0.0.1:3000. The option applies only through a loopback address (`127.0.0.1` or `localhost`). From any other address, such as a phone on the same network, or with any other command, the hold stays 15 minutes. Never put `LOCAL_HOLD_ONE_MINUTE` in `wrangler.jsonc` or in the Cloudflare dashboard.
 
-## Merilis
+## Releasing
 
-Aplikasi ini dirilis sebagai satu Worker di Cloudflare. Coba dulu di laptop:
+The app is released as a single Cloudflare Worker. Try it locally first:
 
 ```bash
-pnpm build:vinext      # rakit Worker
-pnpm start:vinext      # jalankan di laptop
-pnpm test:e2e:worker   # tes browser terhadap Worker
+pnpm build:vinext      # build the Worker
+pnpm start:vinext      # run it locally
+pnpm test:e2e:worker   # browser tests against the Worker
 ```
 
-Untuk rilis otomatis, buka Worker `konser-wali-demo` di dashboard Cloudflare, lalu Settings, Builds, dan sambungkan repo ini.
+For automatic releases, open the `konser-wali-demo` Worker in the Cloudflare dashboard, then Settings, Builds, and connect this repository.
 
-| Setelan        | Isi                   |
+| Setting        | Value                 |
 | -------------- | --------------------- |
 | Branch         | `main`                |
 | Build command  | `pnpm build:vinext`   |
 | Deploy command | `npx wrangler deploy` |
 
-Setelah itu, setiap merge ke `main` dirilis ke https://konser-wali-demo.sawala-cloud-dev.workers.dev. Nama Worker harus tetap `konser-wali-demo`, karena alamat dan kode QR-nya mengikuti nama itu.
+After that, every merge to `main` is released to https://konser-wali-demo.sawala-cloud-dev.workers.dev. The Worker name must stay `konser-wali-demo`, because its address and QR code follow that name.

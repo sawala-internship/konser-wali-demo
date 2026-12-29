@@ -26,12 +26,12 @@ describe('kontrak API: buat pesanan', () => {
 
   it('data contoh menjawab sesuai dengan kontrak', () => {
     const [request, response] = examples
-    // 15 menit sebelum `expiresAt` di contoh.
+    // 15 minutes before `expiresAt` in the example.
     const answer = mockCreateOrder(concerts, request, 1_798_517_725_180)
     expect(createOrderResponseSchema.parse(answer)).toEqual(response)
   })
 
-  it('contoh catat pembayaran sesuai dengan kontrak', () => {
+  it('payment examples match the contract', () => {
     const [paid, expired] = examples.slice(3)
     expect(payOrderResponseSchema.parse(paid)).toEqual(paid)
     expect(payOrderErrorSchema.parse(expired)).toEqual(expired)

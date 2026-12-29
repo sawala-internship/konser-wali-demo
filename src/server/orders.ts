@@ -15,8 +15,8 @@ const ID_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 
 /**
- * Lama tahan normalnya `HOLD_MINUTES`. Uji cepat 1 menit hanya berlaku kalau
- * server dijalankan dengan opsinya dan dibuka lewat alamat laptop sendiri.
+ * The hold is normally `HOLD_MINUTES`. The one minute quick test applies only when
+ * the server is started with its option and reached through a loopback address.
  */
 function getHoldMinutes(hostname: string) {
   const localTest =
@@ -24,7 +24,7 @@ function getHoldMinutes(hostname: string) {
   return localTest ? 1 : HOLD_MINUTES
 }
 
-/** Contoh: WALI-260614-7K3M9Q. Bagian acaknya supaya kode orang lain tidak bisa ditebak. */
+/** Example: WALI-260614-7K3M9Q. The random part keeps other buyers' IDs unguessable. */
 function createOrderId(date: string) {
   const random = crypto.getRandomValues(new Uint8Array(6))
   const suffix = Array.from(random, (byte) => ID_CHARS[byte % 32]).join('')
@@ -56,7 +56,7 @@ export async function placeOrder(
   const expiresAt = now + holdMinutes * 60_000
 
   try {
-    // batch() adalah satu transaksi: kalau satu baris gagal, semuanya batal.
+    // batch() is one transaction: if one statement fails, all are rolled back.
     await db.batch([
       ...lines.map(([category, quantity]) =>
         db

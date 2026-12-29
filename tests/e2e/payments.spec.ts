@@ -24,12 +24,12 @@ async function createOrder(request: APIRequestContext) {
 const row = (id: string) =>
   query(`SELECT status, hold_until FROM orders WHERE id = '${id}'`)[0]
 
-/** Menggeser batas di database, supaya tes tidak menunggu sungguhan. */
+/** Moves the deadline in the database, so the test does not wait. */
 const setDeadline = (id: string, at: number) =>
   query(`UPDATE orders SET hold_until = ${at} WHERE id = '${id}'`)
 
 test.describe('POST /api/orders/{id}/pay', () => {
-  test('mencatat lunas walau dikirim serentak dan diulang lewat batas', async ({
+  test('records paid under concurrent calls and retries after the deadline', async ({
     request,
   }) => {
     const { id, expiresAt } = await createOrder(request)
@@ -44,11 +44,11 @@ test.describe('POST /api/orders/{id}/pay', () => {
 
     setDeadline(id, Date.now() - 1)
     expect((await request.post(`/api/orders/${id}/pay`)).status()).toBe(200)
-    await createOrder(request) // memicu pembersihan
+    await createOrder(request) // triggers cleanup
     expect(row(id)?.status).toBe('paid')
   })
 
-  test('menolak yang lewat batas, apa pun kiriman pembeli', async ({
+  test('rejects a lapsed order whatever the client sends', async ({
     request,
   }) => {
     const { id } = await createOrder(request)
@@ -64,19 +64,19 @@ test.describe('POST /api/orders/{id}/pay', () => {
     expect(row(id)?.status).toBe('expired')
   })
 
-  test('menjawab 404 untuk kode yang tidak ada', async ({ request }) => {
+  test('answers 404 for an unknown ID', async ({ request }) => {
     const response = await request.post('/api/orders/WALI-000000-XXXXXX/pay')
     expect(response.status()).toBe(404)
   })
 })
 
-/** Memesan lewat halaman, lalu mengembalikan jawaban server. */
+/** Orders through the page and returns the server response. */
 async function checkout(page: Page) {
   await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
   return orderHere(page)
 }
 
-/** Memesan dari halaman detail yang sedang terbuka, tanpa memuat ulang. */
+/** Orders from the open detail page, without reloading. */
 async function orderHere(page: Page) {
   await page
     .getByRole('button', { name: 'Tambah tiket Festival (Berdiri)' })
@@ -94,8 +94,8 @@ const countdown = (page: Page, time: string) =>
     .filter({ visible: true })
     .first()
 
-test.describe('batas waktu di halaman pembayaran', () => {
-  test('memakai batas dari server dan tidak mengulang saat dimuat ulang', async ({
+test.describe('deadline on the payment page', () => {
+  test('uses the server deadline and does not restart on reload', async ({
     page,
   }) => {
     const { id, expiresAt } = await checkout(page)
@@ -117,9 +117,7 @@ test.describe('batas waktu di halaman pembayaran', () => {
     await expect(page.getByText('Waktunya habis.').first()).toBeVisible()
   })
 
-  test('menampilkan waktu habis kalau server yang menolak', async ({
-    page,
-  }) => {
+  test('shows the expired state when the server rejects', async ({ page }) => {
     const { id } = await checkout(page)
     await page.getByLabel('Nama lengkap').fill('Rangga Pratama')
     await page.getByLabel('Email').fill('rangga@example.com')
@@ -139,7 +137,7 @@ test.describe('batas waktu di halaman pembayaran', () => {
   })
 })
 
-test('jawaban bayar yang terlambat untuk A tidak mengubah pesanan B', async ({
+test('a late payment reply for order A does not change order B', async ({
   page,
 }) => {
   const orderA = await checkout(page)
@@ -149,7 +147,7 @@ test('jawaban bayar yang terlambat untuk A tidak mengubah pesanan B', async ({
   await page.getByLabel('Tanggal lahir').fill('1995-01-01')
   await page.getByLabel(/Saya setuju/).check()
 
-  // Jawaban server untuk A ditahan sampai pesanan B sudah dibuat.
+  // Hold the server reply for A until order B exists.
   let release = () => {}
   const held = new Promise<void>((resolve) => (release = resolve))
   await page.route(`**/api/orders/${orderA.id}/pay`, async (route) => {
@@ -161,7 +159,7 @@ test('jawaban bayar yang terlambat untuk A tidak mengubah pesanan B', async ({
   await page.getByRole('button', { name: 'Bayar Sekarang' }).click()
   await sent
 
-  // Kembali lewat link aplikasi, bukan memuat ulang, supaya permintaan A hidup.
+  // Go back with the app's link, not a reload, so request A stays alive.
   await page.getByRole('link', { name: 'Kembali ke pemilihan tiket' }).click()
   const orderB = await orderHere(page)
 

@@ -7,14 +7,14 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import { recordPayment, releaseStatements } from './order-db'
 
-/** Batas tahan contoh. Jamnya diatur tes, jadi tidak ada yang menunggu. */
+/** Sample deadline. The test sets the clock, so nothing waits. */
 const DEADLINE = 1_000_000
 const STOCK = 20
 
 let sqlite: DatabaseSync
 let db: D1Database
 
-/** Pengganti D1 seperlunya: `batch()` adalah satu transaksi. */
+/** Just enough of D1: `batch()` is one transaction. */
 function fakeD1(source: DatabaseSync) {
   const statement = (sql: string, values: (string | number)[] = []) => ({
     bind: (...next: (string | number)[]) => statement(sql, next),
@@ -31,10 +31,10 @@ function fakeD1(source: DatabaseSync) {
   } as unknown as D1Database
 }
 
-/** Dua tiket Tribun VIP Jakarta yang sedang ditahan sampai `DEADLINE`. */
+/** Two Jakarta Tribun VIP tickets held until `DEADLINE`. */
 beforeEach(() => {
   sqlite = new DatabaseSync(':memory:')
-  sqlite.exec(readFileSync('migrations/0001_pesanan.sql', 'utf8'))
+  sqlite.exec(readFileSync('migrations/0001_orders.sql', 'utf8'))
   sqlite.exec(`
     INSERT INTO orders (id, total, hold_until, created_at)
       VALUES ('WALI-A', 715000, ${DEADLINE}, ${DEADLINE - 900_000});
@@ -56,8 +56,8 @@ const status = () =>
 const release = (now: number) => db.batch(releaseStatements(db, now))
 const pay = (now: number) => recordPayment(db, 'WALI-A', now)
 
-describe('batas waktu tahan', () => {
-  it('sebelum batas: stok tetap ditahan dan bayar diterima', async () => {
+describe('hold deadline', () => {
+  it('before the deadline: stock stays held and payment is accepted', async () => {
     await release(DEADLINE - 1)
     expect([status(), stock()]).toEqual(['waiting', STOCK - 2])
 
@@ -66,20 +66,20 @@ describe('batas waktu tahan', () => {
   })
 
   it.each([
-    ['tepat di batas', DEADLINE],
-    ['sesudah batas', DEADLINE + 1],
-  ])('%s: bayar ditolak dan stok kembali', async (_, now) => {
+    ['at the deadline', DEADLINE],
+    ['after the deadline', DEADLINE + 1],
+  ])('%s: payment is rejected and stock returns', async (_, now) => {
     expect(await pay(now)).toEqual({ code: 'ORDER_EXPIRED' })
     expect([status(), stock()]).toEqual(['expired', STOCK])
   })
 
-  it('pembersihan berulang mengembalikan stok satu kali', async () => {
+  it('repeated cleanup returns stock once', async () => {
     await Promise.all([release(DEADLINE), release(DEADLINE), pay(DEADLINE)])
     await release(DEADLINE + 60_000)
     expect([status(), stock()]).toEqual(['expired', STOCK])
   })
 
-  it('pesanan lunas: bayar bisa diulang dan stoknya tidak dilepas', async () => {
+  it('paid order: payment can be retried and stock is never released', async () => {
     await pay(DEADLINE - 1)
     expect(await pay(DEADLINE + 60_000)).toEqual({
       id: 'WALI-A',
@@ -89,7 +89,12 @@ describe('batas waktu tahan', () => {
     expect([status(), stock()]).toEqual(['paid', STOCK - 2])
   })
 
-  it('menolak kode pesanan yang tidak ada', async () => {
+  it('running the migration again keeps stock and orders', () => {
+    sqlite.exec(readFileSync('migrations/0001_orders.sql', 'utf8'))
+    expect([status(), stock()]).toEqual(['waiting', STOCK - 2])
+  })
+
+  it('rejects an unknown order ID', async () => {
     expect(await recordPayment(db, 'WALI-X', 0)).toEqual({
       code: 'ORDER_NOT_FOUND',
     })

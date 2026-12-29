@@ -153,7 +153,7 @@ export async function seedRawOrder(page: Page, text: string) {
   await seed(page, text)
 }
 
-/** Seperti `aktif`, tetapi pesanannya sungguh ada di server, jadi bisa dibayar. */
+/** Like `aktif`, but the order really exists on the server, so it can be paid. */
 export async function seedServerOrder(page: Page) {
   const selection = { [festival]: 2 }
   const response = await page.request.post('/api/orders', {

@@ -69,7 +69,7 @@ describe('pembayaran', () => {
     vi.stubGlobal('fetch', answer)
   })
 
-  it('hanya mencatat lunas kalau server menerima', async () => {
+  it('marks the order paid only when the server accepts', async () => {
     const order = createOrder(jakarta, { festival: 1 })
     answer.mockResolvedValueOnce(
       Response.json({ code: 'ORDER_EXPIRED' }, { status: 409 }),
@@ -81,17 +81,17 @@ describe('pembayaran', () => {
 
     await payOrder('Rangga', { delay: 1 })
     expect(readOrder()?.status).toBe('paid')
-    // Nama pembeli tidak ikut dikirim.
+    // The buyer's name is not sent.
     expect(answer).toHaveBeenLastCalledWith(`/api/orders/${order.id}/pay`, {
       method: 'POST',
     })
   })
 
   it.each([
-    ['berhasil', 200, { id: 'WALI-8921', status: 'paid' }],
-    ['ditolak', 409, { code: 'ORDER_EXPIRED' }],
+    ['successful', 200, { id: 'WALI-8921', status: 'paid' }],
+    ['rejected', 409, { code: 'ORDER_EXPIRED' }],
   ])(
-    'jawaban %s yang terlambat untuk A tidak menyentuh pesanan B',
+    'a late %s reply for order A leaves order B alone',
     async (_, httpStatus, body) => {
       const replies: ((response: Response) => void)[] = []
       answer.mockImplementation(
@@ -110,7 +110,7 @@ describe('pembayaran', () => {
       replies[0]!(Response.json(body, { status: httpStatus }))
       expect(await resultA).toBe('superseded')
       expect(readOrder()).toEqual(orderB)
-      // Kunci milik B masih ada: klik ulang tidak mengirim permintaan baru.
+      // B's lock is still held: another click sends no new request.
       expect(payOrder('Rangga', { delay: 0 })).toBe(payB)
 
       replies[1]!(Response.json({ id: 'WALI-8921', status: 'paid' }))

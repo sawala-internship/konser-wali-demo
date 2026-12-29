@@ -1,16 +1,16 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Setiap run memakai database D1 lokal yang baru, supaya tes stok bisa diulang
-// tanpa menunggu tiket dilepas dan tanpa menyentuh data `pnpm dev`.
-// Tes membaca nilainya lewat `E2E_D1_STATE`, yang diwarisi proses pekerja.
+// Every run gets a new local D1 database, so stock tests can be repeated without
+// waiting for holds to lapse and without touching `pnpm dev` data.
+// Tests read it from `E2E_D1_STATE`, which worker processes inherit.
 process.env.E2E_D1_STATE ??= `.wrangler/e2e/${Date.now()}`
 const state = process.env.E2E_D1_STATE
 
-/** Worker hasil build dengan database sendiri. */
+/** The built Worker with its own database. */
 function worker(persistTo: string, port: number, options = '') {
   const url = `http://127.0.0.1:${port}`
   return {
-    // Migration dan server harus memakai `--persist-to` yang sama.
+    // The migration and the server must use the same `--persist-to`.
     command: `pnpm db:migrate --persist-to ${persistTo} && pnpm exec wrangler dev --config dist/server/wrangler.json --persist-to ${persistTo} --ip 127.0.0.1 --port ${port} ${options}`,
     url,
     reuseExistingServer: false,
@@ -33,7 +33,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     worker(state, 3100),
-    // Server kedua untuk menguji opsi tahan 1 menit.
+    // A second server to test the one minute hold option.
     worker(`${state}-1m`, 3101, '--var LOCAL_HOLD_ONE_MINUTE:1'),
   ],
 })

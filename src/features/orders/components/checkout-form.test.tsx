@@ -147,7 +147,7 @@ describe('halaman pembayaran', () => {
     expect(new Set(results).size).toBe(1)
   })
 
-  it('jawaban terlambat untuk A tidak mengalihkan halaman pesanan B', async () => {
+  it('a late reply for order A does not redirect order B', async () => {
     let reply: ((response: Response) => void) | undefined
     vi.stubGlobal(
       'fetch',
@@ -160,7 +160,7 @@ describe('halaman pembayaran', () => {
     await user.click(screen.getByRole('button', { name: 'Bayar Sekarang' }))
     await waitFor(() => expect(reply).toBeDefined(), { timeout: 3000 })
 
-    // Pembeli kembali, lalu membuat pesanan B sebelum A dijawab.
+    // The buyer goes back and creates order B before A is answered.
     pageA.unmount()
     const orderB = store.createOrder(jakarta, { festival: 1 })
     render(<PaymentPage simulateFailure={false} />)

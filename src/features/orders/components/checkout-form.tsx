@@ -228,7 +228,7 @@ export function CheckoutForm({
     } catch (error) {
       const reason = error instanceof PaymentError ? error.message : null
       if (reason === 'superseded') {
-        // Jawaban untuk pesanan sebelumnya: form ini kembali siap dipakai.
+        // A reply for an earlier order: make this form usable again.
         setPhase('idle')
       } else if (reason === 'expired') {
         onExpired()
