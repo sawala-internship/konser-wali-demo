@@ -2,7 +2,6 @@ export interface ConcertHighlight {
   id: 'setlist' | 'lineup'
   title: string
   description: string
-  songs?: string[]
 }
 
 export const landingCopy = {
@@ -43,15 +42,8 @@ export const landingCopy = {
       {
         id: 'setlist',
         title: 'Setlist Lagu Andalan',
-        description: 'Dibawakan langsung bareng Parawali.',
-        songs: [
-          'Cari Jodoh',
-          'Baik Baik Sayang',
-          'Dik',
-          'Yank',
-          'Nenekku Pahlawanku',
-          'Tomat',
-        ],
+        description:
+          'Cari Jodoh, Baik Baik Sayang, Dik, Yank, Nenekku Pahlawanku, hingga Tomat dibawakan langsung bareng Parawali.',
       },
       {
         id: 'lineup',
@@ -60,12 +52,6 @@ export const landingCopy = {
           'Open gate pukul 16.30 WIB, penampilan pembuka pukul 18.45 WIB, dan panggung utama Wali mulai pukul 20.00 WIB.',
       },
     ] satisfies ConcertHighlight[],
-  },
-  setlist: {
-    listenLabel: 'Dengarkan',
-    listenHidden: (song: string) => `${song} di YouTube (membuka tab baru)`,
-    listenUrl: (song: string) =>
-      `https://www.youtube.com/results?search_query=${encodeURIComponent(`Wali ${song}`)}`,
   },
   faq: {
     title: 'Masih penasaran?',
