@@ -31,7 +31,7 @@ const minus = (page: Page, name: string) =>
 
 test.describe('Detail event', () => {
   test('menampilkan info kota sesuai data', async ({ page }) => {
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(page).toHaveTitle(/Wali Live in Jakarta/)
     await expect(
       page.getByRole('heading', { level: 1, name: jakarta.title }),
@@ -55,7 +55,7 @@ test.describe('Detail event', () => {
 
   test('batas 4 tiket dengan keyboard di 390 px', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(cta(page)).toBeDisabled()
 
     await plus(page, 'Festival (Berdiri)').focus()
@@ -81,7 +81,7 @@ test.describe('Detail event', () => {
   })
 
   test('kategori sold out tidak bisa dipilih', async ({ page }) => {
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(
       page.getByRole('button', { name: /Tribun Reguler/ }),
     ).toHaveCount(0)
@@ -106,12 +106,12 @@ test.describe('Detail event', () => {
   test('lanjut bayar membuat pesanan dan membuka /pembayaran', async ({
     page,
   }) => {
-    await page.goto('/konser/bandung')
+    await page.goto('/konser/bandung', { waitUntil: 'networkidle' })
     await plus(page, 'Festival (Berdiri)').click()
     await cta(page).click()
     await expect(page).toHaveURL('/pembayaran')
 
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await expect(summary(page)).toContainText('Pilih tiketnya dulu, ya.')
     await plus(page, 'Festival (Berdiri)').click()
     await plus(page, 'Festival (Berdiri)').click()
@@ -132,7 +132,7 @@ test.describe('Detail event', () => {
         return setItem.call(this, key, value)
       }
     })
-    await page.goto('/konser/jakarta')
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
     await plus(page, 'Festival (Berdiri)').click()
     await cta(page).click()
 

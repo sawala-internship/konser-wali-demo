@@ -72,7 +72,7 @@ test.describe('POST /api/orders/{id}/pay', () => {
 
 /** Memesan lewat halaman, lalu mengembalikan jawaban server. */
 async function checkout(page: Page) {
-  await page.goto('/konser/jakarta')
+  await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
   return orderHere(page)
 }
 
