@@ -14,19 +14,8 @@
     {
       "binding": "DB",
       "database_name": "konser-wali-demo-db",
-      "database_id": "b8f75698-a4f3-4d10-b3ce-c29a02886463",
+      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations",
     },
   ],
-  // `wrangler preview` (branch builds) uses its own database, never production.
-  "previews": {
-    "d1_databases": [
-      {
-        "binding": "DB",
-        "database_name": "konser-wali-demo-preview-db",
-        "database_id": "bdacd869-9649-44ad-ab3f-0a1640a077ae",
-        "migrations_dir": "migrations",
-      },
-    ],
-  },
 }

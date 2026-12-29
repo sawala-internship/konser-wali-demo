@@ -4,8 +4,6 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
-- D1 databases for production and branch previews are set in `wrangler.jsonc`, so Workers Builds can create previews without touching production data.
-- Denah zona panggung di halaman detail event, mengikuti desain, supaya pembeli tahu posisi area sebelum memilih tiket.
 - Browser specs and test names for the order flow are in English, so reviewers can read them. `pnpm a11y` runs the renamed specs.
 - Pressing "Lanjut Bayar" again after the tab failed to save an order no longer creates a second ticket hold.
 - A late payment reply for an old order no longer overwrites a newer order or moves the page to "Berhasil".

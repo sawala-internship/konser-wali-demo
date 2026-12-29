@@ -84,7 +84,7 @@ function CategoryCard({ category }: { category: TicketCategory }) {
 }
 
 /** Bagian "Mau nonton dari mana?": pesan batas, kartu kategori, dan kondisi kosong. */
-export function TicketCategories({ map }: { map?: React.ReactNode }) {
+export function TicketCategories() {
   const { concert, atLimit } = useTicketSelection()
   const { tickets } = detailCopy
 
@@ -101,8 +101,6 @@ export function TicketCategories({ map }: { map?: React.ReactNode }) {
           {tickets.subtitle(MAX_TICKETS)}
         </p>
       </div>
-
-      {map}
 
       {atLimit && (
         <Alert>
