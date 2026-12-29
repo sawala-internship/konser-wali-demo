@@ -33,6 +33,8 @@ jobs:
         run: pnpm check
       - name: Rakit Worker
         run: pnpm build:vinext
+      - name: Siapkan database untuk tes
+        run: pnpm db:migrate
       - name: Siapkan browser
         run: pnpm exec playwright install --with-deps chromium
       - name: Tes browser terhadap Worker

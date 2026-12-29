@@ -8,9 +8,9 @@
     "pnpm": "12.3.4"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "start": "wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/state",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "typecheck": "next typegen && tsc --noEmit",
@@ -22,13 +22,14 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:worker": "playwright test -c playwright.worker.config.ts",
-    "a11y": "next build && playwright test aksesibilitas",
+    "a11y": "pnpm build && playwright test aksesibilitas",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "prepare": "node scripts/prepare.mjs",
     "ui:add": "node scripts/add-ui.mjs",
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
-    "start:vinext": "wrangler dev --config dist/server/wrangler.json",
+    "start:vinext": "wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/state",
+    "db:migrate": "wrangler d1 migrations apply konser-wali-demo-db --local",
     "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json"
   },
   "dependencies": {
@@ -55,6 +56,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.65.2",

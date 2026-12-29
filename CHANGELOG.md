@@ -4,6 +4,7 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
+- `pnpm dev`, `pnpm build`, dan `pnpm start` sekarang menjalankan Worker, karena database hanya bisa dibuka dari sana. Siapkan database lokal dengan `pnpm db:migrate`.
 - Rilis ke Cloudflare sebagai satu Worker lewat vinext, karena halaman pembayaran dan API dijalankan di server.
 - CI di setiap pull request: `pnpm check`, merakit Worker, lalu tes browser terhadap Worker itu, supaya yang diuji sama dengan yang dirilis.
 - Halaman berhasil (`/berhasil`) dengan e-ticket ber-QR unik per tiket, cetak ke PDF, file kalender, dan bagikan ke WhatsApp tanpa QR atau kode tiket. Kondisi tanpa pesanan, menunggu bayar, waktu habis, dan gagal tidak menampilkan tiket (issue #4).
