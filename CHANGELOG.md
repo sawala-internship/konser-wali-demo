@@ -4,6 +4,7 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
+- Pesanan bisa dibuat di server: `POST /api/orders` menghitung total, mengurangi stok di D1, dan menahan tiket 15 menit.
 - `pnpm dev`, `pnpm build`, dan `pnpm start` sekarang menjalankan Worker, karena database hanya bisa dibuka dari sana. Siapkan database lokal dengan `pnpm db:migrate`.
 - Rilis ke Cloudflare sebagai satu Worker lewat vinext, karena halaman pembayaran dan API dijalankan di server.
 - CI di setiap pull request: `pnpm check`, merakit Worker, lalu tes browser terhadap Worker itu, supaya yang diuji sama dengan yang dirilis.

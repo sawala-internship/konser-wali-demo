@@ -2,7 +2,7 @@
 
 Kesepakatan bentuk data antara frontend dan backend. Ditulis sebelum keduanya mulai, supaya tidak saling menunggu.
 
-Status: usulan frontend. Belum ada backend, jadi halaman masih memakai data contoh di browser.
+Status: "Buat pesanan" sudah ada di `src/app/api/orders/route.ts`. Pembayaran masih simulasi di browser.
 
 1. Frontend mengusulkan sesuai kebutuhan halaman.
 2. Backend memeriksa dan menyetujui.

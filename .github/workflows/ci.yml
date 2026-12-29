@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  periksa:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -29,20 +29,20 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Format, lint, tipe, dan tes
+      - name: Format, lint, typecheck, and test
         run: pnpm check
-      - name: Rakit Worker
+      - name: Build the Worker
         run: pnpm build:vinext
-      - name: Siapkan database untuk tes
+      - name: Prepare the test database
         run: pnpm db:migrate
-      - name: Siapkan browser
+      - name: Install the browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: Tes browser terhadap Worker
+      - name: Run browser tests against the Worker
         run: pnpm test:e2e:worker
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
-          name: hasil-tes-browser
+          name: browser-test-results
           path: |
             playwright-report/
             test-results/
