@@ -131,34 +131,40 @@ export function payOrder(
   if (order.status === 'paid') return Promise.resolve(order)
   if (pending?.id === order.id) return pending.promise
 
-  const promise = new Promise<Order>((resolve, reject) => {
+  const attempt = new Promise<void>((resolve, reject) => {
     setTimeout(() => {
       if (Date.now() >= order.holdUntil) {
         reject(new PaymentError('expired'))
       } else if (fail) {
         reject(new PaymentError('declined'))
       } else {
-        recordPayment(order.id).then(
-          () => {
-            const paid: Order = { ...order, status: 'paid', buyerName }
-            save(paid)
-            resolve(paid)
-          },
-          // Jaringan atau server gagal sama dengan belum terbayar: boleh dicoba lagi.
-          (error: unknown) =>
-            reject(
-              error instanceof PaymentError
-                ? error
-                : new PaymentError('declined'),
-            ),
-        )
+        recordPayment(order.id).then(() => resolve(), reject)
       }
     }, delay)
   })
+  // Pembeli bisa kembali dan membuat pesanan lain sebelum jawabannya datang.
+  // Jawaban untuk pesanan lama tidak boleh mengubah pesanan yang baru.
+  const assertStillCurrent = () => {
+    if (readOrder()?.id !== order.id) throw new PaymentError('superseded')
+  }
+  const promise = attempt.then(
+    () => {
+      assertStillCurrent()
+      const paid: Order = { ...order, status: 'paid', buyerName }
+      save(paid)
+      return paid
+    },
+    (error: unknown) => {
+      assertStillCurrent()
+      // Jaringan atau server gagal sama dengan belum terbayar: boleh dicoba lagi.
+      throw error instanceof PaymentError ? error : new PaymentError('declined')
+    },
+  )
   pending = { id: order.id, promise }
   // Baru dilepas setelah server menjawab, supaya klik ulang tidak mengirim dua kali.
+  // Hanya kunci milik sendiri, bukan milik pesanan yang lebih baru.
   const done = () => {
-    pending = null
+    if (pending?.promise === promise) pending = null
   }
   promise.then(done, done)
   return promise

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -145,6 +145,32 @@ describe('halaman pembayaran', () => {
     expect(button).toBeDisabled()
     const results = pay.mock.results.map((result) => result.value)
     expect(new Set(results).size).toBe(1)
+  })
+
+  it('jawaban terlambat untuk A tidak mengalihkan halaman pesanan B', async () => {
+    let reply: ((response: Response) => void) | undefined
+    vi.stubGlobal(
+      'fetch',
+      () => new Promise<Response>((resolve) => (reply = resolve)),
+    )
+    const user = userEvent.setup()
+    store.createOrder(jakarta, { festival: 2 }, Date.now() - 1)
+    const pageA = render(<PaymentPage simulateFailure={false} />)
+    await fillValid(user)
+    await user.click(screen.getByRole('button', { name: 'Bayar Sekarang' }))
+    await waitFor(() => expect(reply).toBeDefined(), { timeout: 3000 })
+
+    // Pembeli kembali, lalu membuat pesanan B sebelum A dijawab.
+    pageA.unmount()
+    const orderB = store.createOrder(jakarta, { festival: 1 })
+    render(<PaymentPage simulateFailure={false} />)
+    await act(async () => {
+      reply!(Response.json({ id: 'WALI-8921', status: 'paid' }))
+    })
+
+    expect(store.readOrder()).toEqual(orderB)
+    expect(replace).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Bayar Sekarang' })).toBeEnabled()
   })
 
   it('tetap menyimpan isian saat pembayaran gagal', async () => {

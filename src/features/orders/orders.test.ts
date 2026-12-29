@@ -87,6 +87,38 @@ describe('pembayaran', () => {
     })
   })
 
+  it.each([
+    ['berhasil', 200, { id: 'WALI-8921', status: 'paid' }],
+    ['ditolak', 409, { code: 'ORDER_EXPIRED' }],
+  ])(
+    'jawaban %s yang terlambat untuk A tidak menyentuh pesanan B',
+    async (_, httpStatus, body) => {
+      const replies: ((response: Response) => void)[] = []
+      answer.mockImplementation(
+        () => new Promise((resolve) => replies.push(resolve)),
+      )
+
+      createOrder(jakarta, { festival: 1 }, Date.now() - 1)
+      const payA = payOrder('Rangga', { delay: 0 })
+      const resultA = payA.catch((error: Error) => error.message)
+      await vi.waitFor(() => expect(replies).toHaveLength(1))
+
+      const orderB = createOrder(jakarta, { festival: 2 })
+      const payB = payOrder('Rangga', { delay: 0 })
+      await vi.waitFor(() => expect(replies).toHaveLength(2))
+
+      replies[0]!(Response.json(body, { status: httpStatus }))
+      expect(await resultA).toBe('superseded')
+      expect(readOrder()).toEqual(orderB)
+      // Kunci milik B masih ada: klik ulang tidak mengirim permintaan baru.
+      expect(payOrder('Rangga', { delay: 0 })).toBe(payB)
+
+      replies[1]!(Response.json({ id: 'WALI-8921', status: 'paid' }))
+      await payB
+      expect(readOrder()).toMatchObject({ id: orderB.id, status: 'paid' })
+    },
+  )
+
   it('tidak membuat tagihan ganda saat diklik dua kali', async () => {
     createOrder(jakarta, { festival: 2 })
     const first = payOrder('Rangga', { delay: 1 })

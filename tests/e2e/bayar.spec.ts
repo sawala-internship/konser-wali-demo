@@ -73,6 +73,11 @@ test.describe('POST /api/orders/{id}/pay', () => {
 /** Memesan lewat halaman, lalu mengembalikan jawaban server. */
 async function checkout(page: Page) {
   await page.goto('/konser/jakarta')
+  return orderHere(page)
+}
+
+/** Memesan dari halaman detail yang sedang terbuka, tanpa memuat ulang. */
+async function orderHere(page: Page) {
   await page
     .getByRole('button', { name: 'Tambah tiket Festival (Berdiri)' })
     .click()
@@ -132,4 +137,47 @@ test.describe('batas waktu di halaman pembayaran', () => {
     ).toBeVisible()
     expect(row(id)?.status).toBe('expired')
   })
+})
+
+test('jawaban bayar yang terlambat untuk A tidak mengubah pesanan B', async ({
+  page,
+}) => {
+  const orderA = await checkout(page)
+  await page.getByLabel('Nama lengkap').fill('Rangga Pratama')
+  await page.getByLabel('Email').fill('rangga@example.com')
+  await page.getByLabel('Nomor WhatsApp', { exact: true }).fill('081234567890')
+  await page.getByLabel('Tanggal lahir').fill('1995-01-01')
+  await page.getByLabel(/Saya setuju/).check()
+
+  // Jawaban server untuk A ditahan sampai pesanan B sudah dibuat.
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route(`**/api/orders/${orderA.id}/pay`, async (route) => {
+    const response = await route.fetch()
+    await held
+    await route.fulfill({ response })
+  })
+  const sent = page.waitForRequest((r) => r.url().endsWith('/pay'))
+  await page.getByRole('button', { name: 'Bayar Sekarang' }).click()
+  await sent
+
+  // Kembali lewat link aplikasi, bukan memuat ulang, supaya permintaan A hidup.
+  await page.getByRole('link', { name: 'Kembali ke pemilihan tiket' }).click()
+  const orderB = await orderHere(page)
+
+  const answered = page.waitForResponse((r) => r.url().endsWith('/pay'))
+  release()
+  await (await answered).finished()
+
+  await expect(
+    page.getByRole('button', { name: 'Bayar Sekarang' }),
+  ).toBeEnabled()
+  await expect(page).toHaveURL('/pembayaran')
+  const stored = await page.evaluate(
+    (key) => JSON.parse(window.sessionStorage.getItem(key)!) as unknown,
+    ORDER_STORAGE_KEY,
+  )
+  expect(stored).toMatchObject({ id: orderB.id, status: 'waiting' })
+  expect(row(orderA.id)?.status).toBe('paid')
+  expect(row(orderB.id)?.status).toBe('waiting')
 })
