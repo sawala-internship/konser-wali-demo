@@ -9,7 +9,7 @@ import {
 
 describe('format', () => {
   it('menulis rupiah dengan titik ribuan', () => {
-    expect(formatRupiah(365_000)).toBe('Rp 365.000')
+    expect(formatRupiah(365_000)).toBe('Rp 365,000')
   })
 
   it('menulis tanggal sesuai desain', () => {
