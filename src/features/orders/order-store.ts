@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+import {
+  createOrderErrorSchema,
+  createOrderResponseSchema,
+} from './api-contract'
 import { HOLD_MINUTES, type Selection } from './rules'
 
 /** Kunci pesanan di `sessionStorage`. Diekspor untuk fixture tes. */
@@ -62,6 +66,35 @@ export function createOrder(
     concertSlug: concert.slug,
     selection,
     holdUntil: now + HOLD_MINUTES * 60_000,
+    status: 'waiting',
+  }
+  save(order)
+  return order
+}
+
+/** Pesannya kode dari kontrak API: `SOLD_OUT` atau `INVALID_REQUEST`. */
+export class OrderError extends Error {}
+
+/** Membuat pesanan di server, lalu menyimpannya di tab ini untuk halaman berikutnya. */
+export async function requestOrder(
+  concert: { slug: string },
+  selection: Selection,
+) {
+  const response = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ concert: concert.slug, tickets: selection }),
+  })
+  const body: unknown = await response.json()
+  if (!response.ok) {
+    throw new OrderError(createOrderErrorSchema.parse(body).code)
+  }
+  const { id, holdMinutes } = createOrderResponseSchema.parse(body)
+  const order: Order = {
+    id,
+    concertSlug: concert.slug,
+    selection,
+    holdUntil: Date.now() + holdMinutes * 60_000,
     status: 'waiting',
   }
   save(order)

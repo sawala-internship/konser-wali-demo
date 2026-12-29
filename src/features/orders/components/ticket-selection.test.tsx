@@ -1,10 +1,11 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getConcert, type Concert } from '@/features/concerts'
+import { concerts, getConcert, type Concert } from '@/features/concerts'
 import { formatRupiah } from '@/lib/format'
 
+import { mockCreateOrder } from '../api-contract'
 import { createOrder, readOrder } from '../order-store'
 import { getOrderSummary } from '../rules'
 import { OrderSummary } from './order-summary'
@@ -12,6 +13,14 @@ import { TicketCategories } from './ticket-categories'
 import { TicketSelectionProvider } from './ticket-selection'
 
 const push = vi.fn()
+
+/** Pengganti server: jawabannya dari `mockCreateOrder`, jadi ikut kontrak. */
+const api = vi.fn((_url: string, init: RequestInit) => {
+  const answer = mockCreateOrder(concerts, JSON.parse(String(init.body)))
+  const failed = 'code' in answer
+  const status = !failed ? 201 : answer.code === 'SOLD_OUT' ? 409 : 400
+  return Promise.resolve(Response.json(answer, { status }))
+})
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push }),
@@ -43,6 +52,8 @@ function renderPage(concert: Concert) {
 beforeEach(() => {
   window.sessionStorage.clear()
   push.mockClear()
+  api.mockClear()
+  vi.stubGlobal('fetch', api)
 })
 
 describe('halaman detail: pilih tiket', () => {
@@ -145,7 +156,7 @@ describe('halaman detail: lanjut bayar', () => {
     await user.click(plus('Festival (Berdiri)'))
     await user.click(cta())
 
-    expect(push).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(push).toHaveBeenCalledTimes(1))
     expect(push).toHaveBeenCalledWith('/pembayaran')
     expect(readOrder()).toMatchObject({
       concertSlug: 'jakarta',
@@ -159,8 +170,54 @@ describe('halaman detail: lanjut bayar', () => {
     const { user, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.dblClick(cta())
+    await waitFor(() => expect(push).toHaveBeenCalledTimes(1))
+    expect(api).toHaveBeenCalledTimes(1)
     expect(setItem).toHaveBeenCalledTimes(1)
-    expect(push).toHaveBeenCalledTimes(1)
+  })
+
+  it('hanya mengirim kota dan pilihan tiket ke server', async () => {
+    const { user, plus, cta } = renderPage(jakarta)
+    await user.click(plus('Festival (Berdiri)'))
+    await user.click(cta())
+    await waitFor(() => expect(push).toHaveBeenCalled())
+
+    expect(api).toHaveBeenCalledWith('/api/orders', expect.anything())
+    expect(JSON.parse(String(api.mock.calls[0]?.[1].body))).toEqual({
+      concert: 'jakarta',
+      tickets: { festival: 1 },
+    })
+  })
+
+  it('server gagal: pesan tampil dan tidak pindah halaman', async () => {
+    api.mockResolvedValueOnce(
+      new Response('Internal Server Error', { status: 500 }),
+    )
+    const { user, plus, cta } = renderPage(jakarta)
+    await user.click(plus('Festival (Berdiri)'))
+    await user.click(cta())
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Pesananmu belum tersimpan. Coba lagi, ya.',
+    )
+    expect(cta()).toBeEnabled()
+    expect(readOrder()).toBeNull()
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('tiket habis di server: pesan tampil dan tidak pindah halaman', async () => {
+    api.mockResolvedValueOnce(
+      Response.json({ code: 'SOLD_OUT' }, { status: 409 }),
+    )
+    const { user, plus, cta } = renderPage(jakarta)
+    await user.click(plus('Festival (Berdiri)'))
+    await user.click(cta())
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Yah, kategori ini udah ludes. Cek yang lain, yuk!',
+    )
+    expect(cta()).toBeEnabled()
+    expect(readOrder()).toBeNull()
+    expect(push).not.toHaveBeenCalled()
   })
 
   it('gagal menyimpan: pesan tampil, pilihan tetap, tidak pindah halaman', async () => {
@@ -171,7 +228,7 @@ describe('halaman detail: lanjut bayar', () => {
     await user.click(plus('Festival (Berdiri)'))
     await user.click(cta())
 
-    expect(screen.getByRole('alert')).toHaveTextContent(
+    expect(await screen.findByRole('alert')).toHaveTextContent(
       'Pesananmu belum tersimpan. Coba lagi, ya.',
     )
     expect(summary.getByText('1 tiket dipilih')).toBeInTheDocument()
@@ -186,6 +243,7 @@ describe('halaman detail: lanjut bayar', () => {
 
     await user.click(plus('Festival (Berdiri)'))
     await user.click(cta())
+    await waitFor(() => expect(push).toHaveBeenCalledTimes(1))
     expect(readOrder()).toMatchObject({
       concertSlug: 'jakarta',
       selection: { festival: 1 },
