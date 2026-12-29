@@ -144,6 +144,38 @@ test.describe('Detail event', () => {
     await expect(cta(page)).toBeEnabled()
   })
 
+  test('retrying after a storage failure sends only one order', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const setItem = Storage.prototype.setItem
+      let failures = 1
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key.startsWith('konser-wali-demo:order') && failures-- > 0) {
+          throw new DOMException('full', 'QuotaExceededError')
+        }
+        return setItem.call(this, key, value)
+      }
+    })
+    let posts = 0
+    page.on('request', (request) => {
+      if (request.url().endsWith('/api/orders')) posts += 1
+    })
+    await page.goto('/konser/jakarta', { waitUntil: 'networkidle' })
+    await plus(page, 'Festival (Berdiri)').click()
+    await cta(page).click()
+    await expect(
+      page.getByText('Pesananmu belum tersimpan. Coba lagi, ya.'),
+    ).toBeVisible()
+
+    await cta(page).click()
+    await expect(page).toHaveURL('/pembayaran')
+    await expect(
+      page.getByRole('heading', { name: 'Data pembeli' }),
+    ).toBeVisible()
+    expect(posts).toBe(1)
+  })
+
   test('kota yang tidak dikenal menampilkan 404', async ({ page }) => {
     for (const path of ['/konser/medan', '/konser/JAKARTA']) {
       const response = await page.goto(path)

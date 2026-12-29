@@ -77,29 +77,42 @@ export function createOrder(
 /** The message is the API contract code: `SOLD_OUT` or `INVALID_REQUEST`. */
 export class OrderError extends Error {}
 
+/**
+ * Orders the server accepted that this tab has not saved yet, by city and
+ * tickets. A retry saves the same order instead of holding more tickets.
+ * Memory only, so a reload forgets them.
+ */
+const unsaved = new Map<string, Order>()
+
 /** Creates the order on the server, then keeps it in this tab for the next pages. */
 export async function requestOrder(
   concert: { slug: string },
   selection: Selection,
 ) {
-  const response = await fetch('/api/orders', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ concert: concert.slug, tickets: selection }),
-  })
-  const body: unknown = await response.json()
-  if (!response.ok) {
-    throw new OrderError(createOrderErrorSchema.parse(body).code)
-  }
-  const { id, expiresAt } = createOrderResponseSchema.parse(body)
-  const order: Order = {
-    id,
-    concertSlug: concert.slug,
-    selection,
-    holdUntil: expiresAt,
-    status: 'waiting',
+  const key = JSON.stringify([concert.slug, Object.entries(selection).sort()])
+  let order = unsaved.get(key)
+  if (!order || Date.now() >= order.holdUntil) {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ concert: concert.slug, tickets: selection }),
+    })
+    const body: unknown = await response.json()
+    if (!response.ok) {
+      throw new OrderError(createOrderErrorSchema.parse(body).code)
+    }
+    const { id, expiresAt } = createOrderResponseSchema.parse(body)
+    order = {
+      id,
+      concertSlug: concert.slug,
+      selection,
+      holdUntil: expiresAt,
+      status: 'waiting',
+    }
+    unsaved.set(key, order)
   }
   save(order)
+  unsaved.delete(key)
   return order
 }
 

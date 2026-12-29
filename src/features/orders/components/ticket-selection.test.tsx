@@ -241,9 +241,11 @@ describe('halaman detail: lanjut bayar', () => {
   })
 
   it('gagal menyimpan: pesan tampil, pilihan tetap, tidak pindah halaman', async () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new DOMException('penuh', 'QuotaExceededError')
-    })
+    const storage = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new DOMException('full', 'QuotaExceededError')
+      })
     const { user, summary, plus, cta } = renderPage(jakarta)
     await user.click(plus('Festival (Berdiri)'))
     await user.click(cta())
@@ -254,6 +256,12 @@ describe('halaman detail: lanjut bayar', () => {
     expect(summary.getByText('1 tiket dipilih')).toBeInTheDocument()
     expect(cta()).toBeEnabled()
     expect(push).not.toHaveBeenCalled()
+
+    // Retrying must not hold more tickets on the server.
+    storage.mockRestore()
+    await user.click(cta())
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/pembayaran'))
+    expect(api).toHaveBeenCalledTimes(1)
   })
 
   it('pesanan lama tidak dipulihkan dan ditimpa saat lanjut bayar', async () => {

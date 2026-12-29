@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { concerts } from '@/features/concerts'
 
 import { buyerSchema, getAge, type BuyerValues } from './buyer.schema'
-import { createOrder, payOrder, readOrder } from './order-store'
+import { createOrder, payOrder, readOrder, requestOrder } from './order-store'
 import { changeQuantity, getOrderSummary } from './rules'
 
 const jakarta = concerts[0]!
@@ -137,5 +137,70 @@ describe('pembayaran', () => {
     expect(readOrder()?.status).toBe('waiting')
     createOrder(jakarta, { festival: 1 }, Date.now() - 16 * 60_000)
     await expect(payOrder('Rangga', { delay: 1 })).rejects.toThrow('expired')
+  })
+})
+
+describe('creating an order when the tab cannot save it', () => {
+  const answer = vi.fn<typeof fetch>()
+  let holdFor = 0
+  let sent = 0
+
+  beforeEach(() => {
+    holdFor = 900_000
+    sent = 0
+    answer.mockReset()
+    answer.mockImplementation(async () => {
+      sent += 1
+      return Response.json(
+        {
+          id: `WALI-${sent}`,
+          total: 190_000,
+          holdMinutes: 15,
+          expiresAt: Date.now() + holdFor,
+        },
+        { status: 201 },
+      )
+    })
+    vi.stubGlobal('fetch', answer)
+  })
+
+  const breakStorage = () =>
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError')
+    })
+
+  it('saves the accepted order on retry instead of sending it again', async () => {
+    const storage = breakStorage()
+    await expect(requestOrder(jakarta, { festival: 1 })).rejects.toThrow('full')
+    await expect(requestOrder(jakarta, { festival: 1 })).rejects.toThrow('full')
+    storage.mockRestore()
+
+    const order = await requestOrder(jakarta, { festival: 1 })
+    expect(answer).toHaveBeenCalledTimes(1)
+    expect(order.id).toBe('WALI-1')
+    expect(readOrder()).toEqual(order)
+
+    // Once saved, ordering the same tickets again is a new order.
+    expect((await requestOrder(jakarta, { festival: 1 })).id).toBe('WALI-2')
+  })
+
+  it('sends a new order when the tickets differ', async () => {
+    const storage = breakStorage()
+    await expect(requestOrder(jakarta, { festival: 2 })).rejects.toThrow('full')
+    storage.mockRestore()
+
+    expect((await requestOrder(jakarta, { festival: 3 })).id).toBe('WALI-2')
+    // The first one is still held, so it is not sent a second time.
+    expect((await requestOrder(jakarta, { festival: 2 })).id).toBe('WALI-1')
+    expect(answer).toHaveBeenCalledTimes(2)
+  })
+
+  it('sends a new order when the unsaved hold has lapsed', async () => {
+    holdFor = 0
+    const storage = breakStorage()
+    await expect(requestOrder(jakarta, { festival: 4 })).rejects.toThrow('full')
+    storage.mockRestore()
+
+    expect((await requestOrder(jakarta, { festival: 4 })).id).toBe('WALI-2')
   })
 })
