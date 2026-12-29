@@ -4,7 +4,6 @@ Terbaru di atas. Setiap baris menyebut apa yang berubah dan alasannya.
 
 ## Belum dirilis
 
-- The landing page lists the six setlist songs, each with a YouTube search link, so buyers know what will be played.
 - D1 databases for production and branch previews are set in `wrangler.jsonc`, so Workers Builds can create previews without touching production data.
 - Denah zona panggung di halaman detail event, mengikuti desain, supaya pembeli tahu posisi area sebelum memilih tiket.
 - Browser specs and test names for the order flow are in English, so reviewers can read them. `pnpm a11y` runs the renamed specs.
